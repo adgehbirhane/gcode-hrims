@@ -1,0 +1,167 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeftIcon, ArrowRightIcon, ShieldCheckIcon } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+
+import { useDemoModal } from "@/components/shared/demo-modal-provider";
+import { ModuleIcon } from "@/components/shared/module-icon";
+import { EASE_ORGANIC, Reveal } from "@/components/shared/motion";
+import { SectionCurve } from "@/components/shared/section-curve";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+import { ROLE_VOICE_CARDS } from "@/data/solutions";
+import { cn } from "@/lib/utils";
+
+export function RolesCarouselSection() {
+  const { openDemoModal } = useDemoModal();
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  function stepSlide(delta: -1 | 1) {
+    setActiveIndex(
+      (prev) =>
+        (prev + delta + ROLE_VOICE_CARDS.length) % ROLE_VOICE_CARDS.length,
+    );
+  }
+
+  const activeCard = ROLE_VOICE_CARDS[activeIndex];
+
+  return (
+    <section id="roles" className="bg-blue-900 text-white">
+      <SectionCurve fillClassName="fill-blue-950" flip />
+
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <Reveal className="text-center">
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Hear how every team works with GCode HRIMS
+          </h2>
+        </Reveal>
+
+        <Reveal delay={0.08} className="mt-12 grid gap-6 lg:grid-cols-12">
+          <div className="flex flex-col justify-between border border-white/20 bg-blue-950 p-7 shadow-brand-edge lg:col-span-4">
+            <div className="space-y-4">
+              <div className="flex size-12 items-center justify-center bg-secondary text-brand-gold-foreground">
+                <ShieldCheckIcon className="size-6" />
+              </div>
+              <p className="text-xs font-bold uppercase tracking-widest text-secondary">
+                Institutional Readiness
+              </p>
+              <h3 className="text-2xl font-bold text-white">
+                4 Core Teams. 1 Unified Platform.
+              </h3>
+              <p className="text-sm text-blue-100 leading-relaxed">
+                Explore how GCode HRIMS supports HR directors, finance officers,
+                department supervisors, and IT administrators every day.
+              </p>
+            </div>
+
+            <div className="mt-6 flex items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label="Previous role"
+                onClick={() => stepSlide(-1)}
+                className="border-white/30 bg-white/10 text-white hover:bg-white/20"
+              >
+                <ArrowLeftIcon className="size-4" />
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label="Next role"
+                onClick={() => stepSlide(1)}
+                className="border-white/30 bg-white/10 text-white hover:bg-white/20"
+              >
+                <ArrowRightIcon className="size-4" />
+              </Button>
+              <div className="ml-2 flex items-center gap-1.5">
+                {ROLE_VOICE_CARDS.map((card, idx) => (
+                  <button
+                    key={card.id}
+                    type="button"
+                    aria-label={`View ${card.role}`}
+                    onClick={() => setActiveIndex(idx)}
+                    className={cn(
+                      "h-2 transition-all",
+                      idx === activeIndex
+                        ? "w-6 bg-secondary"
+                        : "w-2 bg-white/30 hover:bg-white/60",
+                    )}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between border border-white/20 bg-card p-7 text-foreground shadow-[var(--elevation-5)] lg:col-span-8">
+            <div className="flex flex-wrap gap-2 border-b border-border pb-4">
+              {ROLE_VOICE_CARDS.map((card, idx) => (
+                <button
+                  key={card.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  className={cn(
+                    "border px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                    idx === activeIndex
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-surface-container-low text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {card.role}
+                </button>
+              ))}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeCard.id}
+                initial={{ opacity: 0, x: 10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -10 }}
+                transition={{ duration: 0.2, ease: EASE_ORGANIC }}
+                className="my-6 space-y-5"
+              >
+                <Badge variant="gold">{activeCard.outcome}</Badge>
+                <p className="text-lg font-medium text-foreground leading-relaxed sm:text-xl">
+                  “{activeCard.quote}”
+                </p>
+                <div className="flex items-center gap-3 pt-2">
+                  <div className="flex size-10 items-center justify-center bg-primary/10 text-primary">
+                    <ModuleIcon name={activeCard.iconName} className="size-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-foreground">
+                      {activeCard.role}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {activeCard.department}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="flex flex-wrap items-center gap-3 border-t border-border pt-5">
+              <Button
+                type="button"
+                onClick={() => openDemoModal([activeCard.role])}
+              >
+                Get a Demo
+                <ArrowRightIcon className="size-4" />
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/about">About GCode Technologies</Link>
+              </Button>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+
+      <SectionCurve fillClassName="fill-surface-container" />
+    </section>
+  );
+}

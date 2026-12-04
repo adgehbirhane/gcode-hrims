@@ -1,0 +1,81 @@
+"use client";
+
+import { ArrowRightIcon } from "lucide-react";
+import Image from "next/image";
+
+import { useDemoModal } from "@/components/shared/demo-modal-provider";
+import { ModuleIcon } from "@/components/shared/module-icon";
+import { Reveal, StaggerGrid, StaggerItem } from "@/components/shared/motion";
+import { SectionCurve } from "@/components/shared/section-curve";
+import { Button } from "@/components/ui/button";
+
+import { ECOSYSTEM_NODES } from "@/data/solutions";
+
+export function EcosystemSection() {
+  const { openDemoModal } = useDemoModal();
+
+  return (
+    <section
+      id="ecosystem"
+      className="relative overflow-hidden bg-blue-950 text-white"
+    >
+      <SectionCurve fillClassName="fill-background" flip />
+
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Built to connect with your institutional ecosystem
+          </h2>
+          <p className="mt-4 text-sm text-blue-100 leading-relaxed sm:text-base">
+            From biometric attendance devices and bank payroll disbursements to
+            bilingual dual calendars and sovereign hosting, GCode HRIMS fits
+            cleanly into your environment.
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.06} className="mx-auto mt-10 max-w-4xl">
+          <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/20 bg-blue-900 shadow-[var(--elevation-5)]">
+            <Image
+              src="/images/integrations-ecosystem.jpg"
+              alt="GCode HRIMS integration ecosystem connecting biometric terminals, bank payroll, tax, ID cards, and servers"
+              fill
+              className="object-cover"
+            />
+          </div>
+        </Reveal>
+
+        <StaggerGrid className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {ECOSYSTEM_NODES.map((node) => (
+            <StaggerItem key={node.id} interactive>
+              <div className="flex h-full items-start gap-4 border border-white/20 bg-white/10 p-5 transition-colors hover:border-secondary/70 hover:bg-white/15">
+                <div className="flex size-11 shrink-0 items-center justify-center bg-secondary text-brand-gold-foreground">
+                  <ModuleIcon name={node.iconName} className="size-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-white">
+                    {node.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-blue-100 leading-relaxed">
+                    {node.subtitle}
+                  </p>
+                </div>
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerGrid>
+
+        <Reveal delay={0.1} className="mt-10 text-center">
+          <Button
+            type="button"
+            variant="secondary"
+            size="lg"
+            onClick={() => openDemoModal(["Ecosystem & Hardware Integrations"])}
+          >
+            See All Integrations in a Demo
+            <ArrowRightIcon className="size-4" />
+          </Button>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

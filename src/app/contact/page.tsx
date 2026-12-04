@@ -1,0 +1,90 @@
+import { MailIcon, MapPinIcon, PhoneIcon, ShieldCheckIcon } from "lucide-react";
+import type { Metadata } from "next";
+
+import { DemoRequestForm } from "@/components/forms/demo-request-form";
+import { CtaBanner } from "@/components/home/cta-banner";
+import { FaqSection } from "@/components/home/faq-section";
+import { Reveal } from "@/components/shared/motion";
+import { PageBanner } from "@/components/shared/page-banner";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+import { SITE_CONFIG } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Contact & Live Demo",
+  description:
+    "Contact GCode Technologies to schedule a tailored GCode HRIMS demonstration for your institution.",
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageBanner
+        eyebrow="Live Walkthrough"
+        title="Schedule a Tailored GCode HRIMS Demonstration"
+        description="Meet with GCode Technologies specialists to see how GCode HRIMS streamlines workforce records, biometric attendance, approvals, and payroll for your institution."
+      />
+
+      <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <Reveal immediate delay={0.08} className="space-y-6 lg:col-span-5">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">GCode Technologies Desk</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4 text-sm text-muted-foreground">
+              <a
+                href={`mailto:${SITE_CONFIG.salesEmail}`}
+                className="flex items-center gap-3 transition-colors hover:text-primary"
+              >
+                <MailIcon className="size-4 text-primary" />
+                <span>{SITE_CONFIG.salesEmail}</span>
+              </a>
+              <a
+                href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
+                className="flex items-center gap-3 transition-colors hover:text-primary"
+              >
+                <PhoneIcon className="size-4 text-primary" />
+                <span>{SITE_CONFIG.phone}</span>
+              </a>
+              <div className="flex items-center gap-3">
+                <MapPinIcon className="size-4 text-primary" />
+                <span>{SITE_CONFIG.location}</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-t-4 border-t-primary">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-lg">
+                <ShieldCheckIcon className="size-5 text-primary" />
+                What Your Demo Covers
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2.5 text-sm text-muted-foreground leading-relaxed">
+              <p>
+                • Live tour of organizational structure &amp; staff registry
+              </p>
+              <p>
+                • Paperless leave, transfer &amp; multi-level approval workflows
+              </p>
+              <p>
+                • Biometric attendance sync, staff ID issuance &amp; automated
+                payroll
+              </p>
+              <p>
+                • Cloud or on-premise deployment options &amp; rollout timeline
+              </p>
+            </CardContent>
+          </Card>
+        </Reveal>
+
+        <Reveal immediate delay={0.14} className="lg:col-span-7">
+          <DemoRequestForm />
+        </Reveal>
+      </section>
+
+      <FaqSection />
+      <CtaBanner />
+    </>
+  );
+}

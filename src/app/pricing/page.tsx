@@ -1,0 +1,87 @@
+import { CheckCircle2Icon } from "lucide-react";
+import type { Metadata } from "next";
+
+import { DemoRequestForm } from "@/components/forms/demo-request-form";
+import { CtaBanner } from "@/components/home/cta-banner";
+import { FaqSection } from "@/components/home/faq-section";
+import { PricingEstimator } from "@/components/pricing/pricing-estimator";
+import { Reveal } from "@/components/shared/motion";
+
+export const metadata: Metadata = {
+  title: "Plans and Pricing",
+  description:
+    "Explore GCode HRIMS Core, Pro, and Enterprise Sovereign plans—and request a custom institutional price quote.",
+};
+
+export default function PricingPage() {
+  return (
+    <>
+      {/* BambooHR-exact 7-5 Dark Split Hero with Embedded Get Pricing Form */}
+      <section
+        id="scroll-to-form"
+        className="relative overflow-hidden border-b border-border bg-institutional-hero py-16 text-white lg:py-20"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-50"
+        />
+
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
+          <Reveal immediate className="space-y-6 lg:col-span-7">
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.15]">
+              Get GCode HRIMS
+              <br />
+              <span className="underline decoration-secondary decoration-4 underline-offset-8">
+                Plans and Pricing
+              </span>
+            </h1>
+
+            <ul className="space-y-4 pt-2 text-base text-blue-100">
+              <li className="flex items-start gap-3">
+                <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-secondary" />
+                <span>
+                  <strong className="font-bold text-white">
+                    Comprehensive.
+                  </strong>{" "}
+                  Take care of everything HR, biometric attendance, approvals,
+                  and payroll in one platform.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-secondary" />
+                <span>
+                  <strong className="font-bold text-white">Flexible.</strong>{" "}
+                  Find the perfect fit with Core, Pro, and Enterprise Sovereign
+                  plans plus modular add-ons.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-secondary" />
+                <span>
+                  <strong className="font-bold text-white">
+                    Predictable licensing.
+                  </strong>{" "}
+                  Transparent institutional tiers scaled by active workforce
+                  size and hosting preference.
+                </span>
+              </li>
+            </ul>
+          </Reveal>
+
+          <Reveal immediate delay={0.1} className="lg:col-span-5">
+            <div className="border border-white/20 bg-card p-6 text-foreground shadow-[var(--elevation-5)] sm:p-7">
+              <h2 className="mb-4 text-xl font-bold text-foreground">
+                Get Pricing
+              </h2>
+              <DemoRequestForm compact />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <PricingEstimator />
+      <FaqSection />
+      <CtaBanner />
+    </>
+  );
+}
