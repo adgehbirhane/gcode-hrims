@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <>
-      {/* BambooHR-exact 7-5 Dark Split Hero with Embedded Get Pricing Form */}
       <section
         id="scroll-to-form"
         className="relative overflow-hidden border-b border-border bg-institutional-hero py-16 text-white lg:py-20"
@@ -27,7 +26,11 @@ export default function PricingPage() {
         />
 
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
-          <Reveal immediate className="space-y-6 lg:col-span-7">
+          <Reveal
+            immediate
+            direction="right"
+            className="space-y-6 lg:col-span-7"
+          >
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.15]">
               Get GCode HRIMS
               <br />
@@ -68,7 +71,12 @@ export default function PricingPage() {
             </ul>
           </Reveal>
 
-          <Reveal immediate delay={0.1} className="lg:col-span-5">
+          <Reveal
+            immediate
+            direction="left"
+            delay={0.12}
+            className="lg:col-span-5"
+          >
             <div className="border border-white/20 bg-card p-6 text-foreground shadow-[var(--elevation-5)] sm:p-7">
               <h2 className="mb-4 text-xl font-bold text-foreground">
                 Get Pricing

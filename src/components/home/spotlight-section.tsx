@@ -19,7 +19,7 @@ export function SpotlightSection() {
       <SectionCurve fillClassName="fill-background" flip />
 
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-20">
-        <Reveal className="space-y-5 lg:col-span-5">
+        <Reveal direction="right" className="space-y-5 lg:col-span-5">
           <div className="inline-flex items-center gap-2 border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-100">
             <SparklesIcon className="size-3.5 text-secondary" />
             <span>GCode Technologies</span>
@@ -46,7 +46,7 @@ export function SpotlightSection() {
           </Button>
         </Reveal>
 
-        <Reveal delay={0.1} className="lg:col-span-7">
+        <Reveal direction="left" delay={0.12} className="lg:col-span-7">
           <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/20 bg-card shadow-[var(--elevation-5)]">
             <Image
               src="/images/spotlight-hrims.jpg"

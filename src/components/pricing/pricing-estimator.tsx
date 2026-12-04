@@ -78,7 +78,7 @@ export function PricingEstimator() {
         {PRICING_TIERS.map((tier) => {
           const isMatch = tier.id === recommendedPlanId;
           return (
-            <StaggerItem key={tier.id}>
+            <StaggerItem key={tier.id} interactive>
               <div
                 className={cn(
                   "flex h-full flex-col border bg-card shadow-[var(--elevation-1)]",

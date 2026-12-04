@@ -9,26 +9,26 @@ export const EASE_ORGANIC = [0.22, 1, 0.36, 1] as const;
 
 export const VIEWPORT_ONCE = {
   once: true,
-  amount: 0.15,
+  amount: 0.14,
 } as const;
 
 const STAGGER_CONTAINER_VARIANTS: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.07,
-      delayChildren: 0.04,
+      staggerChildren: 0.08,
+      delayChildren: 0.06,
     },
   },
 };
 
 const STAGGER_ITEM_VARIANTS: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.48,
+      duration: 0.54,
       ease: EASE_ORGANIC,
     },
   },
@@ -38,27 +38,53 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
 
+type RevealDirection = "up" | "down" | "left" | "right" | "none";
+
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  duration?: number;
   y?: number;
+  direction?: RevealDirection;
+  distance?: number;
   immediate?: boolean;
+}
+
+function getRevealOffset(direction: RevealDirection, distance: number) {
+  switch (direction) {
+    case "up":
+      return { x: 0, y: distance };
+    case "down":
+      return { x: 0, y: -distance };
+    case "left":
+      return { x: distance, y: 0 };
+    case "right":
+      return { x: -distance, y: 0 };
+    case "none":
+      return { x: 0, y: 0 };
+  }
 }
 
 export function Reveal({
   children,
   className,
   delay = 0,
-  y = 18,
+  duration = 0.56,
+  y,
+  direction = "up",
+  distance = 22,
   immediate = false,
 }: RevealProps) {
+  const effectiveDistance = y ?? distance;
+  const offset = getRevealOffset(direction, effectiveDistance);
+
   if (immediate) {
     return (
       <motion.div
-        initial={{ opacity: 0, y }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay, ease: EASE_ORGANIC }}
+        initial={{ opacity: 0, ...offset }}
+        animate={{ opacity: 1, x: 0, y: 0 }}
+        transition={{ duration, delay, ease: EASE_ORGANIC }}
         className={className}
       >
         {children}
@@ -68,10 +94,10 @@ export function Reveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, ...offset }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={VIEWPORT_ONCE}
-      transition={{ duration: 0.5, delay, ease: EASE_ORGANIC }}
+      transition={{ duration, delay, ease: EASE_ORGANIC }}
       className={className}
     >
       {children}
@@ -134,7 +160,7 @@ export function StaggerItem({
         interactive
           ? {
               y: -4,
-              transition: { duration: 0.22, ease: EASE_ORGANIC },
+              transition: { duration: 0.24, ease: EASE_ORGANIC },
             }
           : undefined
       }

@@ -1,6 +1,6 @@
 import { CheckCircle2Icon } from "lucide-react";
 
-import { Reveal } from "@/components/shared/motion";
+import { Reveal, StaggerGrid, StaggerItem } from "@/components/shared/motion";
 import {
   Accordion,
   AccordionContent,
@@ -20,31 +20,33 @@ export function FaqSection() {
           </h2>
         </Reveal>
 
-        <Reveal delay={0.08}>
-          <Accordion type="single" collapsible className="mt-10 space-y-3">
+        <Accordion type="single" collapsible className="mt-10">
+          <StaggerGrid className="space-y-3">
             {FAQ_ITEMS.map((item) => (
-              <AccordionItem key={item.id} value={item.id}>
-                <AccordionTrigger>{item.question}</AccordionTrigger>
-                <AccordionContent>
-                  <p>{item.answer}</p>
-                  {item.bullets ? (
-                    <ul className="mt-3 space-y-2">
-                      {item.bullets.map((bullet) => (
-                        <li
-                          key={bullet}
-                          className="flex items-center gap-2 text-foreground"
-                        >
-                          <CheckCircle2Icon className="size-4 shrink-0 text-primary" />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </AccordionContent>
-              </AccordionItem>
+              <StaggerItem key={item.id}>
+                <AccordionItem value={item.id}>
+                  <AccordionTrigger>{item.question}</AccordionTrigger>
+                  <AccordionContent>
+                    <p>{item.answer}</p>
+                    {item.bullets ? (
+                      <ul className="mt-3 space-y-2">
+                        {item.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex items-center gap-2 text-foreground"
+                          >
+                            <CheckCircle2Icon className="size-4 shrink-0 text-primary" />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </AccordionContent>
+                </AccordionItem>
+              </StaggerItem>
             ))}
-          </Accordion>
-        </Reveal>
+          </StaggerGrid>
+        </Accordion>
       </div>
     </section>
   );

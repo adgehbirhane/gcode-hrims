@@ -23,7 +23,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      {/* BambooHR-exact Our Story Top Section + 6-6 Split */}
       <section className="relative overflow-hidden border-b border-border bg-surface-container py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal immediate className="text-center">
@@ -33,7 +32,12 @@ export default function AboutPage() {
           </Reveal>
 
           <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:items-center">
-            <Reveal immediate delay={0.08} className="lg:col-span-6">
+            <Reveal
+              immediate
+              direction="right"
+              delay={0.08}
+              className="lg:col-span-6"
+            >
               <div className="relative aspect-[16/10] w-full overflow-hidden border border-border bg-card shadow-[var(--elevation-3)]">
                 <Image
                   src="/images/announcement-1.jpg"
@@ -44,7 +48,12 @@ export default function AboutPage() {
               </div>
             </Reveal>
 
-            <Reveal immediate delay={0.14} className="space-y-4 lg:col-span-6">
+            <Reveal
+              immediate
+              direction="left"
+              delay={0.14}
+              className="space-y-4 lg:col-span-6"
+            >
               <h2 className="text-3xl font-bold tracking-tight text-primary">
                 It&apos;s always been about people.
               </h2>
@@ -61,10 +70,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* BambooHR-exact 6-6 Second Story Split */}
       <section className="bg-background py-16 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
-          <Reveal className="order-2 space-y-4 lg:order-1 lg:col-span-6">
+          <Reveal
+            direction="right"
+            className="order-2 space-y-4 lg:order-1 lg:col-span-6"
+          >
             <h2 className="text-3xl font-bold tracking-tight text-foreground">
               People are the key to institutional success.
             </h2>
@@ -81,7 +92,11 @@ export default function AboutPage() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.08} className="order-1 lg:order-2 lg:col-span-6">
+          <Reveal
+            direction="left"
+            delay={0.08}
+            className="order-1 lg:order-2 lg:col-span-6"
+          >
             <div className="relative aspect-[4/3] w-full overflow-hidden border border-border bg-card shadow-brand-edge">
               <Image
                 src="/images/stack-hr-data.jpg"
@@ -94,11 +109,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* BambooHR-exact 5-7 Values Split + 4 Value Pillars */}
       <section className="border-t border-border bg-surface-container py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <Reveal className="space-y-4 lg:col-span-5">
+            <Reveal direction="right" className="space-y-4 lg:col-span-5">
               <h2 className="text-3xl font-bold tracking-tight text-foreground">
                 How we succeed matters.
               </h2>
@@ -110,7 +124,7 @@ export default function AboutPage() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.08} className="lg:col-span-7">
+            <Reveal direction="left" delay={0.08} className="lg:col-span-7">
               <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-card shadow-[var(--elevation-3)]">
                 <Image
                   src="/images/spotlight-hrims.jpg"
@@ -142,13 +156,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4-Phase Rollout Methodology */}
       <section
         id="methodology"
         className="border-t border-border bg-background py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="mx-auto max-w-2xl text-center space-y-3">
+          <Reveal className="mx-auto max-w-2xl space-y-3 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-primary">
               Rollout Methodology
             </p>

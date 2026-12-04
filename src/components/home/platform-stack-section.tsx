@@ -7,7 +7,11 @@ import { useState } from "react";
 
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { ModuleIcon } from "@/components/shared/module-icon";
-import { EASE_ORGANIC, Reveal } from "@/components/shared/motion";
+import {
+  EASE_ORGANIC,
+  Reveal,
+  VIEWPORT_ONCE,
+} from "@/components/shared/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -30,9 +34,13 @@ function StackingPillarCard({
     pillar.subFeatures[0];
 
   return (
-    <div
+    <motion.div
       id={pillar.id}
       style={{ zIndex: index + 1 }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={VIEWPORT_ONCE}
+      transition={{ duration: 0.56, ease: EASE_ORGANIC }}
       className="scroll-mt-24 lg:sticky lg:top-24 border border-border bg-card shadow-[var(--elevation-2)]"
     >
       <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
@@ -134,7 +142,7 @@ function StackingPillarCard({
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

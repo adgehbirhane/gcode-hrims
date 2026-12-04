@@ -11,9 +11,12 @@ export function BrandMark({ className, showTagline = false }: BrandMarkProps) {
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center gap-3 group", className)}
+      className={cn(
+        "inline-flex shrink-0 items-center gap-3 whitespace-nowrap group",
+        className,
+      )}
     >
-      <div className="relative flex size-10 shrink-0 items-center justify-center border border-primary/30 bg-primary text-primary-foreground shadow-[var(--elevation-1)]">
+      <div className="relative flex size-9 shrink-0 items-center justify-center border border-primary/30 bg-primary text-primary-foreground shadow-[var(--elevation-1)]">
         <svg
           viewBox="0 0 32 32"
           className="size-6"

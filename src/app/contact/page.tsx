@@ -26,7 +26,12 @@ export default function ContactPage() {
       />
 
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <Reveal immediate delay={0.08} className="space-y-6 lg:col-span-5">
+        <Reveal
+          immediate
+          direction="right"
+          delay={0.08}
+          className="space-y-6 lg:col-span-5"
+        >
           <Card>
             <CardHeader>
               <CardTitle className="text-lg">GCode Technologies Desk</CardTitle>
@@ -78,7 +83,12 @@ export default function ContactPage() {
           </Card>
         </Reveal>
 
-        <Reveal immediate delay={0.14} className="lg:col-span-7">
+        <Reveal
+          immediate
+          direction="left"
+          delay={0.14}
+          className="lg:col-span-7"
+        >
           <DemoRequestForm />
         </Reveal>
       </section>
@@ -88,3 +98,4 @@ export default function ContactPage() {
     </>
   );
 }
+

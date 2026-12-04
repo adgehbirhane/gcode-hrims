@@ -17,7 +17,7 @@ export function TrustStripSection() {
           </h2>
         </Reveal>
 
-        <div className="group relative mt-8 overflow-hidden">
+        <Reveal delay={0.12} className="group relative mt-8 overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-card to-transparent"
@@ -52,7 +52,7 @@ export function TrustStripSection() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

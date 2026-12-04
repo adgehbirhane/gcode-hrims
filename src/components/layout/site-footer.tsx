@@ -2,6 +2,7 @@ import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import Link from "next/link";
 
 import { BrandMark } from "@/components/shared/brand-mark";
+import { Reveal, StaggerGrid, StaggerItem } from "@/components/shared/motion";
 
 import { FOOTER_COLUMNS, SITE_CONFIG } from "@/data/site";
 
@@ -9,8 +10,8 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-surface-container-lowest text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
-          <div className="lg:col-span-2 space-y-4">
+        <StaggerGrid className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+          <StaggerItem className="lg:col-span-2 space-y-4">
             <BrandMark showTagline />
             <p className="max-w-sm text-sm text-muted-foreground leading-relaxed">
               {SITE_CONFIG.description}
@@ -35,10 +36,10 @@ export function SiteFooter() {
                 <span>{SITE_CONFIG.location}</span>
               </div>
             </div>
-          </div>
+          </StaggerItem>
 
           {FOOTER_COLUMNS.map((col) => (
-            <div key={col.title} className="space-y-3">
+            <StaggerItem key={col.title} className="space-y-3">
               <h3 className="text-xs font-bold tracking-widest uppercase text-foreground">
                 {col.title}
               </h3>
@@ -54,11 +55,14 @@ export function SiteFooter() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
+        <Reveal
+          delay={0.12}
+          className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center"
+        >
           <p>
             © {new Date().getFullYear()} {SITE_CONFIG.companyName}. All rights
             reserved.
@@ -66,7 +70,7 @@ export function SiteFooter() {
           <span>
             GCode HRIMS · Human Resource Information Management System
           </span>
-        </div>
+        </Reveal>
       </div>
     </footer>
   );

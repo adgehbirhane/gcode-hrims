@@ -168,7 +168,7 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
   },
   {
     id: "why-hrims",
-    label: "Why GCode HRIMS",
+    label: "Why HRIMS",
     layout: "mega",
     leftTitle: "Why GCode HRIMS Overview",
     subSectionLabel: "Institutional Scope",
