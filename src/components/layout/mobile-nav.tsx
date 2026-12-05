@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDownIcon, MenuIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -11,7 +12,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { TOP_NAV_ITEMS } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-export function MobileNav() {
+export function MobileNav({ inverted = false }: { inverted?: boolean }) {
   const [open, setOpen] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>("solutions");
   const { openDemoModal } = useDemoModal();
@@ -24,15 +25,29 @@ export function MobileNav() {
         size="icon"
         aria-label="Open navigation menu"
         onClick={() => setOpen(true)}
-        className="size-9 border-border"
+        className={cn(
+          "size-9 transition-colors duration-200",
+          inverted
+            ? "border-white/25 bg-white/10 text-white hover:border-white/50 hover:bg-white/20"
+            : "border-border",
+        )}
       >
         <MenuIcon className="size-4" />
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[85vh] max-w-md overflow-y-auto">
-          <DialogTitle className="text-lg font-bold">
-            GCode HRIMS Menu
+          <DialogTitle className="flex items-center gap-2.5 text-lg font-bold">
+            <span className="inline-flex shrink-0 items-center border border-border/70 bg-white px-1.5 py-0.5">
+              <Image
+                src="/logo.png"
+                alt="GCode Technologies"
+                width={84}
+                height={24}
+                className="h-6 w-auto object-contain"
+              />
+            </span>
+            <span>GCode HRIMS</span>
           </DialogTitle>
 
           <nav

@@ -6,7 +6,9 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
-export function ThemeToggle() {
+import { cn } from "@/lib/utils";
+
+export function ThemeToggle({ inverted = false }: { inverted?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -23,12 +25,19 @@ export function ThemeToggle() {
       size="icon"
       aria-label="Toggle color theme"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="rounded-full size-9 border-border"
+      className={cn(
+        "rounded-full size-9 transition-colors duration-200",
+        inverted
+          ? "border-white/25 bg-white/10 text-white hover:border-white/50 hover:bg-white/20"
+          : "border-border",
+      )}
     >
       {isDark ? (
         <SunIcon className="size-4 text-secondary" />
       ) : (
-        <MoonIcon className="size-4 text-primary" />
+        <MoonIcon
+          className={cn("size-4", inverted ? "text-white" : "text-primary")}
+        />
       )}
     </Button>
   );

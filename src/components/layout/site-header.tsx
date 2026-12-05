@@ -5,9 +5,10 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
+  useSpring,
   type Variants,
 } from "framer-motion";
-import { ArrowRightIcon, ChevronDownIcon, XIcon } from "lucide-react";
+import { ArrowRightIcon, ChevronDownIcon, SparklesIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -282,20 +283,67 @@ function MegaMenuPanel({
   );
 }
 
+const HOME_SECTIONS = [
+  { id: "hero", num: "01", label: "Overview" },
+  { id: "highlights", num: "02", label: "Highlights" },
+  { id: "spotlight", num: "03", label: "Command" },
+  { id: "platform", num: "04", label: "Platform" },
+  { id: "roi", num: "05", label: "Impact" },
+  { id: "ecosystem", num: "06", label: "Ecosystem" },
+  { id: "roles", num: "07", label: "Roles" },
+  { id: "faq", num: "08", label: "FAQ" },
+] as const;
+
 export function SiteHeader() {
   const pathname = usePathname() ?? "";
+  const isHomePage = pathname === "/";
+  const startsWithDarkHero = pathname !== "/about";
   const { openDemoModal } = useDemoModal();
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
   const [scrolled, setScrolled] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [showPromo, setShowPromo] = useState(true);
+  const [activeSectionId, setActiveSectionId] = useState<string>("hero");
   const headerRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    const next = latest > 16;
+    const next = latest > 32;
     if (next !== scrolled) setScrolled(next);
   });
+
+  useEffect(() => {
+    if (!isHomePage || typeof IntersectionObserver === "undefined") return;
+    const elements = HOME_SECTIONS.map((s) =>
+      document.getElementById(s.id),
+    ).filter((el): el is HTMLElement => Boolean(el));
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveSectionId(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-22% 0px -55% 0px",
+        threshold: [0.08, 0.25, 0.5],
+      },
+    );
+
+    for (const el of elements) observer.observe(el);
+    return () => observer.disconnect();
+  }, [isHomePage]);
+
+  const isHeroOverlay = startsWithDarkHero && !scrolled && !openMenuId;
 
   const cancelPendingClose = useCallback(() => {
     if (closeTimerRef.current) {
@@ -349,47 +397,71 @@ export function SiteHeader() {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-40">
-      {/* Top Promo Eyelash Bar */}
-      {showPromo ? (
-        <div className="border-b border-yellow-500/40 bg-secondary-container px-4 py-2 text-xs text-on-secondary-container">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-            <p className="mx-auto flex flex-wrap items-center justify-center gap-1.5 text-center">
-              <span className="font-bold">2026 Institutional Rollout:</span>
-              <span>
-                Guided data migration &amp; biometric device setup included for
-                new deployments.
-              </span>
+      {/* Top Institutional Announcement Strip — shares hero navy atmosphere and collapses cleanly on scroll */}
+      <AnimatePresence initial={false}>
+        {showPromo && !scrolled ? (
+          <motion.div
+            key="promo-eyelash"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: EASE_ORGANIC }}
+            className="overflow-hidden border-b border-white/10 bg-[#020229]/95 text-xs text-blue-100"
+          >
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
+              <div className="mx-auto flex flex-wrap items-center justify-center gap-2 text-center">
+                <span className="inline-flex items-center gap-1.5 bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-secondary-foreground">
+                  <span className="relative flex size-1.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary-foreground/60" />
+                    <span className="relative inline-flex size-1.5 rounded-full bg-secondary-foreground" />
+                  </span>
+                  2026 Rollout
+                </span>
+                <span className="text-blue-100/95">
+                  Guided data migration &amp; biometric device setup included
+                  for new institutional deployments.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => openDemoModal(["2026 Rollout Onboarding"])}
+                  className="group inline-flex items-center gap-1 font-semibold text-secondary underline decoration-secondary/50 underline-offset-4 transition-colors hover:text-white"
+                >
+                  <span>See Details</span>
+                  <ArrowRightIcon className="size-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </button>
+              </div>
               <button
                 type="button"
-                onClick={() => openDemoModal(["2026 Rollout Onboarding"])}
-                className="font-bold text-primary underline underline-offset-2 hover:text-blue-700 dark:text-yellow-300"
+                aria-label="Dismiss announcement"
+                onClick={() => setShowPromo(false)}
+                className="shrink-0 p-1 text-blue-200/80 transition-colors hover:bg-white/10 hover:text-white"
               >
-                See Details
+                <XIcon className="size-3.5" />
               </button>
-            </p>
-            <button
-              type="button"
-              aria-label="Dismiss announcement"
-              onClick={() => setShowPromo(false)}
-              className="shrink-0 p-0.5 text-muted-foreground hover:text-foreground"
-            >
-              <XIcon className="size-3.5" />
-            </button>
-          </div>
-        </div>
-      ) : null}
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
+      {/* Main Header Bar — matches Hero background at top, morphs into elevated frosted surface on scroll */}
       <div
         className={cn(
-          "border-b transition-all duration-300 backdrop-blur-md",
-          scrolled
-            ? "border-border bg-card/98 shadow-[var(--elevation-2)]"
-            : "border-border/80 bg-card/95",
+          "relative border-b transition-all duration-300 backdrop-blur-xl",
+          isHeroOverlay
+            ? "bg-header-hero border-white/10 text-white"
+            : scrolled
+              ? "border-border bg-card/94 text-foreground shadow-[var(--elevation-3)]"
+              : "border-border/80 bg-card/95 text-foreground",
         )}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+        <div
+          className={cn(
+            "mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 transition-all duration-300 sm:px-6 lg:px-8",
+            scrolled ? "h-14" : "h-16",
+          )}
+        >
           <div className="flex min-w-0 items-center gap-6 xl:gap-8">
-            <BrandMark />
+            <BrandMark inverted={isHeroOverlay} />
 
             <nav
               aria-label="Main Navigation"
@@ -404,10 +476,14 @@ export function SiteHeader() {
                       href={item.href}
                       onMouseEnter={() => handleMenuOpen(null)}
                       className={cn(
-                        "shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors",
-                        isActive
-                          ? "border-primary bg-primary/5 text-primary"
-                          : "border-transparent text-foreground/85 hover:bg-accent hover:text-primary",
+                        "shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors duration-200",
+                        isHeroOverlay
+                          ? isActive
+                            ? "border-secondary bg-white/10 text-white"
+                            : "border-transparent text-blue-100/90 hover:bg-white/10 hover:text-white"
+                          : isActive
+                            ? "border-primary bg-primary/5 text-primary"
+                            : "border-transparent text-foreground/85 hover:bg-accent hover:text-primary",
                       )}
                     >
                       {item.label}
@@ -425,23 +501,33 @@ export function SiteHeader() {
                     onClick={() => handleMenuOpen(isOpen ? null : item.id)}
                     className={cn(
                       "relative inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors duration-200",
-                      isOpen
-                        ? "bg-primary/10 text-primary"
-                        : "text-foreground/85 hover:bg-accent hover:text-primary",
+                      isHeroOverlay
+                        ? isOpen
+                          ? "bg-white/15 text-white"
+                          : "text-blue-100/90 hover:bg-white/10 hover:text-white"
+                        : isOpen
+                          ? "bg-primary/10 text-primary"
+                          : "text-foreground/85 hover:bg-accent hover:text-primary",
                     )}
                   >
                     <span>{item.label}</span>
                     <ChevronDownIcon
                       className={cn(
                         "size-3.5 shrink-0 transition-transform duration-300",
-                        isOpen && "rotate-180 text-primary",
+                        isOpen &&
+                          (isHeroOverlay
+                            ? "rotate-180 text-secondary"
+                            : "rotate-180 text-primary"),
                       )}
                     />
                     {isOpen ? (
                       <motion.span
                         layoutId="header-nav-indicator"
                         transition={{ duration: 0.32, ease: EASE_ORGANIC }}
-                        className="absolute inset-x-0 bottom-0 h-0.5 bg-primary"
+                        className={cn(
+                          "absolute inset-x-0 bottom-0 h-0.5",
+                          isHeroOverlay ? "bg-secondary" : "bg-primary",
+                        )}
                       />
                     ) : null}
                   </button>
@@ -451,11 +537,12 @@ export function SiteHeader() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2.5">
-            <ThemeToggle />
+            <ThemeToggle inverted={isHeroOverlay} />
 
             <Button
               type="button"
               size="sm"
+              variant={isHeroOverlay ? "secondary" : "default"}
               onClick={() => {
                 setOpenMenuId(null);
                 openDemoModal();
@@ -470,14 +557,82 @@ export function SiteHeader() {
               asChild
               variant="outline"
               size="sm"
-              className="hidden whitespace-nowrap md:inline-flex"
+              className={cn(
+                "hidden whitespace-nowrap md:inline-flex transition-colors duration-200",
+                isHeroOverlay &&
+                  "border-white/30 bg-white/10 text-white hover:border-white hover:bg-white/20",
+              )}
             >
               <Link href="/contact">Contact Sales</Link>
             </Button>
 
-            <MobileNav />
+            <MobileNav inverted={isHeroOverlay} />
           </div>
         </div>
+
+        {/* Section-Change Scroll-Spy Bar (visible on Home once scrolled past top) */}
+        <AnimatePresence>
+          {isHomePage && scrolled && !openMenuId ? (
+            <motion.div
+              key="section-spy-bar"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: EASE_ORGANIC }}
+              className="hidden overflow-hidden border-t border-border/60 bg-surface-container-low/85 backdrop-blur-md md:block"
+            >
+              <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 sm:px-6 lg:px-8">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                  <SparklesIcon className="size-3 text-secondary" />
+                  <span>Section</span>
+                </span>
+                <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none]">
+                  {HOME_SECTIONS.map((sec) => {
+                    const isActive = activeSectionId === sec.id;
+                    return (
+                      <a
+                        key={sec.id}
+                        href={`#${sec.id}`}
+                        className={cn(
+                          "relative shrink-0 px-2.5 py-1 text-[11px] font-medium transition-colors",
+                          isActive
+                            ? "font-semibold text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground",
+                        )}
+                      >
+                        {isActive ? (
+                          <motion.span
+                            layoutId="header-section-pill"
+                            transition={{ duration: 0.28, ease: EASE_ORGANIC }}
+                            className="absolute inset-0 bg-primary"
+                          />
+                        ) : null}
+                        <span className="relative z-10 flex items-center gap-1">
+                          <span
+                            className={cn(
+                              "font-mono text-[10px]",
+                              isActive ? "text-secondary" : "opacity-60",
+                            )}
+                          >
+                            {sec.num}
+                          </span>
+                          <span>{sec.label}</span>
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+
+        {/* Continuous Scroll Progress Hairline */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: smoothProgress }}
+          className="h-[2px] w-full origin-left bg-gradient-to-r from-primary via-secondary to-primary"
+        />
       </div>
 
       {/* OrangeHRM-style Two-Zone Split Mega-Menu Dropdown */}

@@ -270,12 +270,18 @@ export function HeroDeviceShowcase({
                 <aside className="hidden flex-col justify-between border-r border-border bg-card sm:col-span-3 sm:flex">
                   <div>
                     {/* Brand Wordmark header matching Logo component */}
-                    <div className="flex items-center gap-1.5 border-b border-border px-2.5 py-2">
-                      <span className="flex size-5 shrink-0 items-center justify-center bg-primary text-[10px] font-bold text-primary-foreground">
-                        G
+                    <div className="flex items-center gap-1.5 border-b border-border px-2 py-1.5">
+                      <span className="flex shrink-0 items-center justify-center bg-white px-1 py-0.5">
+                        <Image
+                          src="/logo.png"
+                          alt="GCode Technologies"
+                          width={44}
+                          height={14}
+                          className="h-3.5 w-auto object-contain"
+                        />
                       </span>
-                      <span className="truncate text-[11px] font-bold tracking-wide">
-                        GCODE <span className="text-primary">HRIMS</span>
+                      <span className="truncate text-[10px] font-bold tracking-wide">
+                        <span className="text-primary">HRIMS</span>
                       </span>
                     </div>
 
@@ -881,8 +887,17 @@ export function HeroDeviceShowcase({
           <div className="overflow-hidden bg-surface-container-low text-foreground">
             {/* Mobile MainHeader mirroring SidebarTrigger + Logo + HeaderUser */}
             <div className="flex items-center justify-between border-b border-border bg-card px-2 py-1.5">
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1.5">
                 <MenuIcon className="size-3 text-muted-foreground" />
+                <span className="flex shrink-0 items-center bg-white px-0.5">
+                  <Image
+                    src="/logo.png"
+                    alt="GCode Technologies"
+                    width={32}
+                    height={10}
+                    className="h-2.5 w-auto object-contain"
+                  />
+                </span>
                 <span className="text-[10px] font-bold text-foreground">
                   GCode Mobile
                 </span>

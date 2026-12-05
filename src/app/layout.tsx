@@ -25,6 +25,14 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.brandName}`,
   },
   description: SITE_CONFIG.description,
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
+  openGraph: {
+    images: [{ url: "/logo.png", alt: SITE_CONFIG.brandName }],
+  },
 };
 
 export default function RootLayout({
