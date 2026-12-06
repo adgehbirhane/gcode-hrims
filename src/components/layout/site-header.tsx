@@ -1,12 +1,12 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-} from "framer-motion";
-import { ArrowRightIcon, ChevronDownIcon } from "lucide-react";
+  ArrowRightIcon,
+  Building2Icon,
+  CalendarCheckIcon,
+  ChevronDownIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -22,20 +22,30 @@ import { MobileNav } from "./mobile-nav";
 
 export function SiteHeader() {
   const pathname = usePathname() ?? "";
-  const startsWithDarkHero = pathname !== "/about";
-  const { scrollY } = useScroll();
-  const [scrolled, setScrolled] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isWide, setIsWide] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    const next = latest > 24;
-    if (next !== scrolled) setScrolled(next);
-  });
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 60);
+    };
+    const handleResize = () => {
+      setIsWide(window.innerWidth >= 1440);
+    };
 
-  const isHeroOverlay = startsWithDarkHero && !scrolled;
+    handleScroll();
+    handleResize();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   const cancelPendingClose = useCallback(() => {
     if (closeTimerRef.current) {
@@ -87,31 +97,40 @@ export function SiteHeader() {
   }, [cancelPendingClose]);
 
   return (
-    <header
-      ref={headerRef}
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled
-          ? "border-b border-border/60 bg-background/88 py-2.5 shadow-[var(--elevation-1)] backdrop-blur-lg dark:border-white/10 dark:bg-[#11012b]/88"
-          : "bg-transparent py-4",
-      )}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
-        {/* Left: Always-Transparent Brand Logo Only */}
-        <div className="justify-self-start">
-          <BrandMark inverted={isHeroOverlay} />
+    <header ref={headerRef} className="hrims-header-wrapper">
+      <motion.div
+        layout
+        initial={false}
+        animate={{
+          maxWidth: isScrolled ? (isWide ? 1120 : 980) : 1280,
+          paddingLeft: isScrolled ? 18 : 0,
+          paddingRight: isScrolled ? 12 : 0,
+        }}
+        transition={{
+          type: "spring",
+          stiffness: 180,
+          damping: 28,
+        }}
+        className={cn(
+          "hrims-header-bar w-full",
+          isScrolled && "is-scrolled shadow-xs sm:shadow-sm",
+        )}
+      >
+        {/* Left: Brand Logo */}
+        <div className="relative z-20 shrink-0">
+          <BrandMark
+            className={cn(
+              "origin-left transition-transform duration-300",
+              isScrolled ? "scale-90 sm:scale-95" : "scale-100",
+            )}
+          />
         </div>
 
-        {/* Center: Rectangular Crisp Floating Glass Navigation */}
+        {/* Center: Clean Inline Navigation */}
         <nav
           ref={navRef}
           aria-label="Main Navigation"
-          className={cn(
-            "hidden items-center justify-self-center gap-1 rounded-sm px-2 py-1.5 transition-all duration-300 lg:flex",
-            isHeroOverlay
-              ? "border border-white/15 bg-[#1b0542]/50 text-white backdrop-blur-md shadow-[0_10px_28px_rgba(10,1,30,0.35)]"
-              : "border border-border/55 bg-card/55 text-foreground backdrop-blur-md shadow-[0_8px_24px_rgba(45,5,107,0.08)] dark:border-white/15 dark:bg-card/45",
-          )}
+          className="relative z-20 hidden items-center gap-1 lg:flex"
         >
           {TOP_NAV_ITEMS.map((item) => {
             if (item.href && !item.columns) {
@@ -125,17 +144,27 @@ export function SiteHeader() {
                   href={item.href}
                   onMouseEnter={() => handleMenuOpen(null)}
                   className={cn(
-                    "shrink-0 whitespace-nowrap rounded-sm px-4 py-1.5 text-sm font-medium transition-all duration-200",
-                    isHeroOverlay
-                      ? isActive
-                        ? "bg-white/15 font-semibold text-white"
-                        : "text-white/90 hover:bg-white/10 hover:text-white"
-                      : isActive
-                        ? "bg-primary/10 font-semibold text-primary dark:bg-primary/20 dark:text-white"
-                        : "text-foreground/80 hover:bg-surface-container-high hover:text-primary",
+                    "relative shrink-0 whitespace-nowrap rounded-[6px] px-4 py-1.5 text-sm font-medium transition-colors duration-200",
+                    isActive
+                      ? "font-semibold text-primary dark:text-white"
+                      : "text-foreground/80 hover:bg-surface-container-high/80 hover:text-primary dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white",
                   )}
                 >
-                  {item.label}
+                  {isActive ? (
+                    <>
+                      <motion.span
+                        layoutId="header-nav-active-bg"
+                        transition={{ duration: 0.25, ease: EASE_ORGANIC }}
+                        className="absolute inset-0 rounded-[6px] bg-primary/[0.08] dark:bg-primary/20"
+                      />
+                      <motion.span
+                        layoutId="header-nav-active-line"
+                        transition={{ duration: 0.25, ease: EASE_ORGANIC }}
+                        className="absolute inset-x-2.5 bottom-0 h-[2px] bg-primary dark:bg-secondary"
+                      />
+                    </>
+                  ) : null}
+                  <span className="relative z-10">{item.label}</span>
                 </Link>
               );
             }
@@ -155,24 +184,36 @@ export function SiteHeader() {
                   onMouseEnter={() => handleMenuOpen(item.id)}
                   onClick={() => handleMenuOpen(isOpen ? null : item.id)}
                   className={cn(
-                    "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-sm px-4 py-1.5 text-sm font-medium transition-all duration-200",
-                    isHeroOverlay
-                      ? isOpen || isGroupActive
-                        ? "bg-white/15 font-semibold text-white"
-                        : "text-white/90 hover:bg-white/10 hover:text-white"
-                      : isOpen || isGroupActive
-                        ? "bg-primary/10 font-semibold text-primary dark:bg-primary/20 dark:text-white"
-                        : "text-foreground/80 hover:bg-surface-container-high hover:text-primary",
+                    "relative inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[6px] px-4 py-1.5 text-sm font-medium transition-colors duration-200",
+                    isGroupActive
+                      ? "font-semibold text-primary dark:text-white"
+                      : isOpen
+                        ? "bg-surface-container-high/80 text-primary dark:bg-white/10 dark:text-white"
+                        : "text-foreground/80 hover:bg-surface-container-high/80 hover:text-primary dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white",
                   )}
                 >
-                  <span>{item.label}</span>
+                  {isGroupActive ? (
+                    <>
+                      <motion.span
+                        layoutId="header-nav-active-bg"
+                        transition={{ duration: 0.25, ease: EASE_ORGANIC }}
+                        className="absolute inset-0 rounded-[6px] bg-primary/[0.08] dark:bg-primary/20"
+                      />
+                      <motion.span
+                        layoutId="header-nav-active-line"
+                        transition={{ duration: 0.25, ease: EASE_ORGANIC }}
+                        className="absolute inset-x-2.5 bottom-0 h-[2px] bg-primary dark:bg-secondary"
+                      />
+                    </>
+                  ) : null}
+                  <span className="relative z-10">{item.label}</span>
                   <ChevronDownIcon
                     className={cn(
-                      "size-3.5 shrink-0 transition-transform duration-300",
+                      "relative z-10 size-3.5 shrink-0 transition-transform duration-300",
                       isOpen &&
-                        (isHeroOverlay
-                          ? "rotate-180 text-secondary"
-                          : "rotate-180 text-primary"),
+                        (isGroupActive
+                          ? "rotate-180 text-current"
+                          : "rotate-180 text-primary dark:text-secondary"),
                     )}
                   />
                 </button>
@@ -188,29 +229,46 @@ export function SiteHeader() {
                       style={{ transformOrigin: "top left" }}
                       className="absolute left-0 top-full z-50 w-76 pt-3"
                     >
-                      <div className="border border-border bg-card p-2 text-foreground shadow-[var(--elevation-4)]">
+                      <div className="rounded-[8px] border border-border bg-card p-2 text-foreground shadow-[var(--elevation-4)]">
                         <ul className="space-y-1">
-                          {item.columns[0].items.map((link) => (
-                            <li key={link.label}>
-                              <Link
-                                href={link.href}
-                                onClick={() => setOpenMenuId(null)}
-                                className="group flex items-center justify-between gap-3 border-l-2 border-transparent px-3 py-2.5 transition-colors hover:border-l-primary hover:bg-surface-container-low"
-                              >
-                                <div>
-                                  <span className="block text-sm font-semibold text-foreground group-hover:text-primary">
-                                    {link.label}
-                                  </span>
-                                  {link.description ? (
-                                    <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
-                                      {link.description}
+                          {item.columns[0].items.map((link) => {
+                            const Icon =
+                              link.href === "/contact"
+                                ? CalendarCheckIcon
+                                : Building2Icon;
+                            const isSubActive = pathname.startsWith(link.href);
+                            return (
+                              <li key={link.label}>
+                                <Link
+                                  href={link.href}
+                                  onClick={() => setOpenMenuId(null)}
+                                  className={cn(
+                                    "group flex items-start justify-between gap-3 border-l-2 px-3 py-2.5 transition-colors hover:border-l-primary hover:bg-surface-container-low",
+                                    isSubActive
+                                      ? "border-l-primary bg-surface-container-low"
+                                      : "border-transparent",
+                                  )}
+                                >
+                                  <div className="flex items-start gap-2.5">
+                                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center bg-primary/10 text-primary">
+                                      <Icon className="size-3.5" />
                                     </span>
-                                  ) : null}
-                                </div>
-                                <ArrowRightIcon className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-primary group-hover:opacity-100" />
-                              </Link>
-                            </li>
-                          ))}
+                                    <div>
+                                      <span className="block text-sm font-semibold text-foreground group-hover:text-primary">
+                                        {link.label}
+                                      </span>
+                                      {link.description ? (
+                                        <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
+                                          {link.description}
+                                        </span>
+                                      ) : null}
+                                    </div>
+                                  </div>
+                                  <ArrowRightIcon className="mt-1 size-3.5 shrink-0 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-primary group-hover:opacity-100" />
+                                </Link>
+                              </li>
+                            );
+                          })}
                         </ul>
                       </div>
                     </motion.div>
@@ -222,11 +280,11 @@ export function SiteHeader() {
         </nav>
 
         {/* Right: Theme Icon Only (+ mobile menu trigger on small screens) */}
-        <div className="flex items-center justify-self-end gap-2">
-          <ThemeToggle inverted={isHeroOverlay} />
-          <MobileNav inverted={isHeroOverlay} />
+        <div className="relative z-20 flex shrink-0 items-center gap-2">
+          <ThemeToggle />
+          <MobileNav />
         </div>
-      </div>
+      </motion.div>
     </header>
   );
 }

@@ -14,16 +14,16 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <TrustStripSection />
+      <ScrollSectionBand>
+        <TrustStripSection />
+      </ScrollSectionBand>
       <ScrollSectionBand>
         <HighlightsSection />
       </ScrollSectionBand>
       <ScrollSectionBand>
         <SpotlightSection />
       </ScrollSectionBand>
-      <ScrollSectionBand>
-        <PlatformStackSection />
-      </ScrollSectionBand>
+      <PlatformStackSection />
       <ScrollSectionBand>
         <RoiImpactSection />
       </ScrollSectionBand>

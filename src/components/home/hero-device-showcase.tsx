@@ -65,7 +65,7 @@ export function HeroDeviceShowcase() {
         aria-hidden="true"
         viewBox="0 0 680 460"
         fill="none"
-        className="pointer-events-none absolute -top-8 -right-8 -left-12 h-[118%] w-[118%] opacity-35"
+        className="pointer-events-none absolute -top-8 -right-8 -left-12 h-[118%] w-[118%] opacity-45 dark:opacity-35"
       >
         <motion.path
           d="M-40 310C80 260 150 380 290 340C430 300 500 120 710 150"
@@ -80,7 +80,7 @@ export function HeroDeviceShowcase() {
           d="M-30 345C110 295 190 405 335 355C480 305 530 150 720 185"
           stroke="currentColor"
           strokeWidth="1"
-          className="text-blue-200"
+          className="text-primary/45 dark:text-blue-200"
           initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 0.75 }}
           transition={{ duration: 1.6, delay: 0.15, ease: EASE_ORGANIC }}
@@ -89,7 +89,7 @@ export function HeroDeviceShowcase() {
           d="M-20 380C140 330 230 430 380 370C530 310 560 180 730 220"
           stroke="currentColor"
           strokeWidth="0.9"
-          className="text-blue-300"
+          className="text-primary/30 dark:text-blue-300"
           initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 0.55 }}
           transition={{ duration: 1.8, delay: 0.25, ease: EASE_ORGANIC }}
@@ -106,7 +106,7 @@ export function HeroDeviceShowcase() {
         style={shouldReduceMotion ? undefined : { x: laptopX, y: laptopY }}
         className="relative z-10 w-full sm:ml-[7%] sm:w-[86%]"
       >
-        <div className="border-[6px] border-slate-900 bg-slate-900 shadow-[0_28px_70px_-15px_rgba(17,1,43,0.72)] sm:border-[10px]">
+        <div className="border-[6px] border-slate-900 bg-slate-900 shadow-[0_28px_70px_-18px_rgba(45,5,107,0.28)] dark:border-slate-800 dark:shadow-[0_28px_70px_-15px_rgba(17,1,43,0.72)] sm:border-[10px]">
           <div className="mx-auto mb-1 flex h-2 w-14 items-center justify-center bg-slate-950">
             <span className="size-1 bg-blue-400/70" />
           </div>
@@ -118,6 +118,10 @@ export function HeroDeviceShowcase() {
               fill
               priority
               className="object-cover object-top"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.08]"
             />
           </div>
         </div>
@@ -151,7 +155,7 @@ export function HeroDeviceShowcase() {
         <div className="relative flex items-end">
           <div className="-mr-2 mb-3 h-28 w-4 -skew-x-12 bg-slate-900/90 shadow-md" />
 
-          <div className="w-full border-[5px] border-slate-900 bg-slate-900 shadow-[0_24px_50px_-10px_rgba(17,1,43,0.78)]">
+          <div className="w-full border-[5px] border-slate-900 bg-slate-900 shadow-[0_24px_50px_-12px_rgba(45,5,107,0.3)] dark:border-slate-800 dark:shadow-[0_24px_50px_-10px_rgba(17,1,43,0.78)]">
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
               <Image
                 src="/images/hero-tablet-dashboard.png"
@@ -159,6 +163,10 @@ export function HeroDeviceShowcase() {
                 fill
                 priority
                 className="object-cover object-top"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.08]"
               />
             </div>
           </div>
@@ -174,7 +182,7 @@ export function HeroDeviceShowcase() {
         whileHover={shouldReduceMotion ? undefined : { y: -8, scale: 1.02 }}
         transition={{ duration: 0.65, delay: 0.34, ease: EASE_ORGANIC }}
         style={shouldReduceMotion ? undefined : { x: phoneX, y: phoneY }}
-        className="relative z-30 mx-auto mt-6 w-[50%] sm:mx-0 sm:mt-0 sm:absolute sm:-bottom-4 sm:right-0 sm:w-[19%]"
+        className="relative z-30 ml-auto -mt-12 mr-2 w-[36%] sm:mr-0 sm:mt-0 sm:absolute sm:-bottom-4 sm:right-0 sm:w-[19%]"
       >
         <motion.div
           animate={shouldReduceMotion ? undefined : { y: [0, -5, 0] }}
@@ -188,7 +196,7 @@ export function HeroDeviceShowcase() {
                   ease: "easeInOut",
                 }
           }
-          className="border-[5px] border-slate-950 bg-slate-950 shadow-[0_28px_60px_-10px_rgba(17,1,43,0.85)]"
+          className="border-[5px] border-slate-950 bg-slate-950 shadow-[0_28px_60px_-14px_rgba(45,5,107,0.34)] dark:border-slate-800 dark:shadow-[0_28px_60px_-10px_rgba(17,1,43,0.85)]"
         >
           <div className="mx-auto mb-0.5 flex h-2 w-10 items-center justify-center bg-slate-950">
             <span className="h-0.5 w-5 bg-slate-700" />
@@ -201,6 +209,10 @@ export function HeroDeviceShowcase() {
               fill
               priority
               className="object-cover object-top"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.08]"
             />
           </div>
         </motion.div>

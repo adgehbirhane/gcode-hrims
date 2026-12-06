@@ -130,7 +130,17 @@ export function PricingEstimator() {
                   {tier.includesHeader}
                 </div>
 
-                {/* Categorized Comparison Rows (mirrors BambooHR .table.comparison) */}
+                {/* Scannable Key Features Summary */}
+                <ul className="space-y-2 border-b border-border bg-surface-container-low/50 px-7 py-5 text-xs text-foreground">
+                  {tier.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2">
+                      <CheckCircle2Icon className="mt-0.5 size-3.5 shrink-0 text-secondary" />
+                      <span className="leading-snug">{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Categorized Comparison Rows */}
                 <div className="flex-1 divide-y divide-border">
                   {tier.groups.map((group) => (
                     <div key={group.category} className="p-7 space-y-4">
@@ -163,9 +173,25 @@ export function PricingEstimator() {
       <Reveal className="mt-14 border border-border bg-surface-container p-6 sm:p-8 shadow-[var(--elevation-1)]">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
           <div className="space-y-4 lg:col-span-8">
-            <p className="text-xs font-bold uppercase tracking-widest text-primary">
-              Tailor Your Estimate
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-bold uppercase tracking-widest text-primary">
+                Tailor Your Estimate
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setHeadcount("500-2500");
+                  setHosting("on-premise");
+                  setSelectedAddOns([
+                    "Automated Payroll & Statutory Tax",
+                    "Biometric Face & Gate Attendance",
+                  ]);
+                }}
+                className="text-xs font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+              >
+                Reset defaults
+              </button>
+            </div>
             <h3 className="text-2xl font-bold text-foreground">
               Configure workforce size, hosting &amp; add-on capabilities
             </h3>
@@ -175,22 +201,39 @@ export function PricingEstimator() {
                 Workforce Headcount
               </p>
               <div className="flex flex-wrap gap-2">
-                {HEADCOUNT_BANDS.map((band) => (
-                  <button
-                    key={band.id}
-                    type="button"
-                    aria-pressed={headcount === band.id}
-                    onClick={() => setHeadcount(band.id)}
-                    className={cn(
-                      "border px-4 py-2 text-xs font-semibold transition-colors",
-                      headcount === band.id
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-card text-foreground hover:border-primary/40",
-                    )}
-                  >
-                    {band.label}
-                  </button>
-                ))}
+                {HEADCOUNT_BANDS.map((band) => {
+                  const isActive = headcount === band.id;
+                  return (
+                    <button
+                      key={band.id}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => setHeadcount(band.id)}
+                      className={cn(
+                        "relative border px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98]",
+                        isActive
+                          ? "border-primary/35 text-primary dark:border-primary/50 dark:text-white"
+                          : "border-border bg-card text-foreground hover:border-primary/40 hover:text-primary",
+                      )}
+                    >
+                      {isActive ? (
+                        <>
+                          <motion.span
+                            layoutId="pricing-headcount-bg"
+                            transition={{ duration: 0.25, ease: EASE_ORGANIC }}
+                            className="absolute inset-0 bg-primary/[0.08] dark:bg-primary/20"
+                          />
+                          <motion.span
+                            layoutId="pricing-headcount-line"
+                            transition={{ duration: 0.25, ease: EASE_ORGANIC }}
+                            className="absolute inset-x-0 bottom-0 h-[2px] bg-primary dark:bg-secondary"
+                          />
+                        </>
+                      ) : null}
+                      <span className="relative z-10">{band.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -200,32 +243,50 @@ export function PricingEstimator() {
                   Hosting Environment
                 </p>
                 <div className="flex gap-2">
-                  <button
-                    type="button"
-                    aria-pressed={hosting === "cloud"}
-                    onClick={() => setHosting("cloud")}
-                    className={cn(
-                      "border px-4 py-2 text-xs font-semibold transition-colors",
-                      hosting === "cloud"
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-card text-foreground hover:border-primary/40",
-                    )}
-                  >
-                    Managed Cloud
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={hosting === "on-premise"}
-                    onClick={() => setHosting("on-premise")}
-                    className={cn(
-                      "border px-4 py-2 text-xs font-semibold transition-colors",
-                      hosting === "on-premise"
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-card text-foreground hover:border-primary/40",
-                    )}
-                  >
-                    On-Premise Sovereign
-                  </button>
+                  {(
+                    [
+                      { id: "cloud", label: "Managed Cloud" },
+                      { id: "on-premise", label: "On-Premise Sovereign" },
+                    ] as const
+                  ).map((option) => {
+                    const isActive = hosting === option.id;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => setHosting(option.id)}
+                        className={cn(
+                          "relative border px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98]",
+                          isActive
+                            ? "border-primary/35 text-primary dark:border-primary/50 dark:text-white"
+                            : "border-border bg-card text-foreground hover:border-primary/40 hover:text-primary",
+                        )}
+                      >
+                        {isActive ? (
+                          <>
+                            <motion.span
+                              layoutId="pricing-hosting-bg"
+                              transition={{
+                                duration: 0.25,
+                                ease: EASE_ORGANIC,
+                              }}
+                              className="absolute inset-0 bg-primary/[0.08] dark:bg-primary/20"
+                            />
+                            <motion.span
+                              layoutId="pricing-hosting-line"
+                              transition={{
+                                duration: 0.25,
+                                ease: EASE_ORGANIC,
+                              }}
+                              className="absolute inset-x-0 bottom-0 h-[2px] bg-primary dark:bg-secondary"
+                            />
+                          </>
+                        ) : null}
+                        <span className="relative z-10">{option.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -237,21 +298,22 @@ export function PricingEstimator() {
                   {ADD_ONS.map((addon) => {
                     const active = selectedAddOns.includes(addon.label);
                     return (
-                      <button
+                      <motion.button
                         key={addon.id}
                         type="button"
+                        whileTap={{ scale: 0.98 }}
                         aria-pressed={active}
                         onClick={() => toggleAddOn(addon.label)}
                         className={cn(
                           "border px-3 py-1.5 text-xs font-medium transition-colors",
                           active
-                            ? "border-primary bg-primary/10 text-primary font-semibold"
-                            : "border-border bg-card text-muted-foreground hover:border-primary/40",
+                            ? "border-primary/40 border-b-2 border-b-primary bg-primary/[0.08] font-semibold text-primary dark:border-primary/50 dark:border-b-secondary dark:bg-primary/20 dark:text-white"
+                            : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground",
                         )}
                       >
                         {active ? "✓ " : "+ "}
                         {addon.label}
-                      </button>
+                      </motion.button>
                     );
                   })}
                 </div>

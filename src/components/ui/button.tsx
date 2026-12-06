@@ -5,17 +5,18 @@ import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none text-sm font-semibold tracking-wide transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none text-sm font-semibold tracking-wide transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground hover:bg-blue-600 shadow-[var(--elevation-1)]",
+          "bg-primary text-primary-foreground hover:bg-primary/90 shadow-[var(--elevation-1)]",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-orange-400 shadow-[var(--elevation-1)]",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-[var(--elevation-1)]",
         outline:
-          "border border-border bg-card text-foreground hover:border-primary/50 hover:bg-accent",
-        ghost: "hover:bg-accent text-foreground",
+          "border border-border bg-card text-foreground hover:border-primary/50 hover:bg-primary/[0.05] hover:text-primary dark:hover:bg-primary/15 dark:hover:text-white",
+        ghost:
+          "text-foreground hover:bg-primary/[0.06] hover:text-primary dark:hover:bg-primary/15 dark:hover:text-white",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

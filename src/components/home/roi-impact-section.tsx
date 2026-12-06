@@ -31,7 +31,7 @@ export function RoiImpactSection() {
 
         <StaggerGrid className="mt-12 grid divide-y divide-border overflow-hidden border border-border bg-card shadow-[var(--elevation-1)] md:grid-cols-3 md:divide-x md:divide-y-0">
           {ROI_METRICS.map((item) => (
-            <StaggerItem key={item.id}>
+            <StaggerItem key={item.id} interactive>
               <div className="flex h-full flex-col items-center justify-between p-8 text-center transition-colors hover:bg-surface-container-low/60">
                 <div className="space-y-4">
                   <div className="mx-auto flex size-12 items-center justify-center bg-primary/10 text-primary">

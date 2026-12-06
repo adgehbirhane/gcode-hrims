@@ -55,17 +55,21 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
   },
 ];
 
-export const TRUST_SECTORS = [
-  "Federal Ministries",
-  "Civil Service Commissions",
-  "Public Universities",
-  "Regional Bureaus",
-  "Zonal Administrations",
-  "Woreda & District Offices",
-  "Teaching Hospitals",
-  "Research Institutes",
-  "Public Utilities",
-  "State-Owned Enterprises",
+export const TRUSTED_CUSTOMERS = [
+  {
+    id: "dbu",
+    name: "Debre Birhan University",
+    category: "Public Higher Education",
+    logoSrc: "/images/customers/dbu-logo.png",
+    logoAlt: "Debre Birhan University logo",
+  },
+  {
+    id: "abukelemsis",
+    name: "North Shoa Diocese",
+    category: "Diocesan Administration",
+    logoSrc: "/images/customers/abukelemsis-logo.png",
+    logoAlt: "North Shoa Diocese logo",
+  },
 ] as const;
 
 export const FOOTER_COLUMNS = [

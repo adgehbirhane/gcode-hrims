@@ -403,6 +403,16 @@
     letter-spacing: var(--tracking-normal);
   }
 
+  ::selection {
+    background-color: rgba(116, 36, 235, 0.2);
+    color: inherit;
+  }
+
+  .dark ::selection {
+    background-color: rgba(255, 110, 3, 0.3);
+    color: #ffffff;
+  }
+
   input,
   textarea,
   select {
@@ -449,6 +459,22 @@
 }
 
 .bg-institutional-hero {
+  background-color: #f7f4ff;
+  background-image:
+    radial-gradient(
+      ellipse 66% 54% at 74% 58%,
+      rgba(255, 110, 3, 0.1) 0%,
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 92% 72% at 34% 48%,
+      rgba(116, 36, 235, 0.12) 0%,
+      rgba(232, 220, 255, 0.42) 48%,
+      rgba(248, 246, 255, 1) 88%
+    );
+}
+
+.dark .bg-institutional-hero {
   background-color: #11012b;
   background-image:
     radial-gradient(
@@ -474,6 +500,13 @@
 
 .bg-blueprint-grid {
   background-image:
+    linear-gradient(to right, rgba(45, 5, 107, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 5, 107, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .bg-blueprint-grid {
+  background-image:
     linear-gradient(to right, rgba(208, 184, 255, 0.14) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(208, 184, 255, 0.14) 1px, transparent 1px);
   background-size: 40px 40px;
@@ -490,4 +523,121 @@
 
 .animate-hrims-marquee {
   animation: hrims-marquee 36s linear infinite;
+}
+
+/* Floating spring dock header on scroll (matching Erkab header behavior) */
+.hrims-header-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  z-index: 50;
+  width: min(100% - 24px, 1280px);
+  padding: 8px 0 0;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .hrims-header-wrapper {
+    width: min(100% - 32px, 1280px);
+    padding: 10px 0 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hrims-header-wrapper {
+    width: min(100% - 48px, 1280px);
+    padding: 12px 0 0;
+  }
+}
+
+@media (min-width: 1560px) {
+  .hrims-header-wrapper {
+    width: min(100% - 64px, 1280px);
+  }
+}
+
+.hrims-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+  border-radius: 10px;
+  position: relative;
+  border: 1px solid transparent;
+  background: transparent;
+  pointer-events: auto;
+  height: 56px;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    backdrop-filter 0.35s ease,
+    -webkit-backdrop-filter 0.35s ease;
+}
+
+@media (min-width: 640px) {
+  .hrims-header-bar {
+    height: 64px;
+  }
+}
+
+.hrims-header-bar.is-scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(48px) saturate(200%);
+  -webkit-backdrop-filter: blur(48px) saturate(200%);
+  border-color: rgba(208, 184, 255, 0.45);
+  box-shadow:
+    0 12px 36px -4px rgba(17, 1, 43, 0.12),
+    0 4px 12px -2px rgba(17, 1, 43, 0.05),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .hrims-header-bar.is-scrolled {
+  background: rgba(17, 1, 43, 0.92);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 12px 36px -4px rgba(0, 0, 0, 0.45),
+    0 4px 12px -2px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hrims-header-bar:before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(48px) saturate(200%);
+  -webkit-backdrop-filter: blur(48px) saturate(200%);
+  border: 1px solid rgba(208, 184, 255, 0.45);
+  box-shadow:
+    0 12px 36px -4px rgba(17, 1, 43, 0.12),
+    0 4px 12px -2px rgba(17, 1, 43, 0.05),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease-in-out,
+    visibility 0s 0.35s;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.dark .hrims-header-bar:before {
+  background: rgba(17, 1, 43, 0.92);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 12px 36px -4px rgba(0, 0, 0, 0.45),
+    0 4px 12px -2px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hrims-header-bar.is-scrolled:before {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.35s ease-in-out,
+    visibility 0s;
 }

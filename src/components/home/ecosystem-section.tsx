@@ -1,7 +1,14 @@
 "use client";
 
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
+import { useRef } from "react";
 
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { ModuleIcon } from "@/components/shared/module-icon";
@@ -13,10 +20,18 @@ import { ECOSYSTEM_NODES } from "@/data/modules";
 
 export function EcosystemSection() {
   const { openDemoModal } = useDemoModal();
+  const sectionRef = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const hubY = useTransform(scrollYProgress, [0, 1], [14, -14]);
 
   return (
     <section
       id="ecosystem"
+      ref={sectionRef}
       className="relative overflow-hidden bg-blue-950 text-white"
     >
       <SectionCurve fillClassName="fill-background" flip />
@@ -37,7 +52,10 @@ export function EcosystemSection() {
         </Reveal>
 
         <Reveal delay={0.06} className="mx-auto mt-10 max-w-4xl">
-          <div className="border border-white/20 bg-[#11012b] shadow-[var(--elevation-5)]">
+          <motion.div
+            style={{ y: shouldReduceMotion ? 0 : hubY }}
+            className="border border-white/20 bg-[#11012b] shadow-[var(--elevation-5)]"
+          >
             <div className="flex items-center justify-between border-b border-white/10 bg-[#18023b] px-4 py-2 text-[11px] text-purple-100/80">
               <span className="font-mono tracking-wide">
                 Platform Hub · Live Synchronization
@@ -54,7 +72,7 @@ export function EcosystemSection() {
                 className="object-cover"
               />
             </div>
-          </div>
+          </motion.div>
         </Reveal>
 
         <StaggerGrid className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

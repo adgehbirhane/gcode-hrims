@@ -4,6 +4,7 @@ import type * as React from "react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { BackToTop } from "@/components/shared/back-to-top";
 import { DemoModalProvider } from "@/components/shared/demo-modal-provider";
 import { MotionProvider } from "@/components/shared/motion";
 import { ThemeProvider } from "@/components/shared/theme-provider";
@@ -80,6 +81,7 @@ export default function RootLayout({
                 {children}
               </main>
               <SiteFooter />
+              <BackToTop />
             </DemoModalProvider>
           </MotionProvider>
         </ThemeProvider>

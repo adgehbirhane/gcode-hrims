@@ -1,12 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import {
-  ArrowDownIcon,
-  ArrowRightIcon,
-  CheckCircle2Icon,
-  LayersIcon,
-} from "lucide-react";
+import { ArrowDownIcon, ArrowRightIcon, CheckCircle2Icon } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 
@@ -32,12 +27,12 @@ export function HeroSection() {
     <section
       id="hero"
       ref={heroRef}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-institutional-hero text-white"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-institutional-hero text-foreground transition-colors duration-300 dark:text-white"
     >
       <motion.div
         aria-hidden="true"
         style={{ y: gridY }}
-        className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-45"
+        className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-75 dark:opacity-45"
       />
 
       {/* Ambient Royal Purple + Secondary Orange Motion Depth Orbs */}
@@ -50,7 +45,7 @@ export function HeroSection() {
           repeat: Number.POSITIVE_INFINITY,
           ease: "easeInOut",
         }}
-        className="pointer-events-none absolute top-12 right-[8%] size-[420px] rounded-full bg-secondary/12 blur-[110px]"
+        className="pointer-events-none absolute top-12 right-[8%] size-[420px] rounded-full bg-secondary/14 blur-[110px] dark:bg-secondary/12"
       />
       <motion.div
         aria-hidden="true"
@@ -61,7 +56,7 @@ export function HeroSection() {
           repeat: Number.POSITIVE_INFINITY,
           ease: "easeInOut",
         }}
-        className="pointer-events-none absolute bottom-12 -left-24 size-[380px] rounded-full bg-blue-400/18 blur-[120px]"
+        className="pointer-events-none absolute bottom-12 -left-24 size-[380px] rounded-full bg-primary/14 blur-[120px] dark:bg-blue-400/18"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-24 lg:pb-16">
@@ -71,22 +66,14 @@ export function HeroSection() {
             style={{ y: leftColumnY }}
             className="space-y-5 lg:col-span-5"
           >
-            <Reveal immediate delay={0.01} y={10}>
-              <div className="inline-flex items-center gap-2 border border-white/20 bg-white/8 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-purple-100">
-                <LayersIcon className="size-3.5 text-secondary" />
-                <span>Multilayer HRIMS · Recruitment to Retirement</span>
-              </div>
-            </Reveal>
-
             <Reveal immediate delay={0.04} y={14}>
-              <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.12] text-balance">
-                Unified HR,{" "}
-                <span className="text-secondary">Biometrics &amp; Payroll</span>
+              <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl lg:leading-[1.12] text-balance dark:text-white">
+                gCODE <span className="text-secondary">HRIMS</span>
               </h1>
             </Reveal>
 
             <Reveal immediate delay={0.1} y={12}>
-              <p className="max-w-md text-base text-purple-100/90 leading-relaxed sm:text-lg">
+              <p className="max-w-md text-base text-muted-foreground leading-relaxed sm:text-lg dark:text-purple-100/90">
                 From headquarters to branch and campus—manage people,
                 attendance, approvals, and payroll in one clear system.
               </p>
@@ -108,7 +95,7 @@ export function HeroSection() {
                   asChild
                   variant="outline"
                   size="lg"
-                  className="border-white/25 bg-white/5 text-white hover:border-white/50 hover:bg-white/10"
+                  className="border-border bg-card/85 text-foreground hover:border-primary/50 hover:bg-card dark:border-white/25 dark:bg-white/5 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/10"
                 >
                   <Link href="/#platform">
                     Explore Platform
@@ -119,7 +106,7 @@ export function HeroSection() {
             </Reveal>
 
             <Reveal immediate delay={0.2} y={8}>
-              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-4 text-xs font-medium text-purple-100/85">
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/80 pt-4 text-xs font-medium text-muted-foreground dark:border-white/15 dark:text-purple-100/85">
                 <li className="inline-flex items-center gap-1.5">
                   <CheckCircle2Icon className="size-3.5 text-secondary" />
                   <span>5-Tier Org Isolation</span>
@@ -148,6 +135,15 @@ export function HeroSection() {
           </motion.div>
         </div>
       </div>
+
+      <Link
+        href="/#highlights"
+        aria-label="Scroll to platform highlights"
+        className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 border border-border bg-card/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-foreground/80 backdrop-blur-sm transition-colors hover:border-primary/50 hover:text-primary dark:border-white/15 dark:bg-white/5 dark:text-purple-100/80 dark:hover:border-white/35 dark:hover:text-white lg:inline-flex"
+      >
+        <span>Scroll to explore</span>
+        <ArrowDownIcon className="size-3 text-secondary" />
+      </Link>
     </section>
   );
 }

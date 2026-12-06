@@ -117,23 +117,40 @@ export function RolesCarouselSection() {
               }}
               className="flex flex-wrap gap-2 border-b border-border pb-4"
             >
-              {ROLE_VOICE_CARDS.map((card, idx) => (
-                <button
-                  key={card.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === activeIndex}
-                  onClick={() => setActiveIndex(idx)}
-                  className={cn(
-                    "border px-3.5 py-1.5 text-xs font-semibold transition-colors",
-                    idx === activeIndex
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-surface-container-low text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {card.role}
-                </button>
-              ))}
+              {ROLE_VOICE_CARDS.map((card, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={card.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveIndex(idx)}
+                    className={cn(
+                      "relative border px-3.5 py-1.5 text-xs font-semibold transition-colors active:scale-[0.98]",
+                      isActive
+                        ? "border-primary/35 text-primary dark:border-primary/50 dark:text-white"
+                        : "border-border bg-surface-container-low text-muted-foreground hover:border-primary/40 hover:text-foreground",
+                    )}
+                  >
+                    {isActive ? (
+                      <>
+                        <motion.span
+                          layoutId="roles-active-tab-bg"
+                          transition={{ duration: 0.25, ease: EASE_ORGANIC }}
+                          className="absolute inset-0 bg-primary/[0.08] dark:bg-primary/20"
+                        />
+                        <motion.span
+                          layoutId="roles-active-tab-line"
+                          transition={{ duration: 0.25, ease: EASE_ORGANIC }}
+                          className="absolute inset-x-0 bottom-0 h-[2px] bg-primary dark:bg-secondary"
+                        />
+                      </>
+                    ) : null}
+                    <span className="relative z-10">{card.role}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <AnimatePresence mode="wait">

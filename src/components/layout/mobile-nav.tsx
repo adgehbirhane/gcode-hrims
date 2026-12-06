@@ -28,10 +28,10 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
         aria-label="Open navigation menu"
         onClick={() => setOpen(true)}
         className={cn(
-          "rounded-sm size-9 transition-colors duration-200",
+          "rounded-[6px] size-9 transition-colors duration-200",
           inverted
             ? "border-white/25 bg-white/10 text-white hover:border-white/50 hover:bg-white/20"
-            : "border-border/60 bg-card/55 backdrop-blur-md",
+            : "border-border/60 bg-transparent hover:bg-surface-container-high",
         )}
       >
         <MenuIcon className="size-4" />
@@ -74,7 +74,9 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                     onClick={() => setOpen(false)}
                     className={cn(
                       "py-3 text-sm font-semibold transition-colors hover:text-primary",
-                      isActive ? "text-primary font-bold" : "text-foreground",
+                      isActive
+                        ? "border-l-2 border-primary bg-primary/[0.07] pl-3 font-bold text-primary dark:border-secondary dark:bg-primary/20 dark:text-white"
+                        : "text-foreground",
                     )}
                   >
                     {item.label}
@@ -108,17 +110,27 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                             {col.heading}
                           </p>
                           <ul className="space-y-1">
-                            {col.items.map((link) => (
-                              <li key={link.label}>
-                                <Link
-                                  href={link.href}
-                                  onClick={() => setOpen(false)}
-                                  className="block py-1 text-xs text-muted-foreground hover:text-primary"
-                                >
-                                  {link.label}
-                                </Link>
-                              </li>
-                            ))}
+                            {col.items.map((link) => {
+                              const isSubActive = pathname.startsWith(
+                                link.href,
+                              );
+                              return (
+                                <li key={link.label}>
+                                  <Link
+                                    href={link.href}
+                                    onClick={() => setOpen(false)}
+                                    className={cn(
+                                      "block py-1 text-xs transition-colors hover:text-primary",
+                                      isSubActive
+                                        ? "border-l-2 border-primary bg-primary/[0.07] pl-2 font-semibold text-primary dark:border-secondary dark:text-white"
+                                        : "text-muted-foreground",
+                                    )}
+                                  >
+                                    {link.label}
+                                  </Link>
+                                </li>
+                              );
+                            })}
                           </ul>
                         </div>
                       ))}

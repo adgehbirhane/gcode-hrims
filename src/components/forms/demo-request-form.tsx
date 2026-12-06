@@ -10,11 +10,20 @@ import { EASE_ORGANIC } from "@/components/shared/motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, SelectField, Textarea } from "@/components/ui/input";
-
+import { cn } from "@/lib/utils";
 import {
   type DemoRequestInput,
   demoRequestSchema,
 } from "@/lib/validations/demo-request";
+
+const QUICK_MODULES = [
+  "Employee & Org",
+  "Recruitment Portal",
+  "Biometric Attendance",
+  "Payroll & Finance",
+  "11 Request Desks",
+  "CR-80 ID Cards",
+] as const;
 
 interface DemoRequestFormProps {
   initialInterests?: string[];
@@ -27,6 +36,8 @@ export function DemoRequestForm({
 }: DemoRequestFormProps) {
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [pickedModules, setPickedModules] =
+    useState<string[]>(initialInterests);
 
   const defaultNotes =
     initialInterests.length > 0
@@ -51,9 +62,23 @@ export function DemoRequestForm({
 
   useEffect(() => {
     if (initialInterests.length > 0) {
+      setPickedModules(initialInterests);
       setValue("notes", `Interested in: ${initialInterests.join(", ")}`);
     }
   }, [initialInterests, setValue]);
+
+  function toggleQuickModule(label: string) {
+    setPickedModules((prev) => {
+      const next = prev.includes(label)
+        ? prev.filter((item) => item !== label)
+        : [...prev, label];
+      setValue(
+        "notes",
+        next.length > 0 ? `Interested in: ${next.join(", ")}` : "",
+      );
+      return next;
+    });
+  }
 
   async function onSubmit(data: DemoRequestInput) {
     setServerError(null);
@@ -147,6 +172,7 @@ export function DemoRequestForm({
                     </label>
                     <Input
                       id="fullName"
+                      autoComplete="name"
                       placeholder="Abebe Bikila"
                       aria-invalid={Boolean(errors.fullName)}
                       {...register("fullName")}
@@ -168,6 +194,7 @@ export function DemoRequestForm({
                     <Input
                       id="workEmail"
                       type="email"
+                      autoComplete="email"
                       placeholder="name@institution.gov.et"
                       aria-invalid={Boolean(errors.workEmail)}
                       {...register("workEmail")}
@@ -189,6 +216,7 @@ export function DemoRequestForm({
                   </label>
                   <Input
                     id="organizationName"
+                    autoComplete="organization"
                     placeholder="Ministry / University / Regional Bureau"
                     aria-invalid={Boolean(errors.organizationName)}
                     {...register("organizationName")}
@@ -258,6 +286,37 @@ export function DemoRequestForm({
                     </SelectField>
                   </div>
                 </div>
+
+                {!compact ? (
+                  <div className="space-y-2">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Quick-Select Focus Areas
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {QUICK_MODULES.map((mod) => {
+                        const active = pickedModules.includes(mod);
+                        return (
+                          <motion.button
+                            key={mod}
+                            type="button"
+                            whileTap={{ scale: 0.98 }}
+                            aria-pressed={active}
+                            onClick={() => toggleQuickModule(mod)}
+                            className={cn(
+                              "border px-2.5 py-1 text-xs font-medium transition-colors",
+                              active
+                                ? "border-primary/40 border-b-2 border-b-primary bg-primary/[0.08] font-semibold text-primary dark:border-primary/50 dark:border-b-secondary dark:bg-primary/20 dark:text-white"
+                                : "border-border bg-surface-container-low text-muted-foreground hover:border-primary/40 hover:text-foreground",
+                            )}
+                          >
+                            {active ? "✓ " : "+ "}
+                            {mod}
+                          </motion.button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : null}
 
                 <div className="space-y-1.5">
                   <label

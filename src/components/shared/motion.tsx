@@ -3,6 +3,7 @@
 import {
   MotionConfig,
   motion,
+  useReducedMotion,
   useScroll,
   useTransform,
   type Variants,
@@ -191,6 +192,7 @@ export function ScrollSectionBand({
   className,
 }: ScrollSectionBandProps) {
   const ref = React.useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 92%", "start 48%"],
@@ -200,7 +202,12 @@ export function ScrollSectionBand({
 
   return (
     <div ref={ref} className={cn("relative", className)}>
-      <motion.div style={{ y: bandY, opacity: bandOpacity }}>
+      <motion.div
+        style={{
+          y: shouldReduceMotion ? 0 : bandY,
+          opacity: shouldReduceMotion ? 1 : bandOpacity,
+        }}
+      >
         {children}
       </motion.div>
     </div>

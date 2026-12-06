@@ -1,7 +1,14 @@
 "use client";
 
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { ArrowRightIcon, SparklesIcon } from "lucide-react";
 import Image from "next/image";
+import { useRef } from "react";
 
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { Reveal } from "@/components/shared/motion";
@@ -10,10 +17,18 @@ import { Button } from "@/components/ui/button";
 
 export function SpotlightSection() {
   const { openDemoModal } = useDemoModal();
+  const sectionRef = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const frameY = useTransform(scrollYProgress, [0, 1], [16, -16]);
 
   return (
     <section
       id="spotlight"
+      ref={sectionRef}
       className="relative overflow-hidden bg-institutional-spotlight text-white"
     >
       <SectionCurve fillClassName="fill-background" flip />
@@ -59,7 +74,10 @@ export function SpotlightSection() {
         </Reveal>
 
         <Reveal direction="left" delay={0.12} className="lg:col-span-7">
-          <div className="border border-white/20 bg-slate-950 shadow-[var(--elevation-5)]">
+          <motion.div
+            style={{ y: shouldReduceMotion ? 0 : frameY }}
+            className="border border-white/20 bg-slate-950 shadow-[var(--elevation-5)]"
+          >
             <div className="flex items-center justify-between border-b border-white/10 bg-[#18023b] px-4 py-2 text-[11px] text-purple-100/80">
               <div className="flex items-center gap-1.5">
                 <span className="size-2 bg-secondary" />
@@ -78,7 +96,7 @@ export function SpotlightSection() {
                 className="object-cover object-top"
               />
             </div>
-          </div>
+          </motion.div>
         </Reveal>
       </div>
 

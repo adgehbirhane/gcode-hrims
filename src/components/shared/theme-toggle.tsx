@@ -26,10 +26,10 @@ export function ThemeToggle({ inverted = false }: { inverted?: boolean }) {
       aria-label="Toggle color theme"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "rounded-sm size-9 transition-colors duration-200",
+        "rounded-[6px] size-9 transition-colors duration-200",
         inverted
           ? "border-white/25 bg-white/10 text-white hover:border-white/50 hover:bg-white/20"
-          : "border-border/60 bg-card/55 backdrop-blur-md",
+          : "border-border/60 bg-transparent hover:bg-surface-container-high",
       )}
     >
       {isDark ? (

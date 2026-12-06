@@ -2,112 +2,56 @@ import type { BlogPost } from "@/types/hrims";
 
 export const BLOG_CATEGORIES = [
   "All",
-  "HR Operations",
   "Biometrics & Time",
   "Payroll & Compliance",
-  "Governance",
 ] as const;
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: "multilayer-hrm-headquarters-to-branch-and-campus",
-    title:
-      "gCODE Multilayer HRIMS: From Headquarters to Branch, Campus & Directorate",
-    excerpt:
-      "How our First Cohort Internship and engineering teams built a centralized multi-layer HRIMS covering recruitment to retirement across regional, zonal, woreda, and sector institutions.",
-    category: "Governance",
-    publishedAt: "December 04, 2026",
-    readTime: "6 min read",
-    author: "gCODE Technologies Engineering",
-    imageSrc: "/images/announcement-org.svg",
-    imageAlt:
-      "gCODE Multilayer HRIMS connecting head office, branches, and campuses",
-    highlights: [
-      "Engineered for universities and government civil service bodies across Region, Zone, Woreda, and Sector levels",
-      "Full lifecycle coverage: Recruitment, Employee Records, Transfers, Leave, Performance, Attendance, Finance, Payroll, Delegations, Clearances & Termination",
-      "Born in collaboration with the First Cohort of the gCODE Technologies Internship Program—five engineering teams solving real institutional challenges",
-    ],
-    sections: [
-      {
-        heading: "Why Conventional Single-Org HR Tools Fall Short",
-        paragraphs: [
-          "Unlike conventional HRM tools built for a single flat office, civil service institutions, universities, and multi-branch enterprises operate across layered organizational trees—headquarters, campuses, regional bureaus, zones, woredas, and directorates.",
-          "gCODE Multilayer HRIMS delivers a flexible, authority-scoped architecture that streamlines employee administration across the entire lifecycle, from recruitment to retirement—reducing paperwork while improving institutional governance.",
-        ],
-      },
-      {
-        heading: "Spotlighting the gCODE Technologies First Cohort Milestone",
-        paragraphs: [
-          "During our three-month First Cohort Internship Program, five dedicated teams collaborated with gCODE Technologies mentors on real software challenges. Highlighted among those initiatives was the Multilayer HRM architecture unifying Recruitment, Employee Management, Transfers, Leave, Performance, Multi-Modal Attendance (manual, Ashara fingerprint, and face recognition), Finance, Payroll (advances, back payments, overtime), Delegations, Clearances, Terminations, and Centralized Reporting.",
-          "Less Paperwork. More Efficiency. Better Governance—built to shape institutional digital infrastructure today.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "unified-hrims-for-public-institutions",
-    title: "Eliminating Paper Bottlenecks Across Multi-Tier Establishments",
-    excerpt:
-      "How civil service commissions and multi-campus institutions replace fragmented spreadsheets and manual files with a single audited gCODE HRIMS dossier.",
-    category: "HR Operations",
-    publishedAt: "November 18, 2026",
-    readTime: "4 min read",
-    author: "gCODE HRIMS Product Team",
-    imageSrc: "/images/hero-desktop-employee-profile.png",
-    imageAlt:
-      "gCODE HRIMS organizational hierarchy and workforce directory dashboard",
-    highlights: [
-      "5-tier hierarchy scoping: Region, Zone, District, Kebele, and Organization Unit",
-      "Unified 11-desk self-service covering Leave, Overtime, Loans, Transfers, Back Payments & Clearances",
-      "Duplex CR-80 staff ID card studio with custom templates, official seals & Code-128 barcodes",
-    ],
-    sections: [
-      {
-        heading: "Why Fragmented HR Spreadsheets Break Down at Scale",
-        paragraphs: [
-          "When ministries, public universities, or regional bureaus grow across dozens of directorates and sector units, maintaining employee records in isolated folders creates silent errors. Duplicate IDs, outdated grade steps, and unverified headcount counts delay critical promotion and budget decisions.",
-          "gCODE HRIMS models Sector Types, Sectors, Departments, Cost Centers, Workplaces, and Job Titles inside one authoritative personnel registry—paired with probation reviews and duplex Code-128 ID card printing.",
-        ],
-      },
-      {
-        heading: "11 Self-Service Request Desks in One Approval Architecture",
-        paragraphs: [
-          "Instead of passing paper folders between offices, employees and supervisors initiate Leave, Overtime, Position Change, Transfer, Delegation, Termination, Clearance, Salary Advance, Back Payment, Discipline, and Loan requests inside a single Request Desk.",
-          "Every request flows through configurable 1-to-N approval chains with fiscal balance checks, participation-scoped unit clearances, and immutable step timestamps.",
-        ],
-      },
-    ],
-  },
-  {
     slug: "biometric-attendance-to-payroll-automation",
     title:
-      "Connecting Biometric Attendance & HR Inputs Straight to Double-Entry Finance",
+      "From Raw Biometric Punches to Double-Entry Payroll: Designing Audit-Proof Time-to-Ledger Pipelines",
     excerpt:
-      "Eliminate month-end CSV exports by streaming shift logs, face recognition checks, loans, advances, and day/month back payments directly into Payroll Generation and Ledgers.",
+      "Why streaming fingerprint and face-recognition logs straight into payroll fails at scale—and how staging queues, immutable HR inputs, and double-entry accounting prevent month-end reconciliation drift.",
     category: "Biometrics & Time",
-    publishedAt: "November 04, 2026",
-    readTime: "5 min read",
-    author: "gCODE Engineering",
+    publishedAt: "December 04, 2026",
+    readTime: "7 min read",
+    author: "gCODE Technologies Engineering",
     imageSrc: "/images/stack-payroll.svg",
     imageAlt:
-      "gCODE HRIMS biometric attendance and automated payroll summary interface",
+      "Architecture diagram showing biometric attendance normalization flowing into finance inputs and double-entry payroll ledgers",
     highlights: [
-      "Daily attendance monitoring with shift configurations, device terminals & facial recognition checks",
-      "Dedicated Finance HR Inputs queue syncing Overtime, Attendance, Penalties, Loans, Advances & Back Payments",
-      "Double-entry Chart of Accounts, Position Accounts, General Ledgers, Journal Vouchers & Bank Payroll exports",
+      "Normalize raw biometric device events through shift-window and grace-period rules before touching payroll",
+      "Decouple HR approvals from financial settlement using an inspectable Finance HR Inputs staging queue",
+      "Make payroll generation idempotent with deterministic batch keys and background job queues (BullMQ)",
+      "Back every pay component with double-entry Position Accounts, General Ledgers, and immutable Journal Vouchers",
     ],
     sections: [
       {
-        heading: "Bridging Daily Attendance and Finance Without Double Entry",
+        heading: "Lesson 1: Raw Device Events Are Not Payroll Facts",
         paragraphs: [
-          "Many institutions install biometric terminals only to fall back on manual spreadsheet tallies at month end. Whenever attendance logs or back-payment adjustments are re-typed into payroll sheets, calculation disputes and delays follow.",
-          "gCODE HRIMS separates initiation from settlement cleanly: staff and supervisors submit Overtime, Loans, Salary Advances, or Back Payments inside the Request Desk, while Finance inspects approved records inside HR Inputs before generating payroll.",
+          "A common architectural mistake in attendance systems is treating raw biometric terminal logs as finalized payroll data. In real institutions, employees tap twice by mistake, terminals buffer offline punches during power outages and flush them in bursts, and night shifts cross midnight boundaries.",
+          "Before finance ever sees an attendance figure, a dedicated normalization layer must evaluate each punch against assigned shift schedules, grace periods, approved leave records, and holiday calendars—producing explicit daily states (Present, Late, Half-Day, Absent, or Overtime) with a traceable link back to the original device event.",
         ],
       },
       {
-        heading: "Payroll Cycles Backed by Double-Entry Accounting",
+        heading: "Lesson 2: Decouple HR Initiation from Financial Settlement",
         paragraphs: [
-          "Once approved inputs are locked, Payroll Generation calculates gross pay, income tax brackets, pension remittances, and deductions across Position Accounts—feeding General & Subsidiary Ledgers, Journal Vouchers, and bank-ready Payroll Sheets processed reliably via BullMQ queues.",
+          "When HR approval workflows directly mutate payroll tables, auditors lose visibility into what changed and why. A far cleaner boundary is an explicit staging queue between HR operations and Finance: employees and supervisors initiate Overtime, Salary Advances, Loans, or Back Payments inside the Request Desk, and multi-step approvers sign off on the operational validity.",
+          "Only approved records enter the Finance HR Inputs queue. There, finance officers verify fiscal impact, hold or adjust disputed entries, and freeze the exact input snapshot for a payroll period—guaranteeing that late approvals never silently alter an already-audited payroll run.",
+        ],
+      },
+      {
+        heading: "Lesson 3: Make Payroll Runs Idempotent and Queue-Driven",
+        paragraphs: [
+          "Calculating gross salary, progressive income tax brackets, pension remittances, loan installments, and prorated day/month back payments across thousands of staff in a single synchronous HTTP request invites timeouts and partial writes. Offloading Payroll Generation to background workers (such as BullMQ) keeps the interface responsive and allows structured progress tracking.",
+          "Equally important is idempotency: every payroll batch and adjustment row should carry a deterministic period-and-input key. If a worker retries after a transient database error, already-settled deductions or advances are never applied twice.",
+        ],
+      },
+      {
+        heading: "Lesson 4: Close the Loop with Double-Entry Ledgers",
+        paragraphs: [
+          "Payroll should not end as an isolated CSV export. By mapping earning codes, statutory tax liabilities, pension payables, and net bank transfers to Position Accounts inside a double-entry Chart of Accounts, every finalized payroll run automatically generates balanced General Ledger entries and Journal Vouchers—eliminating month-end manual reconciliation between HR and Finance.",
         ],
       },
     ],
@@ -115,59 +59,51 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "dual-calendar-and-localization-in-hrims",
     title:
-      "Engineering 4-Language Localization & Dual Ethiopian/Gregorian Calendars",
+      "Engineering Dual Ethiopian & Gregorian Calendars Alongside 5-Tier Institutional Governance",
     excerpt:
-      "Inside gCODE HRIMS support for English, Amharic, Afaan Oromo, and Tigrigna alongside exact Ethiopian and Gregorian fiscal calendar alignment.",
+      "Practical architecture lessons from building a 4-language HR platform that reconciles 13-month Pagume fiscal boundaries, prorated pay formulas, and strict multi-tier data isolation.",
     category: "Payroll & Compliance",
-    publishedAt: "October 22, 2026",
-    readTime: "4 min read",
+    publishedAt: "November 18, 2026",
+    readTime: "8 min read",
     author: "gCODE Platform Architecture",
     imageSrc: "/images/announcement-locales.svg",
-    imageAlt: "gCODE HRIMS dual calendar and bilingual operations preview",
-    highlights: [
-      "4 complete application & manual locales: English, Amharic (አማርኛ), Afaan Oromo, and Tigrigna",
-      "Synchronized Ethiopian and Gregorian date engines for Fiscal Years, Leave Entitlements & Probation Dates",
-      "7 printable institutional reports covering Employee, Leave, Income Tax, Pension, Payroll Sheet, Bank Payroll & Performance",
-    ],
-    sections: [
-      {
-        heading: "Calendar Precision Without Manual Conversion Errors",
-        paragraphs: [
-          "Public sector HR teams frequently convert dates manually between Gregorian timestamps and Ethiopian fiscal calendars for hire dates, probation milestones, and leave entitlements. Even a one-day boundary mismatch shifts back-payment proration or leave balances.",
-          "gCODE HRIMS builds dual-calendar awareness into core models and day/month matching windows—so officers manage contracts, fiscal years, and statutory payroll reports across 4 languages cleanly.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "sovereign-on-premise-vs-managed-cloud",
-    title:
-      "5-Tier Scoped Governance, 7-Stage Hiring & Sovereign HRIMS Deployment",
-    excerpt:
-      "How public bodies and enterprises combine a public Careers Portal, 5-level jurisdictional isolation, audit logs, and sovereign on-premise hosting.",
-    category: "Governance",
-    publishedAt: "October 09, 2026",
-    readTime: "5 min read",
-    author: "gCODE Infrastructure Advisory",
-    imageSrc: "/images/integrations-ecosystem.svg",
     imageAlt:
-      "gCODE HRIMS sovereign server, cloud, and biometric ecosystem diagram",
+      "Dual Ethiopian and Gregorian calendar engine paired with four-language localization and multi-tier institutional governance",
     highlights: [
-      "Standalone Public Careers Portal supporting open vacancy search and live applicant status tracking",
-      "7-stage internal pipeline: Manpower Requests, Vacancies, Applications, Bulk Paper Exams, Interviews, Background Checks & Onboarding",
-      "5 user-level data scopes (Region, Zone, District, Kebele, Org Unit) backed by System Logs & Interactive Guides",
+      "Persist canonical UTC timestamps while resolving Ethiopian (13-month) and Gregorian boundaries in domain helpers",
+      "Prevent off-by-one proration errors across Pagume (5 or 6 days), probation milestones, and leave accrual windows",
+      "Enforce 5-tier organizational isolation (Region, Zone, District, Kebele, Org Unit) inside backend queries, not UI filters",
+      "Drive routes, sidebar visibility, audit logs, and multilingual guides from one shared capability registry",
     ],
     sections: [
       {
-        heading: "Merit-Driven Recruitment Meets Public Self-Service",
+        heading:
+          "Lesson 1: UI Date Formatting Is Not Dual-Calendar Engineering",
         paragraphs: [
-          "Instead of juggling email attachments or physical drop-boxes, gCODE HRIMS separates a clean public Careers Portal from internal committee evaluation. Exam boards record paper exam scores in bulk, log interview panel scoring, and track background checks before seamlessly converting selected candidates into onboarded staff.",
+          "Converting dates only at display time works for simple timestamps, but it breaks down immediately in civil service HR and finance. Leave entitlements, probation completion checks, fiscal year closes, and statutory pension filings often follow the 13-month Ethiopian calendar while banking integrations, server logs, and international contracts run on Gregorian dates.",
+          "The reliable pattern is to store one unambiguous canonical UTC instant in the database, then pass it through deterministic calendar resolvers whenever the domain asks a calendar-dependent question—such as which fiscal month owns a transaction or when a 90-day probation window closes.",
         ],
       },
       {
-        heading: "Zero-Drift Security & Sovereign Infrastructure",
+        heading:
+          "Lesson 2: Handle Pagume and Prorated Back Payments Explicitly",
         paragraphs: [
-          "Whether deployed on institutional servers or private cloud, route guards, sidebar permissions, and 5-tier user-level scopes share one single navigation tree—backed by immutable System Logs and on-screen interactive user manuals.",
+          "The 13th Ethiopian month (Pagume) lasts five days in ordinary years and six days in leap years. Naive formulas that assume 30-day uniform months or hardcode 12-month loops produce subtle off-by-one discrepancies in day/month back-payment proration and leave carry-over.",
+          "Treating calendar windows as first-class tested domain primitives—covering exact day counts, leap-year boundaries, and overlap checks between retroactive promotion dates and closed payroll periods—ensures officers in English, Amharic, Afaan Oromo, and Tigrigna see identical financial outcomes regardless of which calendar mode they work in.",
+        ],
+      },
+      {
+        heading: "Lesson 3: Enforce 5-Tier Governance at the Query Layer",
+        paragraphs: [
+          "Public institutions and multi-campus organizations rarely fit a flat single-tenant model. Authority flows through layered jurisdictions—Region, Zone, District, Kebele, and Organization Unit—where a regional auditor needs aggregate visibility across zones while a district officer may act only on their assigned unit.",
+          "Hiding rows or buttons in the frontend is never security. Every API handler, search query, and report generator must derive the caller's effective scope on the server and inject hierarchical predicates directly into the data-access layer, ensuring zero cross-tier data leakage even under crafted requests.",
+        ],
+      },
+      {
+        heading:
+          "Lesson 4: Keep Permissions, Navigation, and Docs in One Registry",
+        paragraphs: [
+          "In large enterprise platforms, route guards, sidebar menus, and user documentation frequently drift apart as modules evolve. Defining modules, required capabilities, and help topics in a single shared registry ensures that disabling a capability hides its menu link, blocks its API endpoint, logs the action consistently, and scopes interactive on-screen guides automatically.",
         ],
       },
     ],

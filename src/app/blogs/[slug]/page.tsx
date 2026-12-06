@@ -10,8 +10,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ReadingProgress } from "@/components/blogs/reading-progress";
 import { CtaBanner } from "@/components/home/cta-banner";
-import { Reveal } from "@/components/shared/motion";
+import {
+  Reveal,
+  ScrollSectionBand,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/shared/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -53,16 +59,17 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-institutional-hero pt-28 pb-14 text-white sm:pt-32 lg:pt-36 lg:pb-20">
+      <ReadingProgress />
+      <section className="relative overflow-hidden bg-institutional-hero pt-28 pb-14 text-foreground transition-colors duration-300 dark:text-white sm:pt-32 lg:pt-36 lg:pb-20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-45"
+          className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-75 dark:opacity-45"
         />
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal immediate y={12} className="space-y-4">
             <Link
               href="/blogs"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-200 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary transition-colors hover:text-primary/80 dark:text-blue-200 dark:hover:text-white"
             >
               <ArrowLeftIcon className="size-3.5 text-secondary" />
               <span>Back to Blogs</span>
@@ -70,125 +77,132 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Badge variant="gold">{post.category}</Badge>
-              <span className="inline-flex items-center gap-1 text-xs text-blue-100">
+              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground dark:text-blue-100">
                 <CalendarIcon className="size-3.5 text-secondary" />
                 {post.publishedAt}
               </span>
-              <span className="inline-flex items-center gap-1 text-xs text-blue-100">
+              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground dark:text-blue-100">
                 <ClockIcon className="size-3.5 text-secondary" />
                 {post.readTime}
               </span>
             </div>
 
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:leading-tight">
+            <h1 className="text-3xl font-bold tracking-tight text-foreground dark:text-white sm:text-4xl lg:leading-tight">
               {post.title}
             </h1>
-            <p className="text-base text-blue-100 leading-relaxed">
+            <p className="text-base text-muted-foreground leading-relaxed dark:text-blue-100">
               {post.excerpt}
             </p>
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-200">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary/80 dark:text-blue-200">
               By {post.author}
             </p>
           </Reveal>
         </div>
       </section>
 
-      <article className="bg-surface py-12 lg:py-16">
-        <div className="mx-auto max-w-4xl space-y-10 px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-card shadow-[var(--elevation-3)]">
-              <Image
-                src={post.imageSrc}
-                alt={post.imageAlt}
-                fill
-                className={
-                  post.imageSrc.endsWith(".png")
-                    ? "bg-[#f8f7fc] object-contain p-2 dark:bg-[#16082f]"
-                    : "object-cover"
-                }
-                priority
-              />
-            </div>
-          </Reveal>
-
-          <Reveal className="border border-primary/20 bg-surface-container-low p-6">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-primary">
-              Key Takeaways
-            </h2>
-            <ul className="mt-3 space-y-2.5">
-              {post.highlights.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-2.5 text-sm text-foreground"
-                >
-                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-secondary" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <div className="space-y-8">
-            {post.sections.map((section) => (
-              <Reveal key={section.heading} className="space-y-3">
-                <h2 className="text-2xl font-bold tracking-tight text-foreground">
-                  {section.heading}
-                </h2>
-                {section.paragraphs.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="text-base text-muted-foreground leading-relaxed"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="flex items-center justify-between border-t border-border pt-6">
-            <Button asChild variant="outline" size="sm">
-              <Link href="/blogs">
-                <ArrowLeftIcon className="size-3.5" />
-                <span>All Articles</span>
-              </Link>
-            </Button>
-            <Button asChild size="sm">
-              <Link href="/contact">Request Live Walkthrough</Link>
-            </Button>
-          </div>
-
-          {relatedPosts.length > 0 ? (
-            <section className="border-t border-border pt-10">
-              <h2 className="text-lg font-bold tracking-tight text-foreground">
-                Continue Reading
-              </h2>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {relatedPosts.map((related) => (
-                  <Link
-                    key={related.slug}
-                    href={`/blogs/${related.slug}`}
-                    className="group flex flex-col justify-between border border-border bg-card p-5 transition-colors hover:border-primary/45"
-                  >
-                    <div className="space-y-2">
-                      <Badge variant="gold">{related.category}</Badge>
-                      <h3 className="text-base font-bold leading-snug text-foreground group-hover:text-primary">
-                        {related.title}
-                      </h3>
-                    </div>
-                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                      <span>Read Article</span>
-                      <ArrowRightIcon className="size-3.5 text-secondary transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </Link>
-                ))}
+      <ScrollSectionBand>
+        <article className="bg-surface py-12 lg:py-16">
+          <div className="mx-auto max-w-4xl space-y-10 px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-card shadow-[var(--elevation-3)]">
+                <Image
+                  src={post.imageSrc}
+                  alt={post.imageAlt}
+                  fill
+                  className={
+                    post.imageSrc.endsWith(".png")
+                      ? "bg-[#f8f7fc] object-contain p-2 dark:bg-[#16082f]"
+                      : "object-cover"
+                  }
+                  priority
+                />
               </div>
-            </section>
-          ) : null}
-        </div>
-      </article>
+            </Reveal>
 
-      <CtaBanner topFillClassName="fill-surface" />
+            <Reveal className="border border-primary/20 bg-surface-container-low p-6">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-primary">
+                Key Takeaways
+              </h2>
+              <ul className="mt-3 space-y-2.5">
+                {post.highlights.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-2.5 text-sm text-foreground"
+                  >
+                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-secondary" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <div className="space-y-8">
+              {post.sections.map((section) => (
+                <Reveal key={section.heading} className="space-y-3">
+                  <h2 className="text-2xl font-bold tracking-tight text-foreground">
+                    {section.heading}
+                  </h2>
+                  {section.paragraphs.map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="text-base text-muted-foreground leading-relaxed"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </Reveal>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between border-t border-border pt-6">
+              <Button asChild variant="outline" size="sm">
+                <Link href="/blogs">
+                  <ArrowLeftIcon className="size-3.5" />
+                  <span>All Articles</span>
+                </Link>
+              </Button>
+              <Button asChild size="sm">
+                <Link href="/contact">Request Live Walkthrough</Link>
+              </Button>
+            </div>
+
+            {relatedPosts.length > 0 ? (
+              <section className="border-t border-border pt-10">
+                <Reveal>
+                  <h2 className="text-lg font-bold tracking-tight text-foreground">
+                    Continue Reading
+                  </h2>
+                </Reveal>
+                <StaggerGrid className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {relatedPosts.map((related) => (
+                    <StaggerItem key={related.slug} interactive>
+                      <Link
+                        href={`/blogs/${related.slug}`}
+                        className="group flex h-full flex-col justify-between border border-border bg-card p-5 transition-colors hover:border-primary/45"
+                      >
+                        <div className="space-y-2">
+                          <Badge variant="gold">{related.category}</Badge>
+                          <h3 className="text-base font-bold leading-snug text-foreground group-hover:text-primary">
+                            {related.title}
+                          </h3>
+                        </div>
+                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                          <span>Read Article</span>
+                          <ArrowRightIcon className="size-3.5 text-secondary transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                      </Link>
+                    </StaggerItem>
+                  ))}
+                </StaggerGrid>
+              </section>
+            ) : null}
+          </div>
+        </article>
+      </ScrollSectionBand>
+
+      <ScrollSectionBand>
+        <CtaBanner topFillClassName="fill-surface" />
+      </ScrollSectionBand>
     </>
   );
 }
