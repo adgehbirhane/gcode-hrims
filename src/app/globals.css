@@ -464,10 +464,6 @@
     );
 }
 
-.bg-header-hero {
-  background-color: #11012b;
-}
-
 .bg-institutional-spotlight {
   background: linear-gradient(135deg, #11012b 0%, #1a0240 55%, #2d056b 100%);
 }

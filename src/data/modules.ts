@@ -46,7 +46,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
   {
     id: "pillar-hr-data",
     title: "Employees & Org Structure",
-    shortDescription: "Staff profiles, org tree, cost centers & IDs.",
     summary:
       "Your single source of truth from head office to branch and campus—uniting employee dossiers, 5-tier org trees, probation tracking, CR-80 ID badges, and statutory reports.",
     iconName: "Network",
@@ -56,7 +55,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "employee-records",
         title: "Employee Profiles & Probation",
-        navNote: "Dossiers, education, families & probation",
         description:
           "Manage digital staff profiles, appointments, education, dependents, study & warranty tracking, and probation review workflows in one place.",
         previewBadge: "Digital Dossier",
@@ -65,7 +63,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "org-hierarchy",
         title: "Org & Position Hierarchy",
-        navNote: "Sectors, cost centers & Region-to-Unit scope",
         description:
           "Model Sectors, Departments, Workplaces, Cost Centers, Job Titles, and multi-layer hierarchies from Region, Zone, and District down to Branch and Unit.",
         previewBadge: "Multi-Layer Scope",
@@ -74,7 +71,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "automated-reporting",
         title: "CR-80 ID Cards & Reports",
-        navNote: "Code-128 ID studio & 7 statutory reports",
         description:
           "Generate centralized HR, Leave, Income Tax, Pension, Payroll Sheet, Bank Payroll, and Performance analytics alongside duplex Code-128 ID cards.",
         previewBadge: "Executive Outputs",
@@ -85,7 +81,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
   {
     id: "pillar-hiring",
     title: "Recruitment & Career Portal",
-    shortDescription: "Manpower plan, exams, interviews & onboarding.",
     summary:
       "Manage every step from manpower requests and public job portals to exam scoring, panel interviews, background checks, and day-one onboarding.",
     iconName: "Briefcase",
@@ -95,7 +90,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "manpower-portal",
         title: "Public Careers Portal",
-        navNote: "Online vacancies & live status tracking",
         description:
           "Publish verified vacancies online so candidates browse open positions and track application status in real time without manual calls.",
         previewBadge: "Merit Hiring",
@@ -104,7 +98,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "exam-interview",
         title: "Exams, Interviews & Vetting",
-        navNote: "Manpower plans, bulk exam & interviews",
         description:
           "Process Manpower Requests, Vacancies, Applications, bulk Paper Exam recording, Panel Interviews, and Background Checks cleanly.",
         previewBadge: "Committee Review",
@@ -113,7 +106,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "onboarding-tasks",
         title: "Day-One Onboarding",
-        navNote: "Convert selected hires to active staff",
         description:
           "Transition selected candidates straight into active employee dossiers, workplace assignments, and official CR-80 ID issuance.",
         previewBadge: "Day-One Ready",
@@ -124,7 +116,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
   {
     id: "pillar-payroll",
     title: "Attendance, Finance & Payroll",
-    shortDescription: "Shifts, biometrics, HR inputs & ledgers.",
     summary:
       "Capture presence via manual registration, fingerprint (Ashara), or face recognition and connect HR inputs straight to monthly payroll and ledgers.",
     iconName: "Landmark",
@@ -134,7 +125,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "biometric-time",
         title: "Biometric Time Tracking",
-        navNote: "Shifts, Ashara fingerprint & face recognition",
         description:
           "Track daily attendance across manual entry, fingerprint (Ashara) devices, and facial recognition cameras aligned with department shift rules.",
         previewBadge: "Live Attendance",
@@ -143,7 +133,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "hr-inputs-backpay",
         title: "Payroll, Advances & Back-Pay",
-        navNote: "Overtime, loans, advances & proration",
         description:
           "Process salaries, overtime, loans, salary advances, penalties, and day/month prorated back payments through Finance HR Inputs and Maintenance.",
         previewBadge: "Payroll Engine",
@@ -152,7 +141,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "payroll-automation",
         title: "Chart of Accounts & Ledgers",
-        navNote: "General ledgers, vouchers & bank sheets",
         description:
           "Unify Position Accounts, Chart of Accounts, General & Subsidiary Ledgers, Journal Vouchers, Income Tax, Pension, and Bank Payroll sheets.",
         previewBadge: "Finance Suite",
@@ -163,7 +151,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
   {
     id: "pillar-workflows",
     title: "Request Desk & Approvals",
-    shortDescription: "11 employee desks & multi-step workflows.",
     summary:
       "Digitize the entire employee lifecycle—handling leave, promotions, transfers, delegations, complaints, clearances, resignation, and retirement.",
     iconName: "ClipboardCheck",
@@ -173,7 +160,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "request-desk",
         title: "Leave, Transfer & Promotion",
-        navNote: "Entitlements, unit moves & grade changes",
         description:
           "Automate leave approvals and entitlements alongside inter-unit Transfer Management, Position Changes, and Promotion workflows.",
         previewBadge: "Lifecycle Mobility",
@@ -182,7 +168,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "approval-routing",
         title: "Delegations & Complaints",
-        navNote: "Acting assignments, study & discipline",
         description:
           "Manage acting responsibility Delegations, employee Complaint submissions, Study Leave, and Discipline reviews through 1-to-N approval chains.",
         previewBadge: "Approval Chain",
@@ -191,7 +176,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "clearance-offboarding",
         title: "Clearance & Separation",
-        navNote: "Exit clearance, resignation & retirement",
         description:
           "Coordinate multi-department Clearance sign-offs plus structured Resignation and Retirement termination workflows with full audit history.",
         previewBadge: "Exit Control",
@@ -202,7 +186,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
   {
     id: "pillar-performance",
     title: "Performance & Governance",
-    shortDescription: "Appraisals, 5-tier RBAC & audit logs.",
     summary:
       "Drive merit appraisals and capacity building while safeguarding institutional data through authority-based access control and audit logs.",
     iconName: "ShieldCheck",
@@ -212,7 +195,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "appraisals",
         title: "Appraisals & Criteria",
-        navNote: "Weighted reviews, evaluators & reports",
         description:
           "Configure weighted appraisal criteria, assign evaluators cleanly, monitor capacity/training milestones, and print official evaluation reports.",
         previewBadge: "Evaluation Cycle",
@@ -221,7 +203,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "rbac-governance",
         title: "User Roles & Access Scope",
-        navNote: "Permission gates across 5 org tiers",
         description:
           "Enforce role-based permissions and strict Region, Zone, District/Woreda, Kebele, and Org-Unit access isolation across every action.",
         previewBadge: "Data Isolation",
@@ -230,7 +211,6 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
       {
         id: "audit-trail",
         title: "System Logs, Jobs & Manual",
-        navNote: "Audit logs, BullMQ queues & 4 locales",
         description:
           "Monitor System Audit Logs and BullMQ queues alongside native English, Amharic, Afaan Oromo, and Tigrigna interactive page manuals.",
         previewBadge: "Governance",

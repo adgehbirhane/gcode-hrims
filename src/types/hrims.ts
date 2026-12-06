@@ -1,41 +1,27 @@
 export type IconName =
   | "Award"
-  | "BarChart3"
   | "Briefcase"
-  | "Building2"
   | "CalendarCheck"
   | "CheckCircle2"
   | "ClipboardCheck"
-  | "Clock"
   | "FileCheck"
   | "Globe"
-  | "GraduationCap"
   | "IdCard"
   | "Landmark"
-  | "Layers"
-  | "LayoutDashboard"
   | "Lock"
-  | "MapPinned"
   | "Network"
   | "ScanFace"
   | "ShieldCheck"
-  | "Sparkles"
-  | "TrendingUp"
   | "Users";
 
 export interface NavLinkItem {
   label: string;
   href: string;
   description?: string;
-  badge?: string;
-  icon?: IconName;
 }
 
 export interface MegaMenuColumn {
   heading: string;
-  description?: string;
-  href?: string;
-  icon?: IconName;
   items: NavLinkItem[];
 }
 
@@ -43,10 +29,6 @@ export interface TopNavItem {
   id: string;
   label: string;
   href?: string;
-  layout?: "mega" | "compact";
-  leftTitle?: string;
-  leftItems?: NavLinkItem[];
-  subSectionLabel?: string;
   columns?: MegaMenuColumn[];
 }
 
@@ -64,7 +46,6 @@ export interface AnnouncementCard {
 export interface StackSubFeature {
   id: string;
   title: string;
-  navNote?: string;
   description: string;
   previewBadge: string;
   previewMetric: string;
@@ -73,7 +54,6 @@ export interface StackSubFeature {
 export interface PlatformStackPillar {
   id: string;
   title: string;
-  shortDescription?: string;
   summary: string;
   iconName: IconName;
   imageSrc: string;

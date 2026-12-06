@@ -23,7 +23,6 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
   {
     id: "company",
     label: "Company",
-    layout: "compact",
     columns: [
       {
         heading: "Company",
