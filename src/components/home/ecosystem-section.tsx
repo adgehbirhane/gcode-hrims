@@ -34,9 +34,9 @@ export function EcosystemSection() {
         </Reveal>
 
         <Reveal delay={0.06} className="mx-auto mt-10 max-w-4xl">
-          <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/20 bg-blue-900 shadow-[var(--elevation-5)]">
+          <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/20 bg-[#11012b] shadow-[var(--elevation-5)]">
             <Image
-              src="/images/integrations-ecosystem.jpg"
+              src="/images/integrations-ecosystem.svg"
               alt="gCODE HRIMS integration ecosystem connecting biometric terminals, bank payroll, tax, ID cards, and servers"
               fill
               className="object-cover"

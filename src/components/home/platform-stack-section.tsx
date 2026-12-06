@@ -173,7 +173,11 @@ function StackingPillarCard({
                 src={pillar.imageSrc}
                 alt={pillar.imageAlt}
                 fill
-                className="object-cover"
+                className={
+                  pillar.imageSrc.endsWith(".png")
+                    ? "bg-[#f8f7fc] object-contain p-2 dark:bg-[#16082f]"
+                    : "object-cover"
+                }
               />
             </div>
             <div className="flex items-center justify-between border-t border-border bg-card px-4 py-2.5 text-xs">

@@ -18,7 +18,7 @@ export default function PricingPage() {
     <>
       <section
         id="scroll-to-form"
-        className="relative overflow-hidden bg-institutional-hero py-16 text-white lg:py-20"
+        className="relative overflow-hidden bg-institutional-hero pt-28 pb-16 text-white sm:pt-32 lg:pt-36 lg:pb-20"
       >
         <div
           aria-hidden="true"

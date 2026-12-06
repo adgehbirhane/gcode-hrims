@@ -8,7 +8,6 @@ import { useRef } from "react";
 import { HeroDeviceShowcase } from "@/components/home/hero-device-showcase";
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { EASE_ORGANIC, Reveal } from "@/components/shared/motion";
-import { SectionCurve } from "@/components/shared/section-curve";
 import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
@@ -23,13 +22,12 @@ export function HeroSection() {
   const orbOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.25]);
   const leftColumnY = useTransform(scrollYProgress, [0, 1], [0, -24]);
   const showcaseY = useTransform(scrollYProgress, [0, 1], [0, 32]);
-  const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.22], [1, 0]);
 
   return (
     <section
       id="hero"
       ref={heroRef}
-      className="relative overflow-hidden bg-institutional-hero text-white"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-institutional-hero text-white"
     >
       <motion.div
         aria-hidden="true"
@@ -61,7 +59,7 @@ export function HeroSection() {
         className="pointer-events-none absolute bottom-12 -left-24 size-[380px] rounded-full bg-blue-400/18 blur-[120px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-20 sm:px-6 sm:pt-14 sm:pb-24 lg:px-8 lg:pt-16">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-24 lg:pb-16">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* LEFT COLUMN: Concise Value & CTA */}
           <motion.div
@@ -70,15 +68,13 @@ export function HeroSection() {
           >
             <Reveal immediate delay={0.04} y={14}>
               <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.12] text-balance">
-                Unified{" "}
-                <span className="underline decoration-secondary decoration-4 underline-offset-8">
-                  HR, Biometrics &amp; Payroll
-                </span>
+                Unified HR,{" "}
+                <span className="text-secondary">Biometrics &amp; Payroll</span>
               </h1>
             </Reveal>
 
             <Reveal immediate delay={0.1} y={12}>
-              <p className="max-w-md text-base text-blue-100 leading-relaxed sm:text-lg">
+              <p className="max-w-md text-base text-purple-100/90 leading-relaxed sm:text-lg">
                 From headquarters to branch and campus—manage people,
                 attendance, approvals, and payroll in one clear system.
               </p>
@@ -93,14 +89,14 @@ export function HeroSection() {
                   onClick={() => openDemoModal()}
                   className="font-bold"
                 >
-                  Get My Free Demo
+                  Get a Free Demo
                   <ArrowRightIcon className="size-4" />
                 </Button>
                 <Button
                   asChild
                   variant="outline"
                   size="lg"
-                  className="border-white/35 bg-white/5 text-white hover:border-white hover:bg-white/15"
+                  className="border-white/25 bg-white/5 text-white hover:border-white/50 hover:bg-white/10"
                 >
                   <Link href="/#platform">
                     Explore Platform
@@ -122,36 +118,7 @@ export function HeroSection() {
             <HeroDeviceShowcase />
           </motion.div>
         </div>
-
-        {/* Scroll-to-explore indicator that fades smoothly once scrolling starts */}
-        <motion.div
-          style={{ opacity: scrollCueOpacity }}
-          className="mt-10 hidden justify-center lg:flex"
-        >
-          <a
-            href="#highlights"
-            className="inline-flex items-center gap-2 border border-white/20 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-blue-100 backdrop-blur-sm transition-colors hover:border-secondary/60 hover:text-white"
-          >
-            <span>Scroll to explore sections</span>
-            <motion.span
-              animate={{ y: [0, 3, 0] }}
-              transition={{
-                duration: 1.6,
-                repeat: Number.POSITIVE_INFINITY,
-                ease: "easeInOut",
-              }}
-            >
-              <ArrowDownIcon className="size-3.5 text-secondary" />
-            </motion.span>
-          </a>
-        </motion.div>
       </div>
-
-      {/* Sweeping Organic Curve transitioning into TrustStripSection */}
-      <SectionCurve
-        fillClassName="fill-card"
-        className="relative z-10 -mt-12 sm:-mt-16 lg:-mt-20"
-      />
     </section>
   );
 }

@@ -19,7 +19,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "December 04, 2026",
     readTime: "6 min read",
     author: "gCODE Technologies Engineering",
-    imageSrc: "/images/announcement-1.jpg",
+    imageSrc: "/images/announcement-org.svg",
     imageAlt:
       "gCODE Multilayer HRIMS connecting head office, branches, and campuses",
     highlights: [
@@ -53,7 +53,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "November 18, 2026",
     readTime: "4 min read",
     author: "gCODE HRIMS Product Team",
-    imageSrc: "/images/announcement-1.jpg",
+    imageSrc: "/images/hero-desktop-employee-profile.png",
     imageAlt:
       "gCODE HRIMS organizational hierarchy and workforce directory dashboard",
     highlights: [
@@ -88,7 +88,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "November 04, 2026",
     readTime: "5 min read",
     author: "gCODE Engineering",
-    imageSrc: "/images/hero-hrims.jpg",
+    imageSrc: "/images/stack-payroll.svg",
     imageAlt:
       "gCODE HRIMS biometric attendance and automated payroll summary interface",
     highlights: [
@@ -122,7 +122,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "October 22, 2026",
     readTime: "4 min read",
     author: "gCODE Platform Architecture",
-    imageSrc: "/images/spotlight-hrims.jpg",
+    imageSrc: "/images/announcement-locales.svg",
     imageAlt: "gCODE HRIMS dual calendar and bilingual operations preview",
     highlights: [
       "4 complete application & manual locales: English, Amharic (አማርኛ), Afaan Oromo, and Tigrigna",
@@ -149,7 +149,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "October 09, 2026",
     readTime: "5 min read",
     author: "gCODE Infrastructure Advisory",
-    imageSrc: "/images/ecosystem-diagram.jpg",
+    imageSrc: "/images/integrations-ecosystem.svg",
     imageAlt:
       "gCODE HRIMS sovereign server, cloud, and biometric ecosystem diagram",
     highlights: [

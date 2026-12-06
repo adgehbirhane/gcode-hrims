@@ -14,7 +14,7 @@ export const PLATFORM_HIGHLIGHTS: AnnouncementCard[] = [
       "Connect head offices, campuses, directorates, and regional-to-woreda tiers in one unified structure with strict authority-based access control.",
     href: "/#pillar-hr-data",
     ctaLabel: "Learn More",
-    imageSrc: "/images/announcement-1.jpg",
+    imageSrc: "/images/announcement-org.svg",
     imageAlt:
       "gCODE HRIMS organizational hierarchy and employee directory preview",
   },
@@ -26,7 +26,7 @@ export const PLATFORM_HIGHLIGHTS: AnnouncementCard[] = [
       "Sync manual logs, fingerprint (Ashara), and face-recognition attendance with overtime, salary advances, and back payments directly into monthly payroll.",
     href: "/#pillar-payroll",
     ctaLabel: "Learn More",
-    imageSrc: "/images/announcement-2.jpg",
+    imageSrc: "/images/announcement-payroll.svg",
     imageAlt: "gCODE HRIMS biometric attendance and automated payroll summary",
   },
   {
@@ -37,7 +37,7 @@ export const PLATFORM_HIGHLIGHTS: AnnouncementCard[] = [
       "Operate natively across English, Amharic (አማርኛ), Afaan Oromo, and Tigrigna with synchronized Ethiopian and Gregorian calendars and live executive reports.",
     href: "/#pillar-performance",
     ctaLabel: "Learn More",
-    imageSrc: "/images/announcement-3.jpg",
+    imageSrc: "/images/announcement-locales.svg",
     imageAlt: "gCODE HRIMS workforce analytics and dual calendar overview",
   },
 ];
@@ -50,7 +50,7 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
     summary:
       "Your single source of truth from head office to branch and campus—uniting employee dossiers, 5-tier org trees, probation tracking, CR-80 ID badges, and statutory reports.",
     iconName: "Network",
-    imageSrc: "/images/stack-hr-data.jpg",
+    imageSrc: "/images/hero-desktop-dashboard.png",
     imageAlt: "gCODE HRIMS employee records and organizational hierarchy UI",
     subFeatures: [
       {
@@ -89,7 +89,7 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
     summary:
       "Manage every step from manpower requests and public job portals to exam scoring, panel interviews, background checks, and day-one onboarding.",
     iconName: "Briefcase",
-    imageSrc: "/images/stack-hiring.jpg",
+    imageSrc: "/images/stack-hiring.svg",
     imageAlt: "gCODE HRIMS applicant tracking and onboarding pipeline UI",
     subFeatures: [
       {
@@ -128,7 +128,7 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
     summary:
       "Capture presence via manual registration, fingerprint (Ashara), or face recognition and connect HR inputs straight to monthly payroll and ledgers.",
     iconName: "Landmark",
-    imageSrc: "/images/stack-payroll.jpg",
+    imageSrc: "/images/stack-payroll.svg",
     imageAlt: "gCODE HRIMS biometric attendance and automated payroll UI",
     subFeatures: [
       {

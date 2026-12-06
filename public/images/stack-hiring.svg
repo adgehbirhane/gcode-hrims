@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bgHire" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7f4ff"/>
+      <stop offset="100%" stop-color="#ece5ff"/>
+    </linearGradient>
+    <linearGradient id="headerHire" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11012b"/>
+      <stop offset="100%" stop-color="#2d056b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgHire)"/>
+  <rect x="44" y="42" width="712" height="516" rx="14" fill="#ffffff" stroke="#e2d9f8" stroke-width="2"/>
+  <rect x="44" y="42" width="712" height="54" rx="14" fill="url(#headerHire)"/>
+  <rect x="44" y="82" width="712" height="14" fill="url(#headerHire)"/>
+  <circle cx="76" cy="69" r="5" fill="#ff6e03"/>
+  <text x="98" y="74" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">gCODE HRIMS · 7-Stage Recruitment &amp; Public Careers Portal</text>
+
+  <!-- Stages Kanban Header -->
+  <rect x="68" y="118" width="154" height="320" rx="10" fill="#faf8ff" stroke="#e5def9"/>
+  <text x="84" y="144" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#2d056b">1. VACANCIES</text>
+  <rect x="82" y="160" width="126" height="68" rx="8" fill="#ffffff" stroke="#e5def9"/>
+  <text x="92" y="182" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1b142e">Senior Auditor</text>
+  <text x="92" y="200" font-family="system-ui, sans-serif" font-size="10" fill="#6b5c8c">HQ Finance Directorate</text>
+  <rect x="92" y="208" width="54" height="14" rx="4" fill="#ede9fe"/>
+  <text x="119" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#2d056b">Public Portal</text>
+  <rect x="82" y="238" width="126" height="68" rx="8" fill="#ffffff" stroke="#e5def9"/>
+  <text x="92" y="260" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1b142e">HR Specialist</text>
+  <text x="92" y="278" font-family="system-ui, sans-serif" font-size="10" fill="#6b5c8c">Regional Campus</text>
+
+  <rect x="236" y="118" width="154" height="320" rx="10" fill="#faf8ff" stroke="#e5def9"/>
+  <text x="252" y="144" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#2d056b">2. BULK EXAMS</text>
+  <rect x="250" y="160" width="126" height="82" rx="8" fill="#ffffff" stroke="#e5def9"/>
+  <text x="260" y="182" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1b142e">Batch #14 Scoring</text>
+  <text x="260" y="200" font-family="system-ui, sans-serif" font-size="10" fill="#6b5c8c">84 Candidates Scored</text>
+  <rect x="260" y="214" width="106" height="16" rx="4" fill="#fff1e6"/>
+  <text x="313" y="225" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#c85100">Cutoff >= 75%</text>
+
+  <rect x="404" y="118" width="154" height="320" rx="10" fill="#faf8ff" stroke="#e5def9"/>
+  <text x="420" y="144" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#2d056b">3. INTERVIEWS</text>
+  <rect x="418" y="160" width="126" height="82" rx="8" fill="#ffffff" stroke="#e5def9"/>
+  <text x="428" y="182" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1b142e">Panel Evaluation</text>
+  <text x="428" y="200" font-family="system-ui, sans-serif" font-size="10" fill="#6b5c8c">Merit Score: 91.4 / 100</text>
+  <rect x="428" y="214" width="106" height="16" rx="4" fill="#ede9fe"/>
+  <text x="481" y="225" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#2d056b">Background Cleared</text>
+
+  <rect x="572" y="118" width="160" height="320" rx="10" fill="#11012b"/>
+  <text x="588" y="144" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#ff6e03">4. ONBOARDING</text>
+  <rect x="586" y="160" width="132" height="114" rx="8" fill="#2d056b" stroke="#7424eb"/>
+  <text x="598" y="184" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Convert to Staff</text>
+  <text x="598" y="204" font-family="system-ui, sans-serif" font-size="10" fill="#ddd6fe">1-Click Profile Create</text>
+  <text x="598" y="222" font-family="system-ui, sans-serif" font-size="10" fill="#ddd6fe">Assign Cost Center</text>
+  <rect x="598" y="236" width="108" height="24" rx="5" fill="#ff6e03"/>
+  <text x="652" y="252" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff">Issue CR-80 ID</text>
+
+  <!-- Bottom Metrics Bar -->
+  <rect x="68" y="456" width="664" height="78" rx="10" fill="#f5f1ff" stroke="#e2d9f8"/>
+  <text x="90" y="486" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#2d056b">END-TO-END MERIT HIRING PIPELINE</text>
+  <text x="90" y="510" font-family="system-ui, sans-serif" font-size="12" fill="#5e527a">Manpower Requests · Public Job Search · Live Applicant Status · Bulk Exam Scoring · Committee Vetting</text>
+</svg>

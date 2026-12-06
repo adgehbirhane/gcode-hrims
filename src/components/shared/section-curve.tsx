@@ -18,7 +18,7 @@ export function SectionCurve({
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none w-full overflow-hidden leading-none",
+        "-my-px pointer-events-none w-full overflow-hidden leading-none",
         flip && "rotate-180",
         className,
       )}
@@ -27,11 +27,11 @@ export function SectionCurve({
         viewBox="0 0 1440 110"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="block h-12 w-full sm:h-20 lg:h-28"
+        className="block h-12 w-full scale-y-[1.02] sm:h-20 lg:h-28"
       >
         <title>Section divider curve</title>
         <path
-          d="M0,110 C420,98 960,52 1440,0 L1440,110 L0,110 Z"
+          d="M-2,112 C420,98 960,52 1442,0 L1442,112 L-2,112 Z"
           className={fillClassName}
         />
       </svg>

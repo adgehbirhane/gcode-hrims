@@ -49,10 +49,10 @@ export function SpotlightSection() {
         <Reveal direction="left" delay={0.12} className="lg:col-span-7">
           <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/20 bg-card shadow-[var(--elevation-5)]">
             <Image
-              src="/images/spotlight-hrims.jpg"
+              src="/images/hero-desktop-employee-profile.png"
               alt="gCODE HRIMS unified command center dashboard"
               fill
-              className="object-cover"
+              className="object-cover object-top"
             />
           </div>
         </Reveal>

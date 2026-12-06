@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bgPay" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7f4ff"/>
+      <stop offset="100%" stop-color="#ece5ff"/>
+    </linearGradient>
+    <linearGradient id="headerPay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11012b"/>
+      <stop offset="100%" stop-color="#2d056b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgPay)"/>
+  <rect x="44" y="42" width="712" height="516" rx="14" fill="#ffffff" stroke="#e2d9f8" stroke-width="2"/>
+  <rect x="44" y="42" width="712" height="54" rx="14" fill="url(#headerPay)"/>
+  <rect x="44" y="82" width="712" height="14" fill="url(#headerPay)"/>
+  <circle cx="76" cy="69" r="5" fill="#ff6e03"/>
+  <text x="98" y="74" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">gCODE HRIMS · Attendance Sync to Finance &amp; Payroll Engine</text>
+
+  <!-- 3 Connected Steps -->
+  <rect x="68" y="118" width="204" height="194" rx="10" fill="#faf8ff" stroke="#e5def9"/>
+  <rect x="84" y="134" width="90" height="22" rx="11" fill="#ede9fe"/>
+  <text x="129" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#2d056b">BIOMETRICS</text>
+  <text x="84" y="182" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#1b142e">Ashara &amp; Face AI</text>
+  <text x="84" y="206" font-family="system-ui, sans-serif" font-size="12" fill="#5e527a">· Manual Check-in</text>
+  <text x="84" y="228" font-family="system-ui, sans-serif" font-size="12" fill="#5e527a">· Fingerprint (Ashara)</text>
+  <text x="84" y="250" font-family="system-ui, sans-serif" font-size="12" fill="#5e527a">· Face Recognition</text>
+  <text x="84" y="286" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#2d056b">Shift Rules Applied</text>
+
+  <rect x="298" y="118" width="204" height="194" rx="10" fill="#fff7f0" stroke="#ffd8bc"/>
+  <rect x="314" y="134" width="94" height="22" rx="11" fill="#ffedd5"/>
+  <text x="361" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#c85100">HR INPUTS</text>
+  <text x="314" y="182" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#1b142e">Zero CSV Re-Entry</text>
+  <text x="314" y="206" font-family="system-ui, sans-serif" font-size="12" fill="#5e527a">· Overtime &amp; Shift Pay</text>
+  <text x="314" y="228" font-family="system-ui, sans-serif" font-size="12" fill="#5e527a">· Salary Advances &amp; Loans</text>
+  <text x="314" y="250" font-family="system-ui, sans-serif" font-size="12" fill="#5e527a">· Prorated Back-Pay</text>
+  <text x="314" y="286" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ff6e03">Finance Verified Queue</text>
+
+  <rect x="528" y="118" width="204" height="194" rx="10" fill="#11012b"/>
+  <rect x="544" y="134" width="110" height="22" rx="11" fill="#2d056b"/>
+  <text x="599" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff">LEDGER &amp; BANK</text>
+  <text x="544" y="182" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff">Double-Entry Run</text>
+  <text x="544" y="206" font-family="system-ui, sans-serif" font-size="12" fill="#ddd6fe">· Tax &amp; Pension Brackets</text>
+  <text x="544" y="228" font-family="system-ui, sans-serif" font-size="12" fill="#ddd6fe">· General &amp; Sub Ledgers</text>
+  <text x="544" y="250" font-family="system-ui, sans-serif" font-size="12" fill="#ddd6fe">· Journal Vouchers</text>
+  <rect x="544" y="268" width="170" height="26" rx="5" fill="#ff6e03"/>
+  <text x="629" y="285" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#ffffff">Export Bank Payroll</text>
+
+  <!-- Summary Ledger Table -->
+  <rect x="68" y="332" width="664" height="202" rx="10" fill="#faf8ff" stroke="#e5def9"/>
+  <text x="90" y="362" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#2d056b">GENERATED PAYROLL &amp; STATUTORY OUTPUTS</text>
+  <rect x="90" y="382" width="300" height="58" rx="8" fill="#ffffff" stroke="#e5def9"/>
+  <text x="108" y="408" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1b142e">Income Tax &amp; Pension Sheets</text>
+  <text x="108" y="426" font-family="system-ui, sans-serif" font-size="11" fill="#6b5c8c">Statutory brackets &amp; employer match</text>
+  <rect x="410" y="382" width="300" height="58" rx="8" fill="#ffffff" stroke="#e5def9"/>
+  <text x="428" y="408" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1b142e">Chart &amp; Position Accounts</text>
+  <text x="428" y="426" font-family="system-ui, sans-serif" font-size="11" fill="#6b5c8c">Cost-center reconciliation ready</text>
+  <rect x="90" y="454" width="620" height="58" rx="8" fill="#2d056b"/>
+  <text x="108" y="488" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Ethiopian &amp; Gregorian Fiscal Year Calendars · Audit-Ready Monthly Settlement</text>
+</svg>

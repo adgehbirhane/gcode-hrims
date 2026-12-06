@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-surface-container py-16 lg:py-24">
+      <section className="relative overflow-hidden bg-surface-container pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal immediate className="text-center">
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
@@ -40,7 +40,7 @@ export default function AboutPage() {
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden border border-border bg-card shadow-[var(--elevation-3)]">
                 <Image
-                  src="/images/announcement-1.jpg"
+                  src="/images/announcement-org.svg"
                   alt="gCODE HRIMS organizational hierarchy and workforce directory"
                   fill
                   className="object-cover"
@@ -99,10 +99,10 @@ export default function AboutPage() {
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden border border-border bg-card shadow-brand-edge">
               <Image
-                src="/images/stack-hr-data.jpg"
+                src="/images/hero-desktop-dashboard.png"
                 alt="gCODE HRIMS personnel records and staff profiles"
                 fill
-                className="object-cover"
+                className="bg-[#f8f7fc] object-contain p-2 dark:bg-[#16082f]"
               />
             </div>
           </Reveal>
@@ -127,10 +127,10 @@ export default function AboutPage() {
             <Reveal direction="left" delay={0.08} className="lg:col-span-7">
               <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-card shadow-[var(--elevation-3)]">
                 <Image
-                  src="/images/spotlight-hrims.jpg"
+                  src="/images/hero-desktop-employee-profile.png"
                   alt="gCODE HRIMS institutional command center"
                   fill
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
             </Reveal>

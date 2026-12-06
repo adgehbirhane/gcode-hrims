@@ -26,10 +26,10 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
         aria-label="Open navigation menu"
         onClick={() => setOpen(true)}
         className={cn(
-          "size-9 transition-colors duration-200",
+          "rounded-sm size-9 transition-colors duration-200",
           inverted
             ? "border-white/25 bg-white/10 text-white hover:border-white/50 hover:bg-white/20"
-            : "border-border",
+            : "border-border/60 bg-card/55 backdrop-blur-md",
         )}
       >
         <MenuIcon className="size-4" />

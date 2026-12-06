@@ -42,7 +42,7 @@ describe("HRIMS sales website interactive flows", () => {
     expect(screen.queryByText(/gCODE HRIMS · Tablet/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/gCODE Mobile/i)).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Get My Free Demo/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Get a Free Demo/i }));
     expect(
       await screen.findByText("Get Your Free Institutional Demo"),
     ).toBeInTheDocument();

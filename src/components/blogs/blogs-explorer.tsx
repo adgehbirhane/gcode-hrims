@@ -70,7 +70,12 @@ export function BlogsExplorer() {
                       src={post.imageSrc}
                       alt={post.imageAlt}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className={cn(
+                        "transition-transform duration-500 group-hover:scale-[1.03]",
+                        post.imageSrc.endsWith(".png")
+                          ? "bg-[#f8f7fc] object-contain p-1.5 dark:bg-[#16082f]"
+                          : "object-cover",
+                      )}
                     />
                   </div>
                   <CardHeader className="space-y-2.5 pb-3">

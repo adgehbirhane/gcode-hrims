@@ -48,7 +48,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-institutional-hero py-14 text-white lg:py-20">
+      <section className="relative overflow-hidden bg-institutional-hero pt-28 pb-14 text-white sm:pt-32 lg:pt-36 lg:pb-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-45"
