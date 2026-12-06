@@ -1,0 +1,157 @@
+import {
+  ArrowLeftIcon,
+  CalendarIcon,
+  CheckIcon,
+  ClockIcon,
+} from "lucide-react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { CtaBanner } from "@/components/home/cta-banner";
+import { Reveal } from "@/components/shared/motion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+import { BLOG_POSTS } from "@/data/blogs";
+
+interface BlogDetailPageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: BlogDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = BLOG_POSTS.find((item) => item.slug === slug);
+  if (!post) {
+    return { title: "Article Not Found" };
+  }
+  return {
+    title: post.title,
+    description: post.excerpt,
+  };
+}
+
+export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
+  const { slug } = await params;
+  const post = BLOG_POSTS.find((item) => item.slug === slug);
+
+  if (!post) {
+    notFound();
+  }
+
+  return (
+    <>
+      <section className="relative overflow-hidden bg-institutional-hero py-14 text-white lg:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-45"
+        />
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <Reveal immediate y={12} className="space-y-4">
+            <Link
+              href="/blogs"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-200 transition-colors hover:text-white"
+            >
+              <ArrowLeftIcon className="size-3.5 text-secondary" />
+              <span>Back to Blogs</span>
+            </Link>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Badge variant="gold">{post.category}</Badge>
+              <span className="inline-flex items-center gap-1 text-xs text-blue-100">
+                <CalendarIcon className="size-3.5 text-secondary" />
+                {post.publishedAt}
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs text-blue-100">
+                <ClockIcon className="size-3.5 text-secondary" />
+                {post.readTime}
+              </span>
+            </div>
+
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:leading-tight">
+              {post.title}
+            </h1>
+            <p className="text-base text-blue-100 leading-relaxed">
+              {post.excerpt}
+            </p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-200">
+              By {post.author}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <article className="bg-surface py-12 lg:py-16">
+        <div className="mx-auto max-w-4xl space-y-10 px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-card shadow-[var(--elevation-3)]">
+              <Image
+                src={post.imageSrc}
+                alt={post.imageAlt}
+                fill
+                className="object-cover"
+                priority
+              />
+            </div>
+          </Reveal>
+
+          <Reveal className="border border-primary/20 bg-surface-container-low p-6">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-primary">
+              Key Takeaways
+            </h2>
+            <ul className="mt-3 space-y-2.5">
+              {post.highlights.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-2.5 text-sm text-foreground"
+                >
+                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-secondary" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <div className="space-y-8">
+            {post.sections.map((section) => (
+              <Reveal key={section.heading} className="space-y-3">
+                <h2 className="text-2xl font-bold tracking-tight text-foreground">
+                  {section.heading}
+                </h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="text-base text-muted-foreground leading-relaxed"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between border-t border-border pt-6">
+            <Button asChild variant="outline" size="sm">
+              <Link href="/blogs">
+                <ArrowLeftIcon className="size-3.5" />
+                <span>All Articles</span>
+              </Link>
+            </Button>
+            <Button asChild size="sm">
+              <Link href="/contact">Request Live Walkthrough</Link>
+            </Button>
+          </div>
+        </div>
+      </article>
+
+      <CtaBanner />
+    </>
+  );
+}

@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { Reveal, StaggerGrid, StaggerItem } from "@/components/shared/motion";
 
-import { PLATFORM_HIGHLIGHTS } from "@/data/features";
+import { PLATFORM_HIGHLIGHTS } from "@/data/modules";
 
 export function HighlightsSection() {
   return (
@@ -12,7 +12,7 @@ export function HighlightsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            GCode HRIMS highlights
+            gCODE HRIMS highlights
           </h2>
         </Reveal>
 

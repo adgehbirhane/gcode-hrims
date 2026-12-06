@@ -8,25 +8,25 @@ import type {
 export const ROI_METRICS: RoiMetricCard[] = [
   {
     id: "zero-duplicates",
-    highlight: "Eliminate Duplicate Files",
+    highlight: "11 Self-Service Desks",
     description:
-      "across ministries, universities, and regional bureaus using one centralized workforce registry.",
-    category: "Core HR Registry",
+      "unifying Leave, Overtime, Loans, Salary Advances, Back Payments, Transfers, Delegations, Discipline, Position Changes, Resignations & Clearances.",
+    category: "Unified Request Desk",
     iconName: "Network",
   },
   {
     id: "automated-payroll",
-    highlight: "100% Synced Monthly Payroll",
+    highlight: "100% Finance & Payroll Sync",
     description:
-      "connecting biometric attendance, leave, overtime, and loans directly to statutory tax and pension runs.",
-    category: "Payroll & Time",
+      "bridging biometric attendance and HR payroll inputs straight to Payroll Maintenance, Chart of Accounts, Journal Vouchers & Bank Sheets.",
+    category: "Finance & Payroll",
     iconName: "Landmark",
   },
   {
     id: "audit-traceability",
-    highlight: "End-to-End Audit Clarity",
+    highlight: "5-Tier Hierarchical Control",
     description:
-      "across every recruitment score, multi-step approval, and institutional payroll disbursement.",
+      "scoping users cleanly across Region, Zone, District, Kebele, and Organization Units with granular RBAC and System Audit Logs.",
     category: "Governance",
     iconName: "ShieldCheck",
   },
@@ -37,28 +37,28 @@ export const COMPANY_PILLARS: CompanyPillar[] = [
     id: "compliance",
     title: "Institutional Compliance",
     description:
-      "Every workflow is designed around real civil service regulations, multi-level approval chains, and statutory reporting accountability.",
+      "Every module is structured around civil service regulations—from Position Budgets and 1-to-N Approval Chains to Pension & Income Tax schedules.",
     iconName: "ShieldCheck",
   },
   {
     id: "reliability",
-    title: "Enterprise Reliability",
+    title: "Integrated Finance Core",
     description:
-      "Built for mission-critical daily attendance, personnel administration, and punctual monthly payroll cycles without disruption.",
+      "Unlike standalone HR tools, gCODE HRIMS combines Payroll Generation, Back-Pay Proration, General Ledgers, and BullMQ background processing.",
     iconName: "CheckCircle2",
   },
   {
     id: "localization",
-    title: "Localized by Design",
+    title: "4-Language Localization",
     description:
-      "Native bilingual support for English and Amharic interfaces paired with seamless Gregorian and Ethiopian calendar alignment.",
+      "Full interface, reports, and built-in interactive guides across English, Amharic, Afaan Oromo, and Tigrigna with dual Ethiopian/Gregorian calendars.",
     iconName: "Globe",
   },
   {
     id: "people-first",
-    title: "People-Centered Experience",
+    title: "On-Screen Guided Adoption",
     description:
-      "Intuitive digital tools that reduce administrative workload for HR officers, managers, finance teams, and staff alike.",
+      "Built-in interactive manual callouts, unified Request Desks, and a public Recruitment Portal keep adoption effortless for staff and citizens.",
     iconName: "Award",
   },
 ];
@@ -86,7 +86,7 @@ export const IMPLEMENTATION_PHASES: ImplementationPhase[] = [
     phase: "04",
     title: "Team Training & Dedicated Support",
     description:
-      "Hands-on onboarding for HR officers, finance teams, and leadership backed by responsive ongoing support from GCode Technologies.",
+      "Hands-on onboarding for HR officers, finance teams, and leadership backed by responsive ongoing support from gCODE Technologies.",
   },
 ];
 
@@ -100,12 +100,12 @@ export const PRICING_TIERS: PricingTier[] = [
     includesHeader: "Plan Includes:",
     ctaLabel: "Get Quote",
     features: [
-      "Centralized employee dossiers & document vault",
-      "Organizational & regional tier mapping",
-      "Self-service leave, transfer & request desk",
-      "Configurable multi-step approvals",
-      "Official staff ID card templates",
-      "Bilingual English & Amharic interface",
+      "Centralized employee dossiers & probation reviews",
+      "5-tier Region-to-Kebele org & cost-center mapping",
+      "11 employee request desks & 1-to-N approval chains",
+      "Duplex CR-80 ID studio with Code-128 barcodes",
+      "4 languages (EN / AM / OM / TI) & dual calendars",
+      "Built-in interactive module guide & manual",
     ],
     groups: [
       {
@@ -156,12 +156,12 @@ export const PRICING_TIERS: PricingTier[] = [
     ctaLabel: "Get Quote",
     features: [
       "Everything in Core",
-      "Public careers portal & applicant tracking",
-      "Structured exam & interview scoring",
-      "Performance appraisal cycles & print reports",
-      "Executive headcount & turnover analytics",
-      "70+ granular role permissions & audit logs",
-      "Gregorian & Ethiopian dual calendar engine",
+      "Public careers portal & 7-stage recruitment pipeline",
+      "Bulk paper exam, interview & background check flows",
+      "Payroll inputs, back-payment proration & maintenance",
+      "Chart of accounts, ledgers, vouchers & 7 reports",
+      "Criteria-based appraisals & evaluation overview",
+      "Biometric terminal & face recognition attendance",
     ],
     groups: [
       {
@@ -243,7 +243,7 @@ export const PRICING_TIERS: PricingTier[] = [
           {
             title: "Dedicated Migration & SLA",
             detail:
-              "Guided legacy data cleansing, hardware calibration, and dedicated GCode Technologies engineering support.",
+              "Guided legacy data cleansing, hardware calibration, and dedicated gCODE Technologies engineering support.",
           },
         ],
       },

@@ -68,7 +68,7 @@ export function PricingEstimator() {
           Plans and pricing for every organization
         </h2>
         <p className="mt-3 text-base text-muted-foreground">
-          Compare GCode HRIMS editions or tailor your workforce size and hosting
+          Compare gCODE HRIMS editions or tailor your workforce size and hosting
           options below.
         </p>
       </Reveal>

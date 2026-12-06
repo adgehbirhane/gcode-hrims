@@ -8,7 +8,7 @@ import { FOOTER_COLUMNS, SITE_CONFIG } from "@/data/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-surface-container-lowest text-foreground">
+    <footer className="bg-surface-container-lowest text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <StaggerGrid className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <StaggerItem className="lg:col-span-2 space-y-4">
@@ -30,6 +30,13 @@ export function SiteFooter() {
               >
                 <PhoneIcon className="size-3.5 text-primary" />
                 <span>{SITE_CONFIG.phone}</span>
+              </a>
+              <a
+                href={`tel:${SITE_CONFIG.secondaryPhone.replace(/\s+/g, "")}`}
+                className="flex items-center gap-2 transition-colors hover:text-primary"
+              >
+                <PhoneIcon className="size-3.5 text-primary" />
+                <span>{SITE_CONFIG.secondaryPhone}</span>
               </a>
               <div className="flex items-center gap-2">
                 <MapPinIcon className="size-3.5 text-primary" />
@@ -68,7 +75,7 @@ export function SiteFooter() {
             reserved.
           </p>
           <span>
-            GCode HRIMS · Human Resource Information Management System
+            gCODE HRIMS · Human Resource Information Management System
           </span>
         </Reveal>
       </div>

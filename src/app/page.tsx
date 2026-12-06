@@ -18,7 +18,7 @@ export default function HomePage() {
       <ScrollSectionBand>
         <HighlightsSection />
       </ScrollSectionBand>
-      <ScrollSectionBand showDividerSweep={false}>
+      <ScrollSectionBand>
         <SpotlightSection />
       </ScrollSectionBand>
       <ScrollSectionBand>

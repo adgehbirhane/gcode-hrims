@@ -17,10 +17,10 @@ export function CtaBanner() {
 
       <Reveal className="mx-auto flex max-w-4xl flex-col items-center px-4 py-14 text-center sm:px-6 lg:px-8 lg:py-20">
         <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          In a rush? Try GCode HRIMS now!
+          In a rush? Try gCODE HRIMS now!
         </h2>
         <p className="mt-3 max-w-2xl text-sm text-blue-100 leading-relaxed sm:text-base">
-          Schedule a live demonstration with GCode Technologies and see your
+          Schedule a live demonstration with gCODE Technologies and see your
           workforce hierarchy, biometric attendance, approvals, and payroll in
           action.
         </p>

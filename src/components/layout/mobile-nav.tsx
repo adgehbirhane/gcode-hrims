@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 export function MobileNav({ inverted = false }: { inverted?: boolean }) {
   const [open, setOpen] = useState(false);
-  const [expandedId, setExpandedId] = useState<string | null>("solutions");
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const { openDemoModal } = useDemoModal();
 
   return (
@@ -38,16 +38,21 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[85vh] max-w-md overflow-y-auto">
           <DialogTitle className="flex items-center gap-2.5 text-lg font-bold">
-            <span className="inline-flex shrink-0 items-center border border-border/70 bg-white px-1.5 py-0.5">
-              <Image
-                src="/logo.png"
-                alt="GCode Technologies"
-                width={84}
-                height={24}
-                className="h-6 w-auto object-contain"
-              />
-            </span>
-            <span>GCode HRIMS</span>
+            <Image
+              src="/logo.png"
+              alt="gCODE HRIMS"
+              width={116}
+              height={58}
+              className="h-9 w-auto object-contain dark:hidden"
+            />
+            <Image
+              src="/logo-light.png"
+              alt="gCODE HRIMS"
+              width={116}
+              height={58}
+              className="hidden h-9 w-auto object-contain dark:block"
+            />
+            <span className="sr-only">gCODE HRIMS</span>
           </DialogTitle>
 
           <nav
@@ -104,7 +109,7 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                                 >
                                   <span>{link.label}</span>
                                   {link.badge ? (
-                                    <span className="bg-yellow-500 px-1 py-0.5 text-[9px] font-bold uppercase text-brand-gold-foreground">
+                                    <span className="bg-secondary px-1 py-0.5 text-[9px] font-bold uppercase text-secondary-foreground">
                                       {link.badge}
                                     </span>
                                   ) : null}

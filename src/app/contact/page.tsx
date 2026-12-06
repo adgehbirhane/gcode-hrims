@@ -13,7 +13,7 @@ import { SITE_CONFIG } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact & Live Demo",
   description:
-    "Contact GCode Technologies to schedule a tailored GCode HRIMS demonstration for your institution.",
+    "Contact gCODE Technologies to schedule a tailored gCODE HRIMS demonstration for your institution.",
 };
 
 export default function ContactPage() {
@@ -21,8 +21,8 @@ export default function ContactPage() {
     <>
       <PageBanner
         eyebrow="Live Walkthrough"
-        title="Schedule a Tailored GCode HRIMS Demonstration"
-        description="Meet with GCode Technologies specialists to see how GCode HRIMS streamlines workforce records, biometric attendance, approvals, and payroll for your institution."
+        title="Schedule a Tailored gCODE HRIMS Demonstration"
+        description="Meet with gCODE Technologies specialists to see how gCODE HRIMS streamlines workforce records, biometric attendance, approvals, and payroll for your institution."
       />
 
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8">
@@ -34,7 +34,7 @@ export default function ContactPage() {
         >
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">GCode Technologies Desk</CardTitle>
+              <CardTitle className="text-lg">gCODE Technologies Desk</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-sm text-muted-foreground">
               <a
@@ -50,6 +50,13 @@ export default function ContactPage() {
               >
                 <PhoneIcon className="size-4 text-primary" />
                 <span>{SITE_CONFIG.phone}</span>
+              </a>
+              <a
+                href={`tel:${SITE_CONFIG.secondaryPhone.replace(/\s+/g, "")}`}
+                className="flex items-center gap-3 transition-colors hover:text-primary"
+              >
+                <PhoneIcon className="size-4 text-primary" />
+                <span>{SITE_CONFIG.secondaryPhone}</span>
               </a>
               <div className="flex items-center gap-3">
                 <MapPinIcon className="size-4 text-primary" />
@@ -98,4 +105,3 @@ export default function ContactPage() {
     </>
   );
 }
-

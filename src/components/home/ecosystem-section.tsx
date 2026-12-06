@@ -9,7 +9,7 @@ import { Reveal, StaggerGrid, StaggerItem } from "@/components/shared/motion";
 import { SectionCurve } from "@/components/shared/section-curve";
 import { Button } from "@/components/ui/button";
 
-import { ECOSYSTEM_NODES } from "@/data/solutions";
+import { ECOSYSTEM_NODES } from "@/data/modules";
 
 export function EcosystemSection() {
   const { openDemoModal } = useDemoModal();
@@ -27,9 +27,9 @@ export function EcosystemSection() {
             Built to connect with your institutional ecosystem
           </h2>
           <p className="mt-4 text-sm text-blue-100 leading-relaxed sm:text-base">
-            From biometric attendance devices and bank payroll disbursements to
-            bilingual dual calendars and sovereign hosting, GCode HRIMS fits
-            cleanly into your environment.
+            From biometric attendance devices and double-entry finance ledgers
+            to 4-language interfaces, dual calendars, and 5-tier scoped hosting,
+            gCODE HRIMS fits cleanly into your environment.
           </p>
         </Reveal>
 
@@ -37,7 +37,7 @@ export function EcosystemSection() {
           <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/20 bg-blue-900 shadow-[var(--elevation-5)]">
             <Image
               src="/images/integrations-ecosystem.jpg"
-              alt="GCode HRIMS integration ecosystem connecting biometric terminals, bank payroll, tax, ID cards, and servers"
+              alt="gCODE HRIMS integration ecosystem connecting biometric terminals, bank payroll, tax, ID cards, and servers"
               fill
               className="object-cover"
             />
@@ -48,7 +48,7 @@ export function EcosystemSection() {
           {ECOSYSTEM_NODES.map((node) => (
             <StaggerItem key={node.id} interactive>
               <div className="flex h-full items-start gap-4 border border-white/20 bg-white/10 p-5 transition-colors hover:border-secondary/70 hover:bg-white/15">
-                <div className="flex size-11 shrink-0 items-center justify-center bg-secondary text-brand-gold-foreground">
+                <div className="flex size-11 shrink-0 items-center justify-center bg-secondary text-secondary-foreground">
                   <ModuleIcon name={node.iconName} className="size-5" />
                 </div>
                 <div>

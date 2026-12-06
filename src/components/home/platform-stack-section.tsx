@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { ModuleIcon } from "@/components/shared/module-icon";
@@ -15,7 +15,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-import { PLATFORM_STACK_PILLARS } from "@/data/features";
+import { PLATFORM_MODULES } from "@/data/modules";
 import { cn } from "@/lib/utils";
 import type { PlatformStackPillar } from "@/types/hrims";
 
@@ -28,6 +28,46 @@ function StackingPillarCard({
 }) {
   const { openDemoModal } = useDemoModal();
   const [activeSubId, setActiveSubId] = useState(pillar.subFeatures[0].id);
+  const [highlighted, setHighlighted] = useState(false);
+
+  useEffect(() => {
+    const validIds = new Set(pillar.subFeatures.map((s) => s.id));
+    const currentHash = window.location.hash.replace(/^#/, "");
+    const params = new URLSearchParams(window.location.search);
+    const initialFeature = params.get("feature");
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    if (currentHash === pillar.id) {
+      if (initialFeature && validIds.has(initialFeature)) {
+        setActiveSubId(initialFeature);
+      }
+      setHighlighted(true);
+      timer = setTimeout(() => setHighlighted(false), 1400);
+    }
+
+    function handleSelectFeature(event: Event) {
+      const customEvent = event as CustomEvent<{
+        pillarId?: string;
+        featureId?: string | null;
+      }>;
+      if (customEvent.detail?.pillarId !== pillar.id) return;
+      if (
+        customEvent.detail.featureId &&
+        validIds.has(customEvent.detail.featureId)
+      ) {
+        setActiveSubId(customEvent.detail.featureId);
+      }
+      setHighlighted(true);
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => setHighlighted(false), 1400);
+    }
+
+    window.addEventListener("hrims:select-feature", handleSelectFeature);
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener("hrims:select-feature", handleSelectFeature);
+    };
+  }, [pillar.id, pillar.subFeatures]);
 
   const activeSub =
     pillar.subFeatures.find((item) => item.id === activeSubId) ??
@@ -41,7 +81,12 @@ function StackingPillarCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_ONCE}
       transition={{ duration: 0.56, ease: EASE_ORGANIC }}
-      className="scroll-mt-24 lg:sticky lg:top-24 border border-border bg-card shadow-[var(--elevation-2)]"
+      className={cn(
+        "scroll-mt-28 lg:sticky lg:top-28 border bg-card transition-shadow duration-300",
+        highlighted
+          ? "border-secondary ring-2 ring-secondary/40 shadow-[var(--elevation-4)]"
+          : "border-border shadow-[var(--elevation-2)]",
+      )}
     >
       <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
         <div className="space-y-5 lg:col-span-5">
@@ -155,14 +200,14 @@ export function PlatformStackSection() {
             A single platform where everything works together
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed sm:text-lg">
-            GCode HRIMS saves you time and effort so you can focus on what
+            gCODE HRIMS saves you time and effort so you can focus on what
             matters most—growing your people, improving transparency, and moving
             your institution forward.
           </p>
         </Reveal>
 
         <div className="mt-12 space-y-8">
-          {PLATFORM_STACK_PILLARS.map((pillar, index) => (
+          {PLATFORM_MODULES.map((pillar, index) => (
             <StackingPillarCard key={pillar.id} pillar={pillar} index={index} />
           ))}
         </div>

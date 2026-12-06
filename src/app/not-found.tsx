@@ -12,7 +12,7 @@ export default function NotFound() {
         Page Not Found
       </h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        The requested GCode HRIMS page could not be found.
+        The requested gCODE HRIMS page could not be found.
       </p>
       <div className="mt-6 flex gap-3">
         <Button asChild>

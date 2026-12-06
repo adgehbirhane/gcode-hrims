@@ -98,7 +98,7 @@ export function DemoRequestForm({
                 <span className="font-mono font-semibold text-foreground">
                   {submittedRef}
                 </span>
-                . A GCode Technologies solutions specialist will reach out
+                . A gCODE Technologies solutions specialist will reach out
                 within one business day.
               </p>
               <Button

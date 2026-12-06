@@ -6,14 +6,14 @@ import { TRUST_SECTORS } from "@/data/site";
 
 export function TrustStripSection() {
   return (
-    <section className="border-b border-border bg-card py-14">
+    <section className="bg-card py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="space-y-2 text-center">
           <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
             Public &amp; Institutional Adoption
           </p>
           <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            See why institutions trust GCode Technologies&apos; HRIMS
+            See why institutions trust gCODE Technologies&apos; HRIMS
           </h2>
         </Reveal>
 

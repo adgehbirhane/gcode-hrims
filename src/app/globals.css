@@ -29,7 +29,21 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 
+  /* Material 3 color roles (see :root / .dark for the tonal values). */
   --color-on-primary: var(--on-primary);
   --color-primary-container: var(--primary-container);
   --color-on-primary-container: var(--on-primary-container);
@@ -46,11 +60,22 @@
   --color-outline: var(--outline);
   --color-outline-variant: var(--outline-variant);
 
+  /*
+   * Roboto (Material 3 typeface, self-hosted via next/font in app/layout.tsx)
+   * with explicit Ethiopic fallbacks for bilingual HRIMS deployments.
+   */
   --font-sans:
     var(--font-roboto), Roboto, ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", "Helvetica Neue", Arial, "Noto Sans Ethiopic", "Abyssinica SIL",
     "Nyala", "Ebrima", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  /*
+   * Sharp rectangular shape scale (0rem across all sizes).
+   * `rounded-full` remains circular for theme toggles, dots, and avatars.
+   */
   --radius-xs: 0rem;
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
@@ -60,63 +85,137 @@
   --radius-3xl: calc(var(--radius) * 1.75);
   --radius-4xl: 0rem;
 
+  /* Material elevation levels → `shadow-elevation-1` … `shadow-elevation-5`. */
   --shadow-elevation-1: var(--elevation-1);
   --shadow-elevation-2: var(--elevation-2);
   --shadow-elevation-3: var(--elevation-3);
   --shadow-elevation-4: var(--elevation-4);
   --shadow-elevation-5: var(--elevation-5);
 
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
   --shadow-sm: var(--shadow-sm);
   --shadow: var(--shadow);
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
+
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
 }
 
+/*
+ * Brand palette — single source of truth for the app's colors.
+ * Overrides Tailwind defaults so utility classes (bg-blue-*, bg-orange-*,
+ * bg-yellow-*, bg-slate-*, etc.) inherit the unified institutional scales.
+ *
+ * Primary brand color:   #2d056b (deep royal purple — buttons, links, active nav).
+ * Secondary brand color: #ff6e03 (vibrant logo orange — secondary actions, highlights).
+ */
 @theme {
-  --color-blue-50: #eef0ff;
-  --color-blue-100: #dde1ff;
-  --color-blue-200: #bcc3ff;
-  --color-blue-300: #8f99ff;
-  --color-blue-400: #5c68f0;
-  --color-blue-500: #2b32b8;
-  --color-blue-600: #14198f;
-  --color-blue-700: #05056b;
-  --color-blue-800: #040457;
-  --color-blue-900: #030342;
-  --color-blue-950: #020229;
+  --color-blue-50: #f4f0ff;
+  --color-blue-100: #e8dcff;
+  --color-blue-200: #d0b8ff;
+  --color-blue-300: #b187ff;
+  --color-blue-400: #9352ff;
+  --color-blue-500: #7424eb;
+  --color-blue-600: #4f0fa6;
+  --color-blue-700: #2d056b;
+  --color-blue-800: #230354;
+  --color-blue-900: #1a0240;
+  --color-blue-950: #11012b;
 
-  /* Secondary brand scale (#ff7a12): mapped on yellow-* and orange-* so all secondary accents unify cleanly. */
-  --color-yellow-50: #fff5ed;
-  --color-yellow-100: #ffe8d4;
-  --color-yellow-200: #ffcca8;
-  --color-yellow-300: #ffa970;
-  --color-yellow-400: #ff8e38;
-  --color-yellow-500: #ff7a12;
-  --color-yellow-600: #e06106;
-  --color-yellow-700: #b84904;
-  --color-yellow-800: #913808;
-  --color-yellow-900: #732d09;
-  --color-yellow-950: #401603;
+  --color-yellow-50: #fefce8;
+  --color-yellow-100: #fef9c3;
+  --color-yellow-200: #fef08a;
+  --color-yellow-300: #fde047;
+  --color-yellow-400: #facc15;
+  --color-yellow-500: #eab308;
+  --color-yellow-600: #ca8a04;
+  --color-yellow-700: #a16207;
+  --color-yellow-800: #854d0e;
+  --color-yellow-900: #713f12;
+  --color-yellow-950: #422006;
 
-  --color-brand-primary: #05056b;
+  --color-brand-primary: #2d056b;
   --color-brand-primary-foreground: #ffffff;
-  --color-brand-secondary: #ff7a12;
-  --color-brand-secondary-foreground: #180b00;
+  --color-brand-secondary: #ff6e03;
+  --color-brand-secondary-foreground: #1a0900;
 
   --color-brand-gold: var(--color-brand-secondary);
   --color-brand-gold-foreground: var(--color-brand-secondary-foreground);
   --color-brand-blue: var(--color-brand-primary);
   --color-brand-blue-foreground: var(--color-brand-primary-foreground);
+
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-300: #fca5a5;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-red-800: #991b1b;
+  --color-red-900: #7f1d1d;
+  --color-red-950: #450a0a;
+
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #86efac;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+  --color-green-950: #052e16;
+
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+
+  --color-orange-50: #fff4ed;
+  --color-orange-100: #ffe5d1;
+  --color-orange-200: #ffc79e;
+  --color-orange-300: #ffa060;
+  --color-orange-400: #ff8429;
+  --color-orange-500: #ff6e03;
+  --color-orange-600: #db5800;
+  --color-orange-700: #b34400;
+  --color-orange-800: #8c3504;
+  --color-orange-900: #6e2907;
+  --color-orange-950: #3d1402;
+
+  --color-brand-orange: var(--color-brand-primary);
+  --color-brand-orange-foreground: #ffffff;
 }
 
+/*
+ * Material 3 color scheme.
+ * Shared tokens mapped across :root (light) and .dark so every component
+ * resolves through a single M3 system.
+ */
 :root,
 .dark {
   --foreground: var(--on-surface);
   --card-foreground: var(--on-surface);
   --popover-foreground: var(--on-surface);
   --primary-foreground: var(--on-primary);
+  /* High-contrast dark ink on vibrant #ff6e03 secondary actions (6.9:1 AA+). */
   --secondary-foreground: var(--color-brand-secondary-foreground);
   --muted: var(--surface-container-high);
   --muted-foreground: var(--on-surface-variant);
@@ -125,6 +224,16 @@
   --input: var(--outline);
   --ring: var(--primary);
 
+  --sidebar: var(--surface-container-low);
+  --sidebar-foreground: var(--on-surface-variant);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--on-primary);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--on-surface);
+  --sidebar-border: var(--outline-variant);
+  --sidebar-ring: var(--primary);
+
+  /* shadcn shadow scale → M3 elevation levels (twMerge-safe class names). */
   --shadow-sm: var(--elevation-1);
   --shadow: var(--elevation-1);
   --shadow-md: var(--elevation-2);
@@ -133,6 +242,10 @@
   --shadow-2xl: var(--elevation-5);
 }
 
+/*
+ * Light scheme. Primary is #2d056b (deep royal purple) and secondary is #ff6e03
+ * (vibrant logo orange); neutral surfaces use a soft plum-violet undertone.
+ */
 :root {
   --background: var(--surface-container-low);
   --card: var(--surface-container-lowest);
@@ -143,32 +256,33 @@
   --primary-container: var(--color-blue-100);
   --on-primary-container: var(--color-blue-900);
   --secondary: var(--color-brand-secondary);
-  --secondary-container: var(--color-yellow-100);
-  --on-secondary-container: var(--color-yellow-900);
-  --accent: oklch(0.955 0.01 260);
-  --surface: oklch(0.985 0.004 260);
+  /* Tonal orange chips/badges: soft orange fill, deep orange-brown text. */
+  --secondary-container: var(--color-orange-100);
+  --on-secondary-container: var(--color-orange-900);
+  --accent: oklch(0.955 0.012 295);
+  --surface: oklch(0.985 0.005 295);
   --surface-container-lowest: oklch(1 0 0);
-  --surface-container-low: oklch(0.97 0.007 260);
-  --surface-container: oklch(0.955 0.01 260);
-  --surface-container-high: oklch(0.94 0.012 260);
-  --surface-container-highest: oklch(0.925 0.015 260);
-  --on-surface: oklch(0.17 0.015 260);
-  --on-surface-variant: oklch(0.45 0.016 260);
-  --outline: oklch(0.66 0.014 260);
-  --outline-variant: oklch(0.9 0.01 260);
+  --surface-container-low: oklch(0.97 0.008 295);
+  --surface-container: oklch(0.955 0.012 295);
+  --surface-container-high: oklch(0.94 0.014 295);
+  --surface-container-highest: oklch(0.925 0.018 295);
+  --on-surface: oklch(0.17 0.018 295);
+  --on-surface-variant: oklch(0.45 0.018 295);
+  --outline: oklch(0.66 0.016 295);
+  --outline-variant: oklch(0.9 0.012 295);
 
-  --elevation-1: 0 1px 2px 0 hsl(240 25% 15% / 0.06);
+  --elevation-1: 0 1px 2px 0 hsl(268 30% 15% / 0.06);
   --elevation-2:
-    0 1px 3px 0 hsl(240 25% 15% / 0.08), 0 1px 2px -1px hsl(240 25% 15% / 0.06);
+    0 1px 3px 0 hsl(268 30% 15% / 0.08), 0 1px 2px -1px hsl(268 30% 15% / 0.06);
   --elevation-3:
-    0 4px 6px -1px hsl(240 25% 15% / 0.08),
-    0 2px 4px -2px hsl(240 25% 15% / 0.05);
+    0 4px 6px -1px hsl(268 30% 15% / 0.08),
+    0 2px 4px -2px hsl(268 30% 15% / 0.05);
   --elevation-4:
-    0 10px 15px -3px hsl(240 25% 15% / 0.08),
-    0 4px 6px -4px hsl(240 25% 15% / 0.05);
+    0 10px 15px -3px hsl(268 30% 15% / 0.08),
+    0 4px 6px -4px hsl(268 30% 15% / 0.05);
   --elevation-5:
-    0 20px 25px -5px hsl(240 25% 15% / 0.1),
-    0 8px 10px -6px hsl(240 25% 15% / 0.06);
+    0 20px 25px -5px hsl(268 30% 15% / 0.1),
+    0 8px 10px -6px hsl(268 30% 15% / 0.06);
 
   --destructive: #dc2626;
   --destructive-foreground: oklch(1 0 0);
@@ -178,32 +292,49 @@
   --warning-foreground: oklch(0.2 0 0);
   --info: #2563eb;
   --info-foreground: oklch(1 0 0);
+
+  /* Data-viz palette: primary (#2d056b) + secondary (#ff6e03) and tonal steps. */
+  --chart-1: var(--color-brand-primary);
+  --chart-2: var(--color-brand-secondary);
+  --chart-3: var(--color-blue-400);
+  --chart-4: var(--color-orange-600);
+  --chart-5: var(--color-orange-300);
+
   --radius: 0rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(268 18% 50% / 0.04);
+  --shadow-xs: 0px 1px 3px 0px hsl(268 18% 50% / 0.06);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
 }
 
+/*
+ * Dark scheme. Primary is lifted along the exact #2d056b royal-purple hue so
+ * `text-primary` and filled `bg-primary text-primary-foreground` buttons both
+ * meet WCAG contrast on dark surfaces; secondary remains #ff6e03.
+ */
 .dark {
   --background: var(--surface);
   --card: var(--surface-container-low);
   --popover: var(--surface-container);
 
-  --primary: #525ee8;
+  --primary: #8942e5;
   --on-primary: #ffffff;
   --primary-container: var(--color-blue-900);
   --on-primary-container: var(--color-blue-100);
   --secondary: var(--color-brand-secondary);
-  --secondary-container: var(--color-yellow-900);
-  --on-secondary-container: var(--color-yellow-100);
-  --accent: oklch(0.27 0.025 260);
-  --surface: oklch(0.165 0.015 260);
-  --surface-container-lowest: oklch(0.135 0.012 260);
-  --surface-container-low: oklch(0.2 0.018 260);
-  --surface-container: oklch(0.225 0.02 260);
-  --surface-container-high: oklch(0.255 0.022 260);
-  --surface-container-highest: oklch(0.29 0.025 260);
-  --on-surface: oklch(0.94 0.005 260);
-  --on-surface-variant: oklch(0.73 0.014 260);
-  --outline: oklch(0.6 0.014 260);
-  --outline-variant: oklch(0.33 0.02 260);
+  --secondary-container: var(--color-orange-900);
+  --on-secondary-container: var(--color-orange-100);
+  --accent: oklch(0.27 0.03 295);
+  --surface: oklch(0.165 0.02 295);
+  --surface-container-lowest: oklch(0.135 0.015 295);
+  --surface-container-low: oklch(0.2 0.024 295);
+  --surface-container: oklch(0.225 0.026 295);
+  --surface-container-high: oklch(0.255 0.028 295);
+  --surface-container-highest: oklch(0.29 0.032 295);
+  --on-surface: oklch(0.94 0.008 295);
+  --on-surface-variant: oklch(0.73 0.018 295);
+  --outline: oklch(0.6 0.018 295);
+  --outline-variant: oklch(0.33 0.024 295);
 
   --elevation-1:
     0 1px 2px 0 hsl(0 0% 0% / 0.4), 0 1px 3px 1px hsl(0 0% 0% / 0.2);
@@ -224,6 +355,15 @@
   --warning-foreground: oklch(0.2 0 0);
   --info: #3b82f6;
   --info-foreground: oklch(1 0 0);
+
+  /* Dark: lifted royal purple primary + vibrant #ff6e03 secondary. */
+  --chart-1: var(--color-blue-400);
+  --chart-2: var(--color-brand-secondary);
+  --chart-3: var(--color-blue-300);
+  --chart-4: var(--color-orange-400);
+  --chart-5: var(--color-orange-300);
+  --shadow-2xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.05);
 }
 
 @layer base {
@@ -260,6 +400,7 @@
 
   body {
     @apply bg-background text-foreground font-sans;
+    letter-spacing: var(--tracking-normal);
   }
 
   input,
@@ -272,50 +413,73 @@
     @apply outline-ring;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      /* biome-ignore-start lint/complexity/noImportantStyles: reduced-motion must override all component animations */
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+      /* biome-ignore-end lint/complexity/noImportantStyles: reduced-motion must override all component animations */
+    }
+  }
+
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
 }
 
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 .bg-institutional-hero {
-  background-color: #020229;
+  background-color: #11012b;
   background-image:
     radial-gradient(
-      ellipse 70% 55% at 72% 48%,
-      rgba(255, 122, 18, 0.12) 0%,
-      transparent 65%
+      ellipse 68% 55% at 72% 58%,
+      rgba(255, 110, 3, 0.14) 0%,
+      transparent 64%
     ),
     radial-gradient(
-      ellipse 90% 70% at 35% 30%,
-      rgba(43, 50, 184, 0.44) 0%,
-      rgba(5, 5, 107, 0.88) 46%,
-      rgba(2, 2, 41, 0.99) 90%
+      ellipse 95% 72% at 38% 52%,
+      rgba(116, 36, 235, 0.36) 0%,
+      rgba(45, 5, 107, 0.84) 48%,
+      rgba(17, 1, 43, 1) 88%
     );
 }
 
 .bg-header-hero {
-  background-color: rgba(2, 2, 41, 0.84);
-  background-image: linear-gradient(
-    90deg,
-    rgba(2, 2, 41, 0.94) 0%,
-    rgba(5, 5, 107, 0.78) 50%,
-    rgba(2, 2, 41, 0.94) 100%
-  );
+  background-color: #11012b;
 }
 
 .bg-institutional-spotlight {
-  background: linear-gradient(135deg, #020229 0%, #030342 55%, #05056b 100%);
+  background: linear-gradient(135deg, #11012b 0%, #1a0240 55%, #2d056b 100%);
 }
 
 .shadow-brand-edge {
-  box-shadow: 0 5px 0 0 #2b32b8;
+  box-shadow: 0 5px 0 0 #7424eb;
 }
 
 .bg-blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(188, 195, 255, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(188, 195, 255, 0.14) 1px, transparent 1px);
+    linear-gradient(to right, rgba(208, 184, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(208, 184, 255, 0.14) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -330,10 +494,4 @@
 
 .animate-hrims-marquee {
   animation: hrims-marquee 36s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-hrims-marquee {
-    animation: none;
-  }
 }

@@ -15,10 +15,7 @@ export function RoiImpactSection() {
   const { openDemoModal } = useDemoModal();
 
   return (
-    <section
-      id="roi"
-      className="border-t border-border bg-background py-16 lg:py-24"
-    >
+    <section id="roi" className="bg-background py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">

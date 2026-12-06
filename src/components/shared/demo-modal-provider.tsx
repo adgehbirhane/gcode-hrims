@@ -44,12 +44,12 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-2xl">
           <div className="mb-5 space-y-2 border-b border-border pb-4 pr-6">
-            <Badge variant="gold">GCode HRIMS · Guided Walkthrough</Badge>
+            <Badge variant="gold">gCODE HRIMS · Guided Walkthrough</Badge>
             <DialogTitle className="text-2xl font-bold text-foreground">
               Get Your Free Institutional Demo
             </DialogTitle>
             <p className="text-sm text-muted-foreground">
-              See how GCode Technologies HRIMS brings employee records,
+              See how gCODE Technologies HRIMS brings employee records,
               biometric attendance, approvals, and payroll together in one
               unified system.
             </p>

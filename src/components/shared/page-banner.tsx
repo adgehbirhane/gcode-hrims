@@ -9,7 +9,7 @@ interface PageBannerProps {
 
 export function PageBanner({ eyebrow, title, description }: PageBannerProps) {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-institutional-hero py-16 text-white lg:py-20">
+    <section className="relative overflow-hidden bg-institutional-hero py-16 text-white lg:py-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-50"

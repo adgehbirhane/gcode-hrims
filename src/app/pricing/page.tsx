@@ -10,7 +10,7 @@ import { Reveal } from "@/components/shared/motion";
 export const metadata: Metadata = {
   title: "Plans and Pricing",
   description:
-    "Explore GCode HRIMS Core, Pro, and Enterprise Sovereign plans—and request a custom institutional price quote.",
+    "Explore gCODE HRIMS Core, Pro, and Enterprise Sovereign plans—and request a custom institutional price quote.",
 };
 
 export default function PricingPage() {
@@ -18,7 +18,7 @@ export default function PricingPage() {
     <>
       <section
         id="scroll-to-form"
-        className="relative overflow-hidden border-b border-border bg-institutional-hero py-16 text-white lg:py-20"
+        className="relative overflow-hidden bg-institutional-hero py-16 text-white lg:py-20"
       >
         <div
           aria-hidden="true"
@@ -32,7 +32,7 @@ export default function PricingPage() {
             className="space-y-6 lg:col-span-7"
           >
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.15]">
-              Get GCode HRIMS
+              Get gCODE HRIMS
               <br />
               <span className="underline decoration-secondary decoration-4 underline-offset-8">
                 Plans and Pricing

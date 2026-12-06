@@ -15,15 +15,15 @@ import {
 import { COMPANY_PILLARS, IMPLEMENTATION_PHASES } from "@/data/company";
 
 export const metadata: Metadata = {
-  title: "Our Story | About GCode Technologies",
+  title: "Our Story | About gCODE Technologies",
   description:
-    "Learn about GCode Technologies, our story, principles, and 4-phase methodology for deploying GCode HRIMS.",
+    "Learn about gCODE Technologies, our story, principles, and 4-phase methodology for deploying gCODE HRIMS.",
 };
 
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border bg-surface-container py-16 lg:py-24">
+      <section className="relative overflow-hidden bg-surface-container py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal immediate className="text-center">
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
@@ -41,7 +41,7 @@ export default function AboutPage() {
               <div className="relative aspect-[16/10] w-full overflow-hidden border border-border bg-card shadow-[var(--elevation-3)]">
                 <Image
                   src="/images/announcement-1.jpg"
-                  alt="GCode HRIMS organizational hierarchy and workforce directory"
+                  alt="gCODE HRIMS organizational hierarchy and workforce directory"
                   fill
                   className="object-cover"
                 />
@@ -58,7 +58,7 @@ export default function AboutPage() {
                 It&apos;s always been about people.
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed">
-                GCode Technologies created GCode HRIMS with a clear mission: to
+                gCODE Technologies created gCODE HRIMS with a clear mission: to
                 free HR officers, finance teams, and institutional leaders from
                 fragmented spreadsheets and paper bottlenecks. We empower public
                 ministries, universities, regional administrations, and growing
@@ -86,7 +86,7 @@ export default function AboutPage() {
               and transparent workflows.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed">
-              With GCode HRIMS, HR professionals and department leaders spend
+              With gCODE HRIMS, HR professionals and department leaders spend
               less time reconciling attendance logs or chasing signatures—and
               more time building capable, motivated teams.
             </p>
@@ -100,7 +100,7 @@ export default function AboutPage() {
             <div className="relative aspect-[4/3] w-full overflow-hidden border border-border bg-card shadow-brand-edge">
               <Image
                 src="/images/stack-hr-data.jpg"
-                alt="GCode HRIMS personnel records and staff profiles"
+                alt="gCODE HRIMS personnel records and staff profiles"
                 fill
                 className="object-cover"
               />
@@ -109,7 +109,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-surface-container py-16 lg:py-20">
+      <section className="bg-surface-container py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <Reveal direction="right" className="space-y-4 lg:col-span-5">
@@ -118,7 +118,7 @@ export default function AboutPage() {
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed">
                 Our engineering and service values inform everything we build at
-                GCode Technologies—setting the standard for reliability,
+                gCODE Technologies—setting the standard for reliability,
                 security, local relevance, and long-term partnership with every
                 institution we serve.
               </p>
@@ -128,7 +128,7 @@ export default function AboutPage() {
               <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-card shadow-[var(--elevation-3)]">
                 <Image
                   src="/images/spotlight-hrims.jpg"
-                  alt="GCode HRIMS institutional command center"
+                  alt="gCODE HRIMS institutional command center"
                   fill
                   className="object-cover"
                 />
@@ -156,10 +156,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section
-        id="methodology"
-        className="border-t border-border bg-background py-16"
-      >
+      <section id="methodology" className="bg-background py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl space-y-3 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-primary">

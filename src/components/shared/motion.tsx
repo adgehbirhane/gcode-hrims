@@ -180,7 +180,6 @@ export function StaggerItem({
 interface ScrollSectionBandProps {
   children: React.ReactNode;
   className?: string;
-  showDividerSweep?: boolean;
 }
 
 /**
@@ -190,26 +189,17 @@ interface ScrollSectionBandProps {
 export function ScrollSectionBand({
   children,
   className,
-  showDividerSweep = true,
 }: ScrollSectionBandProps) {
   const ref = React.useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 92%", "start 48%"],
   });
-  const lineScale = useTransform(scrollYProgress, [0, 1], [0.06, 1]);
   const bandY = useTransform(scrollYProgress, [0, 1], [18, 0]);
   const bandOpacity = useTransform(scrollYProgress, [0, 0.7], [0.88, 1]);
 
   return (
     <div ref={ref} className={cn("relative", className)}>
-      {showDividerSweep ? (
-        <motion.div
-          aria-hidden="true"
-          style={{ scaleX: lineScale }}
-          className="h-[2px] w-full origin-left bg-gradient-to-r from-primary via-secondary to-primary/20"
-        />
-      ) : null}
       <motion.div style={{ y: bandY, opacity: bandOpacity }}>
         {children}
       </motion.div>

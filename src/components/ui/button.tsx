@@ -12,7 +12,7 @@ const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground hover:bg-blue-600 shadow-[var(--elevation-1)]",
         secondary:
-          "bg-secondary text-brand-gold-foreground hover:bg-yellow-400 shadow-[var(--elevation-1)]",
+          "bg-secondary text-secondary-foreground hover:bg-orange-400 shadow-[var(--elevation-1)]",
         outline:
           "border border-border bg-card text-foreground hover:border-primary/50 hover:bg-accent",
         ghost: "hover:bg-accent text-foreground",

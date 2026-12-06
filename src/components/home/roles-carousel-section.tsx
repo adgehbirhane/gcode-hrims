@@ -12,7 +12,7 @@ import { SectionCurve } from "@/components/shared/section-curve";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-import { ROLE_VOICE_CARDS } from "@/data/solutions";
+import { ROLE_VOICE_CARDS } from "@/data/modules";
 import { cn } from "@/lib/utils";
 
 export function RolesCarouselSection() {
@@ -35,14 +35,14 @@ export function RolesCarouselSection() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <Reveal className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Hear how every team works with GCode HRIMS
+            Hear how every team works with gCODE HRIMS
           </h2>
         </Reveal>
 
         <Reveal delay={0.08} className="mt-12 grid gap-6 lg:grid-cols-12">
           <div className="flex flex-col justify-between border border-white/20 bg-blue-950 p-7 shadow-brand-edge lg:col-span-4">
             <div className="space-y-4">
-              <div className="flex size-12 items-center justify-center bg-secondary text-brand-gold-foreground">
+              <div className="flex size-12 items-center justify-center bg-secondary text-secondary-foreground">
                 <ShieldCheckIcon className="size-6" />
               </div>
               <p className="text-xs font-bold uppercase tracking-widest text-secondary">
@@ -52,7 +52,7 @@ export function RolesCarouselSection() {
                 4 Core Teams. 1 Unified Platform.
               </h3>
               <p className="text-sm text-blue-100 leading-relaxed">
-                Explore how GCode HRIMS supports HR directors, finance officers,
+                Explore how gCODE HRIMS supports HR directors, finance officers,
                 department supervisors, and IT administrators every day.
               </p>
             </div>
@@ -154,7 +154,7 @@ export function RolesCarouselSection() {
                 <ArrowRightIcon className="size-4" />
               </Button>
               <Button asChild variant="outline">
-                <Link href="/about">About GCode Technologies</Link>
+                <Link href="/about">About gCODE Technologies</Link>
               </Button>
             </div>
           </div>

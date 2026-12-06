@@ -13,6 +13,7 @@ export type IconName =
   | "IdCard"
   | "Landmark"
   | "Layers"
+  | "LayoutDashboard"
   | "Lock"
   | "MapPinned"
   | "Network"
@@ -63,6 +64,7 @@ export interface AnnouncementCard {
 export interface StackSubFeature {
   id: string;
   title: string;
+  navNote?: string;
   description: string;
   previewBadge: string;
   previewMetric: string;
@@ -71,6 +73,7 @@ export interface StackSubFeature {
 export interface PlatformStackPillar {
   id: string;
   title: string;
+  shortDescription?: string;
   summary: string;
   iconName: IconName;
   imageSrc: string;
@@ -137,4 +140,27 @@ export interface FaqItem {
   question: string;
   answer: string;
   bullets?: string[];
+}
+
+export interface BlogArticleSection {
+  heading: string;
+  paragraphs: string[];
+}
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category:
+    | "HR Operations"
+    | "Biometrics & Time"
+    | "Payroll & Compliance"
+    | "Governance";
+  publishedAt: string;
+  readTime: string;
+  author: string;
+  imageSrc: string;
+  imageAlt: string;
+  highlights: string[];
+  sections: BlogArticleSection[];
 }
