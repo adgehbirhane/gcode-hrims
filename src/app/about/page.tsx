@@ -4,6 +4,7 @@ import Image from "next/image";
 import { CtaBanner } from "@/components/home/cta-banner";
 import { ModuleIcon } from "@/components/shared/module-icon";
 import { Reveal, StaggerGrid, StaggerItem } from "@/components/shared/motion";
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -25,10 +26,15 @@ export default function AboutPage() {
     <>
       <section className="relative overflow-hidden bg-surface-container pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal immediate className="text-center">
+          <Reveal immediate className="mx-auto max-w-2xl space-y-3 text-center">
+            <Badge variant="gold">About gCODE Technologies</Badge>
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
               Our Story
             </h1>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Building transparent, localized, and audit-ready workforce
+              infrastructure for civil service and enterprise institutions.
+            </p>
           </Reveal>
 
           <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:items-center">
@@ -191,7 +197,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBanner />
+      <CtaBanner topFillClassName="fill-background" />
     </>
   );
 }

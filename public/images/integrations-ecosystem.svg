@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none" role="img" aria-label="gCODE HRIMS connected ecosystem across biometrics, finance, careers portal, ID studio, RBAC, and sovereign hosting">
+  <title>gCODE HRIMS connected institutional ecosystem diagram</title>
   <rect width="960" height="540" fill="#11012b"/>
   <g stroke="#ffffff" stroke-opacity="0.06">
     <path d="M0 90H960M0 180H960M0 270H960M0 360H960M0 450H960"/>

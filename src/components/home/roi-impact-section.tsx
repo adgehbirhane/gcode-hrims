@@ -17,7 +17,10 @@ export function RoiImpactSection() {
   return (
     <section id="roi" className="bg-background py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-3xl space-y-2 text-center">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
+            Measurable Institutional Impact
+          </p>
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Institutions save hundreds of hours and{" "}
             <span className="underline decoration-secondary decoration-4 underline-offset-8">
@@ -29,15 +32,15 @@ export function RoiImpactSection() {
         <StaggerGrid className="mt-12 grid divide-y divide-border overflow-hidden border border-border bg-card shadow-[var(--elevation-1)] md:grid-cols-3 md:divide-x md:divide-y-0">
           {ROI_METRICS.map((item) => (
             <StaggerItem key={item.id}>
-              <div className="flex h-full flex-col items-center justify-between p-8 text-center">
+              <div className="flex h-full flex-col items-center justify-between p-8 text-center transition-colors hover:bg-surface-container-low/60">
                 <div className="space-y-4">
                   <div className="mx-auto flex size-12 items-center justify-center bg-primary/10 text-primary">
                     <ModuleIcon name={item.iconName} className="size-6" />
                   </div>
-                  <p className="text-base text-muted-foreground leading-relaxed">
-                    <strong className="font-bold text-foreground">
-                      {item.highlight}
-                    </strong>{" "}
+                  <h3 className="text-xl font-bold tracking-tight text-foreground">
+                    {item.highlight}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed sm:text-base">
                     {item.description}
                   </p>
                 </div>

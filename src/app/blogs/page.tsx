@@ -19,7 +19,7 @@ export default function BlogsPage() {
         description="Practical engineering notes on 5-tier workforce governance, biometric attendance sync, 4-language dual-calendar localization, and double-entry payroll in gCODE HRIMS."
       />
       <BlogsExplorer />
-      <CtaBanner />
+      <CtaBanner topFillClassName="fill-surface" />
     </>
   );
 }

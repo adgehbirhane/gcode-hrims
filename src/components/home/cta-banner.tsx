@@ -8,12 +8,18 @@ import { Reveal } from "@/components/shared/motion";
 import { SectionCurve } from "@/components/shared/section-curve";
 import { Button } from "@/components/ui/button";
 
-export function CtaBanner() {
+interface CtaBannerProps {
+  topFillClassName?: string;
+}
+
+export function CtaBanner({
+  topFillClassName = "fill-surface-container",
+}: CtaBannerProps) {
   const { openDemoModal } = useDemoModal();
 
   return (
     <section className="bg-primary text-primary-foreground">
-      <SectionCurve fillClassName="fill-surface-container" flip />
+      <SectionCurve fillClassName={topFillClassName} flip />
 
       <Reveal className="mx-auto flex max-w-4xl flex-col items-center px-4 py-14 text-center sm:px-6 lg:px-8 lg:py-20">
         <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">

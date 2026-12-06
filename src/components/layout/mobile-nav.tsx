@@ -1,8 +1,9 @@
 "use client";
 
-import { ChevronDownIcon, MenuIcon } from "lucide-react";
+import { ArrowRightIcon, ChevronDownIcon, MenuIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
@@ -13,8 +14,9 @@ import { TOP_NAV_ITEMS } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 export function MobileNav({ inverted = false }: { inverted?: boolean }) {
+  const pathname = usePathname() ?? "";
   const [open, setOpen] = useState(false);
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>("company");
   const { openDemoModal } = useDemoModal();
 
   return (
@@ -61,12 +63,19 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
           >
             {TOP_NAV_ITEMS.map((item) => {
               if (item.href && !item.columns) {
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
                 return (
                   <Link
                     key={item.id}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="py-3 text-sm font-semibold text-foreground hover:text-primary"
+                    className={cn(
+                      "py-3 text-sm font-semibold transition-colors hover:text-primary",
+                      isActive ? "text-primary font-bold" : "text-foreground",
+                    )}
                   >
                     {item.label}
                   </Link>
@@ -78,6 +87,7 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                 <div key={item.id} className="py-2">
                   <button
                     type="button"
+                    aria-expanded={isExpanded}
                     onClick={() => setExpandedId(isExpanded ? null : item.id)}
                     className="flex w-full items-center justify-between py-2 text-left text-sm font-semibold text-foreground"
                   >
@@ -127,7 +137,8 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                   openDemoModal();
                 }}
               >
-                Get a Free Demo
+                <span>Get a Free Demo</span>
+                <ArrowRightIcon className="size-4" />
               </Button>
             </div>
           </nav>

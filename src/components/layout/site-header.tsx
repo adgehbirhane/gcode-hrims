@@ -92,7 +92,7 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled
-          ? "bg-background/25 py-2.5 backdrop-blur-md dark:bg-[#11012b]/30"
+          ? "border-b border-border/60 bg-background/88 py-2.5 shadow-[var(--elevation-1)] backdrop-blur-lg dark:border-white/10 dark:bg-[#11012b]/88"
           : "bg-transparent py-4",
       )}
     >
@@ -150,6 +150,7 @@ export function SiteHeader() {
               <div key={item.id} className="relative">
                 <button
                   type="button"
+                  aria-haspopup="menu"
                   aria-expanded={isOpen}
                   onMouseEnter={() => handleMenuOpen(item.id)}
                   onClick={() => handleMenuOpen(isOpen ? null : item.id)}

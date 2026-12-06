@@ -1,5 +1,6 @@
 import {
   ArrowLeftIcon,
+  ArrowRightIcon,
   CalendarIcon,
   CheckIcon,
   ClockIcon,
@@ -45,6 +46,10 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   if (!post) {
     notFound();
   }
+
+  const relatedPosts = BLOG_POSTS.filter(
+    (item) => item.slug !== post.slug,
+  ).slice(0, 2);
 
   return (
     <>
@@ -96,7 +101,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 src={post.imageSrc}
                 alt={post.imageAlt}
                 fill
-                className="object-cover"
+                className={
+                  post.imageSrc.endsWith(".png")
+                    ? "bg-[#f8f7fc] object-contain p-2 dark:bg-[#16082f]"
+                    : "object-cover"
+                }
                 priority
               />
             </div>
@@ -148,10 +157,38 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
               <Link href="/contact">Request Live Walkthrough</Link>
             </Button>
           </div>
+
+          {relatedPosts.length > 0 ? (
+            <section className="border-t border-border pt-10">
+              <h2 className="text-lg font-bold tracking-tight text-foreground">
+                Continue Reading
+              </h2>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                {relatedPosts.map((related) => (
+                  <Link
+                    key={related.slug}
+                    href={`/blogs/${related.slug}`}
+                    className="group flex flex-col justify-between border border-border bg-card p-5 transition-colors hover:border-primary/45"
+                  >
+                    <div className="space-y-2">
+                      <Badge variant="gold">{related.category}</Badge>
+                      <h3 className="text-base font-bold leading-snug text-foreground group-hover:text-primary">
+                        {related.title}
+                      </h3>
+                    </div>
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                      <span>Read Article</span>
+                      <ArrowRightIcon className="size-3.5 text-secondary transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ) : null}
         </div>
       </article>
 
-      <CtaBanner />
+      <CtaBanner topFillClassName="fill-surface" />
     </>
   );
 }

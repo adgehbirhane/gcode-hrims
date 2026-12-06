@@ -20,18 +20,41 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://hrims.gcodetechnologies.com",
+  ),
   title: {
     default: `${SITE_CONFIG.brandName}: ${SITE_CONFIG.tagline}`,
     template: `%s | ${SITE_CONFIG.brandName}`,
   },
   description: SITE_CONFIG.description,
+  keywords: [
+    "gCODE HRIMS",
+    "gCODE Technologies",
+    "Civil Service HRM",
+    "Enterprise HRIMS Ethiopia",
+    "Biometric Attendance Payroll",
+    "Dual Calendar HR System",
+    "Multilayer HR Management",
+  ],
+  authors: [{ name: SITE_CONFIG.companyName }],
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",
     apple: "/icon.png",
   },
   openGraph: {
+    type: "website",
+    siteName: SITE_CONFIG.brandName,
+    title: `${SITE_CONFIG.brandName}: ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.description,
     images: [{ url: "/logo.png", alt: SITE_CONFIG.brandName }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.brandName}: ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.description,
+    images: ["/logo.png"],
   },
 };
 
@@ -46,8 +69,16 @@ export default function RootLayout({
         <ThemeProvider>
           <MotionProvider>
             <DemoModalProvider>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-[var(--elevation-3)]"
+              >
+                Skip to main content
+              </a>
               <SiteHeader />
-              <main className="flex-1">{children}</main>
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
               <SiteFooter />
             </DemoModalProvider>
           </MotionProvider>

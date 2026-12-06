@@ -1,4 +1,5 @@
-import { CheckCircle2Icon } from "lucide-react";
+import { ArrowRightIcon, CheckCircle2Icon } from "lucide-react";
+import Link from "next/link";
 
 import { Reveal, StaggerGrid, StaggerItem } from "@/components/shared/motion";
 import {
@@ -14,10 +15,17 @@ export function FaqSection() {
   return (
     <section id="faq" className="bg-surface-container py-16 lg:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="text-center">
+        <Reveal className="space-y-2 text-center">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
+            Answers for Leadership &amp; IT
+          </p>
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Frequently Asked Questions
           </h2>
+          <p className="text-sm text-muted-foreground sm:text-base">
+            Key deployment, localization, payroll, and governance details before
+            rollout.
+          </p>
         </Reveal>
 
         <Accordion type="single" collapsible className="mt-10">
@@ -47,6 +55,19 @@ export function FaqSection() {
             ))}
           </StaggerGrid>
         </Accordion>
+
+        <Reveal delay={0.08} className="mt-8 text-center">
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+          >
+            <span>
+              Have a question specific to your institution&apos;s setup? Contact
+              our team
+            </span>
+            <ArrowRightIcon className="size-4 text-secondary" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

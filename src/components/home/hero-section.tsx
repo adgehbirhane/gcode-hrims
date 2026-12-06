@@ -1,7 +1,12 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownIcon, ArrowRightIcon } from "lucide-react";
+import {
+  ArrowDownIcon,
+  ArrowRightIcon,
+  CheckCircle2Icon,
+  LayersIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 
@@ -66,6 +71,13 @@ export function HeroSection() {
             style={{ y: leftColumnY }}
             className="space-y-5 lg:col-span-5"
           >
+            <Reveal immediate delay={0.01} y={10}>
+              <div className="inline-flex items-center gap-2 border border-white/20 bg-white/8 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-purple-100">
+                <LayersIcon className="size-3.5 text-secondary" />
+                <span>Multilayer HRIMS · Recruitment to Retirement</span>
+              </div>
+            </Reveal>
+
             <Reveal immediate delay={0.04} y={14}>
               <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.12] text-balance">
                 Unified HR,{" "}
@@ -104,6 +116,23 @@ export function HeroSection() {
                   </Link>
                 </Button>
               </div>
+            </Reveal>
+
+            <Reveal immediate delay={0.2} y={8}>
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-4 text-xs font-medium text-purple-100/85">
+                <li className="inline-flex items-center gap-1.5">
+                  <CheckCircle2Icon className="size-3.5 text-secondary" />
+                  <span>5-Tier Org Isolation</span>
+                </li>
+                <li className="inline-flex items-center gap-1.5">
+                  <CheckCircle2Icon className="size-3.5 text-secondary" />
+                  <span>4 Locales · Dual Calendar</span>
+                </li>
+                <li className="inline-flex items-center gap-1.5">
+                  <CheckCircle2Icon className="size-3.5 text-secondary" />
+                  <span>On-Premise or Cloud</span>
+                </li>
+              </ul>
             </Reveal>
           </motion.div>
 

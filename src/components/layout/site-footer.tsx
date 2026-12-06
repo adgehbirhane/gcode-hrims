@@ -8,41 +8,41 @@ import { FOOTER_COLUMNS, SITE_CONFIG } from "@/data/site";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-surface-container-lowest text-foreground">
+    <footer className="border-t border-border bg-surface-container-lowest text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <StaggerGrid className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
-          <StaggerItem className="lg:col-span-2 space-y-4">
+          <StaggerItem className="space-y-4 lg:col-span-2">
             <BrandMark showTagline />
             <p className="max-w-sm text-sm text-muted-foreground leading-relaxed">
               {SITE_CONFIG.description}
             </p>
-            <div className="space-y-2 text-xs text-muted-foreground">
+            <address className="not-italic space-y-2 text-xs text-muted-foreground">
               <a
                 href={`mailto:${SITE_CONFIG.salesEmail}`}
                 className="flex items-center gap-2 transition-colors hover:text-primary"
               >
-                <MailIcon className="size-3.5 text-primary" />
+                <MailIcon className="size-3.5 shrink-0 text-primary" />
                 <span>{SITE_CONFIG.salesEmail}</span>
               </a>
               <a
                 href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
                 className="flex items-center gap-2 transition-colors hover:text-primary"
               >
-                <PhoneIcon className="size-3.5 text-primary" />
+                <PhoneIcon className="size-3.5 shrink-0 text-primary" />
                 <span>{SITE_CONFIG.phone}</span>
               </a>
               <a
                 href={`tel:${SITE_CONFIG.secondaryPhone.replace(/\s+/g, "")}`}
                 className="flex items-center gap-2 transition-colors hover:text-primary"
               >
-                <PhoneIcon className="size-3.5 text-primary" />
+                <PhoneIcon className="size-3.5 shrink-0 text-primary" />
                 <span>{SITE_CONFIG.secondaryPhone}</span>
               </a>
               <div className="flex items-center gap-2">
-                <MapPinIcon className="size-3.5 text-primary" />
+                <MapPinIcon className="size-3.5 shrink-0 text-primary" />
                 <span>{SITE_CONFIG.location}</span>
               </div>
-            </div>
+            </address>
           </StaggerItem>
 
           {FOOTER_COLUMNS.map((col) => (
@@ -74,9 +74,15 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {SITE_CONFIG.companyName}. All rights
             reserved.
           </p>
-          <span>
-            gCODE HRIMS · Human Resource Information Management System
-          </span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>EN · አማርኛ · Afaan Oromo · ትግርኛ</span>
+            <span aria-hidden="true" className="hidden text-border sm:inline">
+              |
+            </span>
+            <span>
+              gCODE HRIMS · Human Resource Information Management System
+            </span>
+          </div>
         </Reveal>
       </div>
     </footer>

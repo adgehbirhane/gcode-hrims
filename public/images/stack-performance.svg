@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none" role="img" aria-label="gCODE HRIMS weighted performance appraisals and 5-tier data scope isolation">
+  <title>gCODE HRIMS weighted performance appraisals and 5-tier data scope isolation</title>
   <defs>
     <linearGradient id="bgPerf" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#f7f4ff"/>

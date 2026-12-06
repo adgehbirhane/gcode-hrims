@@ -35,6 +35,18 @@ export function SpotlightSection() {
             desks, 7-stage hiring, and double-entry payroll in 4 languages.
           </p>
 
+          <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold uppercase tracking-wider text-purple-100">
+            <span className="border border-white/20 bg-white/8 px-2.5 py-1">
+              5-Tier Hierarchy
+            </span>
+            <span className="border border-white/20 bg-white/8 px-2.5 py-1">
+              11 Request Desks
+            </span>
+            <span className="border border-white/20 bg-white/8 px-2.5 py-1">
+              Double-Entry Finance
+            </span>
+          </div>
+
           <Button
             type="button"
             variant="secondary"
@@ -47,13 +59,25 @@ export function SpotlightSection() {
         </Reveal>
 
         <Reveal direction="left" delay={0.12} className="lg:col-span-7">
-          <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/20 bg-card shadow-[var(--elevation-5)]">
-            <Image
-              src="/images/hero-desktop-employee-profile.png"
-              alt="gCODE HRIMS unified command center dashboard"
-              fill
-              className="object-cover object-top"
-            />
+          <div className="border border-white/20 bg-slate-950 shadow-[var(--elevation-5)]">
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#18023b] px-4 py-2 text-[11px] text-purple-100/80">
+              <div className="flex items-center gap-1.5">
+                <span className="size-2 bg-secondary" />
+                <span className="size-2 bg-purple-400/50" />
+                <span className="size-2 bg-purple-400/30" />
+              </div>
+              <span className="font-mono tracking-wide">
+                gCODE HRIMS · Employee Dossier &amp; Governance
+              </span>
+            </div>
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-card">
+              <Image
+                src="/images/hero-desktop-employee-profile.png"
+                alt="gCODE HRIMS unified command center dashboard"
+                fill
+                className="object-cover object-top"
+              />
+            </div>
           </div>
         </Reveal>
       </div>

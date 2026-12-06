@@ -168,6 +168,24 @@ function StackingPillarCard({
 
         <div className="lg:col-span-7">
           <div className="border border-border bg-surface-container-low shadow-brand-edge">
+            <div className="flex items-center justify-between border-b border-border bg-card px-4 py-2 text-[11px]">
+              <span className="font-mono font-semibold text-muted-foreground">
+                0{index + 1} · {pillar.title}
+              </span>
+              <div className="flex items-center gap-1.5">
+                {pillar.subFeatures.map((sub) => (
+                  <span
+                    key={sub.id}
+                    className={cn(
+                      "h-1.5 transition-all",
+                      sub.id === activeSub.id
+                        ? "w-5 bg-secondary"
+                        : "w-1.5 bg-border",
+                    )}
+                  />
+                ))}
+              </div>
+            </div>
             <div className="relative aspect-[4/3] w-full overflow-hidden">
               <Image
                 src={pillar.imageSrc}
@@ -176,16 +194,16 @@ function StackingPillarCard({
                 className={
                   pillar.imageSrc.endsWith(".png")
                     ? "bg-[#f8f7fc] object-contain p-2 dark:bg-[#16082f]"
-                    : "object-cover"
+                    : "bg-[#f7f4ff] object-cover"
                 }
               />
             </div>
-            <div className="flex items-center justify-between border-t border-border bg-card px-4 py-2.5 text-xs">
+            <div className="flex items-center justify-between gap-3 border-t border-border bg-card px-4 py-2.5 text-xs">
               <span className="font-semibold text-foreground">
                 {activeSub.title}
               </span>
               <span className="font-semibold text-primary">
-                {activeSub.previewMetric}
+                {activeSub.previewBadge}
               </span>
             </div>
           </div>
@@ -199,11 +217,14 @@ export function PlatformStackSection() {
   return (
     <section id="platform" className="bg-surface-container py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-3xl space-y-2 text-center">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
+            Complete Institutional Suite
+          </p>
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             A single platform where everything works together
           </h2>
-          <p className="mt-4 text-base text-muted-foreground leading-relaxed sm:text-lg">
+          <p className="pt-2 text-base text-muted-foreground leading-relaxed sm:text-lg">
             gCODE HRIMS saves you time and effort so you can focus on what
             matters most—growing your people, improving transparency, and moving
             your institution forward.

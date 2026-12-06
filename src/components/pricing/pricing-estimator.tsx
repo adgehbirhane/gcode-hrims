@@ -51,10 +51,14 @@ export function PricingEstimator() {
     HEADCOUNT_BANDS.find((b) => b.id === headcount)?.label ??
     "500 – 2,500 Staff";
 
+  const requiresProAddOn = selectedAddOns.some(
+    (item) => item !== "Official Staff ID Card Printing",
+  );
+
   const recommendedPlanId =
     headcount === "10000-plus" || headcount === "2500-10000"
       ? "enterprise"
-      : headcount === "under-500" && selectedAddOns.length === 0
+      : headcount === "under-500" && !requiresProAddOn
         ? "core"
         : "pro";
 
@@ -175,6 +179,7 @@ export function PricingEstimator() {
                   <button
                     key={band.id}
                     type="button"
+                    aria-pressed={headcount === band.id}
                     onClick={() => setHeadcount(band.id)}
                     className={cn(
                       "border px-4 py-2 text-xs font-semibold transition-colors",
@@ -197,24 +202,26 @@ export function PricingEstimator() {
                 <div className="flex gap-2">
                   <button
                     type="button"
+                    aria-pressed={hosting === "cloud"}
                     onClick={() => setHosting("cloud")}
                     className={cn(
                       "border px-4 py-2 text-xs font-semibold transition-colors",
                       hosting === "cloud"
                         ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-card text-foreground",
+                        : "border-border bg-card text-foreground hover:border-primary/40",
                     )}
                   >
                     Managed Cloud
                   </button>
                   <button
                     type="button"
+                    aria-pressed={hosting === "on-premise"}
                     onClick={() => setHosting("on-premise")}
                     className={cn(
                       "border px-4 py-2 text-xs font-semibold transition-colors",
                       hosting === "on-premise"
                         ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-card text-foreground",
+                        : "border-border bg-card text-foreground hover:border-primary/40",
                     )}
                   >
                     On-Premise Sovereign
@@ -233,12 +240,13 @@ export function PricingEstimator() {
                       <button
                         key={addon.id}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => toggleAddOn(addon.label)}
                         className={cn(
                           "border px-3 py-1.5 text-xs font-medium transition-colors",
                           active
                             ? "border-primary bg-primary/10 text-primary font-semibold"
-                            : "border-border bg-card text-muted-foreground",
+                            : "border-border bg-card text-muted-foreground hover:border-primary/40",
                         )}
                       >
                         {active ? "✓ " : "+ "}
@@ -269,10 +277,20 @@ export function PricingEstimator() {
                     ? "On-Premise Sovereign Server Deployment"
                     : "High-Availability Managed Cloud"}
                 </p>
-                <p className="mt-3 text-xs text-foreground">
+                <p className="mt-3 text-xs font-semibold text-foreground">
                   {selectedAddOns.length} add-on
                   {selectedAddOns.length === 1 ? "" : "s"} included
                 </p>
+                {selectedAddOns.length > 0 ? (
+                  <ul className="mt-2 space-y-1 text-[11px] text-muted-foreground">
+                    {selectedAddOns.map((addon) => (
+                      <li key={addon} className="flex items-center gap-1.5">
+                        <CheckCircle2Icon className="size-3 shrink-0 text-primary" />
+                        <span>{addon}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </motion.div>
             </AnimatePresence>
 

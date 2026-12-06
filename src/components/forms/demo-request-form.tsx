@@ -57,22 +57,28 @@ export function DemoRequestForm({
 
   async function onSubmit(data: DemoRequestInput) {
     setServerError(null);
-    const res = await fetch("/api/demo-request", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
+    try {
+      const res = await fetch("/api/demo-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
 
-    if (!res.ok) {
+      if (!res.ok) {
+        setServerError(
+          "Unable to submit your request right now. Please try again.",
+        );
+        return;
+      }
+
+      const payload = (await res.json()) as { referenceId: string };
+      setSubmittedRef(payload.referenceId);
+      reset();
+    } catch {
       setServerError(
-        "Unable to submit your request right now. Please try again.",
+        "Network error while submitting your request. Please check your connection and try again.",
       );
-      return;
     }
-
-    const payload = (await res.json()) as { referenceId: string };
-    setSubmittedRef(payload.referenceId);
-    reset();
   }
 
   return (
@@ -142,6 +148,7 @@ export function DemoRequestForm({
                     <Input
                       id="fullName"
                       placeholder="Abebe Bikila"
+                      aria-invalid={Boolean(errors.fullName)}
                       {...register("fullName")}
                     />
                     {errors.fullName ? (
@@ -162,6 +169,7 @@ export function DemoRequestForm({
                       id="workEmail"
                       type="email"
                       placeholder="name@institution.gov.et"
+                      aria-invalid={Boolean(errors.workEmail)}
                       {...register("workEmail")}
                     />
                     {errors.workEmail ? (
@@ -182,6 +190,7 @@ export function DemoRequestForm({
                   <Input
                     id="organizationName"
                     placeholder="Ministry / University / Regional Bureau"
+                    aria-invalid={Boolean(errors.organizationName)}
                     {...register("organizationName")}
                   />
                   {errors.organizationName ? (
@@ -260,12 +269,21 @@ export function DemoRequestForm({
                   <Textarea
                     id="notes"
                     placeholder="Tell us about your organization's priorities, workforce size, or rollout timeline..."
+                    aria-invalid={Boolean(errors.notes)}
                     {...register("notes")}
                   />
+                  {errors.notes ? (
+                    <p className="text-xs text-destructive">
+                      {errors.notes.message}
+                    </p>
+                  ) : null}
                 </div>
 
                 {serverError ? (
-                  <p className="text-xs font-medium text-destructive">
+                  <p
+                    role="alert"
+                    className="border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive"
+                  >
                     {serverError}
                   </p>
                 ) : null}

@@ -22,11 +22,14 @@ export function EcosystemSection() {
       <SectionCurve fillClassName="fill-background" flip />
 
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <Reveal className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-2xl space-y-2 text-center">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-secondary">
+            Connected Architecture
+          </p>
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Built to connect with your institutional ecosystem
           </h2>
-          <p className="mt-4 text-sm text-blue-100 leading-relaxed sm:text-base">
+          <p className="pt-2 text-sm text-blue-100 leading-relaxed sm:text-base">
             From biometric attendance devices and double-entry finance ledgers
             to 4-language interfaces, dual calendars, and 5-tier scoped hosting,
             gCODE HRIMS fits cleanly into your environment.
@@ -34,13 +37,23 @@ export function EcosystemSection() {
         </Reveal>
 
         <Reveal delay={0.06} className="mx-auto mt-10 max-w-4xl">
-          <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/20 bg-[#11012b] shadow-[var(--elevation-5)]">
-            <Image
-              src="/images/integrations-ecosystem.svg"
-              alt="gCODE HRIMS integration ecosystem connecting biometric terminals, bank payroll, tax, ID cards, and servers"
-              fill
-              className="object-cover"
-            />
+          <div className="border border-white/20 bg-[#11012b] shadow-[var(--elevation-5)]">
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#18023b] px-4 py-2 text-[11px] text-purple-100/80">
+              <span className="font-mono tracking-wide">
+                Platform Hub · Live Synchronization
+              </span>
+              <span className="font-semibold uppercase tracking-wider text-secondary">
+                13+ Connected Domains
+              </span>
+            </div>
+            <div className="relative aspect-[16/9] w-full overflow-hidden">
+              <Image
+                src="/images/integrations-ecosystem.svg"
+                alt="gCODE HRIMS integration ecosystem connecting biometric terminals, bank payroll, tax, ID cards, and servers"
+                fill
+                className="object-cover"
+              />
+            </div>
           </div>
         </Reveal>
 

@@ -33,7 +33,10 @@ export function RolesCarouselSection() {
       <SectionCurve fillClassName="fill-blue-950" flip />
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <Reveal className="text-center">
+        <Reveal className="space-y-2 text-center">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-secondary">
+            Built for Every Stakeholder
+          </p>
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Hear how every team works with gCODE HRIMS
           </h2>
@@ -84,6 +87,7 @@ export function RolesCarouselSection() {
                     key={card.id}
                     type="button"
                     aria-label={`View ${card.role}`}
+                    aria-pressed={idx === activeIndex}
                     onClick={() => setActiveIndex(idx)}
                     className={cn(
                       "h-2 transition-all",
@@ -94,15 +98,31 @@ export function RolesCarouselSection() {
                   />
                 ))}
               </div>
+              <span className="ml-auto font-mono text-xs text-blue-200">
+                0{activeIndex + 1} / 0{ROLE_VOICE_CARDS.length}
+              </span>
             </div>
           </div>
 
-          <div className="flex flex-col justify-between border border-white/20 bg-card p-7 text-foreground shadow-[var(--elevation-5)] lg:col-span-8">
-            <div className="flex flex-wrap gap-2 border-b border-border pb-4">
+          <div
+            aria-live="polite"
+            className="flex flex-col justify-between border border-white/20 bg-card p-7 text-foreground shadow-[var(--elevation-5)] lg:col-span-8"
+          >
+            <div
+              role="tablist"
+              aria-label="Team roles"
+              onKeyDown={(e) => {
+                if (e.key === "ArrowLeft") stepSlide(-1);
+                if (e.key === "ArrowRight") stepSlide(1);
+              }}
+              className="flex flex-wrap gap-2 border-b border-border pb-4"
+            >
               {ROLE_VOICE_CARDS.map((card, idx) => (
                 <button
                   key={card.id}
                   type="button"
+                  role="tab"
+                  aria-selected={idx === activeIndex}
                   onClick={() => setActiveIndex(idx)}
                   className={cn(
                     "border px-3.5 py-1.5 text-xs font-semibold transition-colors",
