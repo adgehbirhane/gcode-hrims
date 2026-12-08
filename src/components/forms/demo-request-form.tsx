@@ -2,7 +2,12 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2Icon, Loader2Icon, SendIcon } from "lucide-react";
+import {
+  AsteriskIcon,
+  CheckCircle2Icon,
+  Loader2Icon,
+  SendIcon,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -166,9 +171,14 @@ export function DemoRequestForm({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="fullName"
-                      className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                      className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                     >
-                      Full Name *
+                      <AsteriskIcon
+                        aria-hidden="true"
+                        strokeWidth={2.5}
+                        className="size-3.5 shrink-0 text-destructive"
+                      />
+                      Full Name
                     </label>
                     <Input
                       id="fullName"
@@ -187,9 +197,14 @@ export function DemoRequestForm({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="workEmail"
-                      className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                      className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                     >
-                      Work Email *
+                      <AsteriskIcon
+                        aria-hidden="true"
+                        strokeWidth={2.5}
+                        className="size-3.5 shrink-0 text-destructive"
+                      />
+                      Work Email
                     </label>
                     <Input
                       id="workEmail"
@@ -210,9 +225,14 @@ export function DemoRequestForm({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="organizationName"
-                    className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                    className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                   >
-                    Institution / Organization Name *
+                    <AsteriskIcon
+                      aria-hidden="true"
+                      strokeWidth={2.5}
+                      className="size-3.5 shrink-0 text-destructive"
+                    />
+                    Institution / Organization Name
                   </label>
                   <Input
                     id="organizationName"
