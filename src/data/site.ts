@@ -7,6 +7,7 @@ export const SITE_URL =
 export const SITE_CONFIG = {
   brandName: "gCODE HRMS",
   companyName: "gCODE Technologies",
+  companyUrl: "https://gcode.com.et/",
   tagline: "Less Paperwork. More Efficiency. Better Governance.",
   description:
     "From headquarters to branch, campus, and department—gCODE HRMS unifies recruitment, biometric & face-recognition attendance, employee request desks, finance, and payroll across multi-tier institutions.",

@@ -228,6 +228,11 @@ describe("HRMS product website interactive flows", () => {
       "https://et.linkedin.com/company/gcode-technologies-2024",
     );
     expect(
+      screen.getByRole("link", {
+        name: "gCODE Technologies",
+      }),
+    ).toHaveAttribute("href", "https://gcode.com.et/");
+    expect(
       screen.queryByText(/On-Premise & Cloud · EN/i),
     ).not.toBeInTheDocument();
     expect(

@@ -162,8 +162,16 @@ export function SiteFooter() {
         {/* Bottom Copyright & Minimal Motif */}
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#f27c22]/15 pt-6 md:mt-16 md:flex-row md:pt-8">
           <p className="text-center text-sm text-muted-foreground md:text-left">
-            © {new Date().getFullYear()} {SITE_CONFIG.companyName}. All rights
-            reserved.
+            © {new Date().getFullYear()}{" "}
+            <a
+              href={SITE_CONFIG.companyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground transition-colors hover:text-[#d15f0c] hover:underline dark:hover:text-[#fdba74]"
+            >
+              {SITE_CONFIG.companyName}
+            </a>
+            . All rights reserved.
           </p>
           <div aria-hidden="true" className="flex items-center gap-2">
             <div className="h-px w-8 bg-gradient-to-r from-transparent to-[#f27c22]/45 md:w-12" />
