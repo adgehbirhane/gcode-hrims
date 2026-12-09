@@ -9,7 +9,7 @@ import { PageBanner } from "@/components/shared/page-banner";
 export const metadata: Metadata = {
   title: "Plans and Pricing",
   description:
-    "Explore gCODE HRIMS Core, Pro, and Enterprise Sovereign editions—and request a custom institutional quote.",
+    "Explore gCODE HRMS Core, Pro, and Enterprise Sovereign editions—and request a custom institutional quote.",
 };
 
 export default function PricingPage() {

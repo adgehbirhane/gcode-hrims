@@ -12,7 +12,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { PricingEstimator } from "@/components/pricing/pricing-estimator";
 import { DemoModalProvider } from "@/components/shared/demo-modal-provider";
 
-describe("HRIMS product website interactive flows", () => {
+describe("HRMS product website interactive flows", () => {
   it("displays desktop dashboard, tablet dashboard, and mobile employee profile screenshots and opens demo modal", async () => {
     render(
       <DemoModalProvider>
@@ -22,20 +22,20 @@ describe("HRIMS product website interactive flows", () => {
 
     expect(
       screen.getByAltText(
-        "gCODE HRIMS unified human resource, attendance, and payroll dashboard",
+        "gCODE HRMS unified human resource, attendance, and payroll dashboard",
       ),
     ).toHaveAttribute(
       "src",
       expect.stringContaining("hero-desktop-dashboard.png"),
     );
     expect(
-      screen.getByAltText("gCODE HRIMS tablet dashboard workspace view"),
+      screen.getByAltText("gCODE HRMS tablet dashboard workspace view"),
     ).toHaveAttribute(
       "src",
       expect.stringContaining("hero-tablet-dashboard.png"),
     );
     expect(
-      screen.getByAltText("gCODE HRIMS mobile employee profile view"),
+      screen.getByAltText("gCODE HRMS mobile employee profile view"),
     ).toHaveAttribute(
       "src",
       expect.stringContaining("hero-mobile-employee-profile.png"),
@@ -87,7 +87,7 @@ describe("HRIMS product website interactive flows", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders gCODE HRIMS navigation, opens Company dropdown, and aligns pricing estimator bands", async () => {
+  it("renders gCODE HRMS navigation, opens Company dropdown, and aligns pricing estimator bands", async () => {
     render(
       <DemoModalProvider>
         <SiteHeader />
@@ -103,7 +103,15 @@ describe("HRIMS product website interactive flows", () => {
 
     fireEvent.mouseEnter(screen.getByRole("button", { name: /^Company$/i }));
     expect(await screen.findByText("About Us")).toBeInTheDocument();
+    expect(screen.getByText("Security & Sovereignty")).toBeInTheDocument();
     expect(screen.getByText("Contact Us")).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("button", { name: /Request a Demo/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Compare Editions Side by Side" }),
+    ).toBeInTheDocument();
 
     fireEvent.click(
       screen.getByRole("button", { name: "2,500 – 5,000 Staff" }),

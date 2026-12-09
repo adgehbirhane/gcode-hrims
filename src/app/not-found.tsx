@@ -17,7 +17,7 @@ export default function NotFound() {
           Page Not Found
         </h1>
         <p className="mt-4 max-w-lg text-base text-muted-foreground leading-relaxed dark:text-blue-100">
-          The requested gCODE HRIMS page does not exist or may have moved.
+          The requested gCODE HRMS page does not exist or may have moved.
           Explore our platform overview, pricing plans, or schedule a live demo.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

@@ -44,6 +44,8 @@ export const demoRequestSchema = z.object({
     .trim()
     .max(1000, "Notes must be 1,000 characters or fewer.")
     .optional(),
+  /** Honeypot field: must remain empty for legitimate submissions. */
+  companyWebsite: z.string().trim().max(200).optional(),
 });
 
 export type DemoRequestInput = z.infer<typeof demoRequestSchema>;

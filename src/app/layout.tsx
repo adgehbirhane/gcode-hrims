@@ -38,10 +38,10 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   keywords: [
-    "gCODE HRIMS",
+    "gCODE HRMS",
     "gCODE Technologies",
     "Civil Service HRM",
-    "Enterprise HRIMS Ethiopia",
+    "Enterprise HRMS Ethiopia",
     "Biometric Attendance Payroll",
     "Dual Calendar HR System",
     "Multilayer HR Management",

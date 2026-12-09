@@ -26,7 +26,7 @@ export function BrandMark({
         {inverted ? (
           <Image
             src="/logo-light.png"
-            alt="gCODE HRIMS"
+            alt="gCODE HRMS"
             width={136}
             height={68}
             className="h-9 w-auto object-contain sm:h-10"
@@ -36,7 +36,7 @@ export function BrandMark({
           <>
             <Image
               src="/logo.png"
-              alt="gCODE HRIMS"
+              alt="gCODE HRMS"
               width={136}
               height={68}
               className="h-9 w-auto object-contain dark:hidden sm:h-10"
@@ -44,7 +44,7 @@ export function BrandMark({
             />
             <Image
               src="/logo-light.png"
-              alt="gCODE HRIMS"
+              alt="gCODE HRMS"
               width={136}
               height={68}
               className="hidden h-9 w-auto object-contain dark:block sm:h-10"
@@ -70,7 +70,7 @@ export function BrandMark({
                   : "text-[#d15f0c] dark:text-[#f27c22]"
               }
             >
-              HRIMS
+              HRMS
             </span>
           </span>
           <span

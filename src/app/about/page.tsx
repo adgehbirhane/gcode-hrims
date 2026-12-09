@@ -135,7 +135,10 @@ export default function AboutPage() {
       </section>
 
       <ScrollSectionBand>
-        <section className="bg-surface-container py-16 lg:py-24">
+        <section
+          id="principles"
+          className="scroll-mt-24 bg-surface-container py-16 lg:py-24"
+        >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="mx-auto max-w-2xl space-y-3 text-center">
               <p className="text-[11px] font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">

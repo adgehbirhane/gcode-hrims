@@ -25,6 +25,68 @@ const ADD_ONS = [
   { id: "isolation", label: "Multi-Campus & Regional Isolation" },
 ] as const;
 
+const COMPARISON_MATRIX: {
+  capability: string;
+  core: string;
+  pro: string;
+  enterprise: string;
+}[] = [
+  {
+    capability: "Active Workforce Scope",
+    core: "Up to 500",
+    pro: "500 – 5,000",
+    enterprise: "5,000+ & Multi-Tier",
+  },
+  {
+    capability: "Staff Dossiers, Org Hierarchy & ID Studio",
+    core: "Included",
+    pro: "Included",
+    enterprise: "Included",
+  },
+  {
+    capability: "Leave & Digital Approval Workflows",
+    core: "Included",
+    pro: "Included",
+    enterprise: "Custom Multi-Tier",
+  },
+  {
+    capability: "Public Careers Portal & Merit Screening",
+    core: "—",
+    pro: "Included",
+    enterprise: "Included",
+  },
+  {
+    capability: "Biometric & Facial Attendance Sync",
+    core: "—",
+    pro: "Included",
+    enterprise: "Multi-Campus Sync",
+  },
+  {
+    capability: "Automated Payroll, Tax & Ledgers",
+    core: "—",
+    pro: "Included",
+    enterprise: "Included + Custom",
+  },
+  {
+    capability: "4 Languages (EN/AM/OM/TI) & Dual Calendars",
+    core: "Included",
+    pro: "Included",
+    enterprise: "Included",
+  },
+  {
+    capability: "Regional / Zonal / Campus Data Isolation",
+    core: "Single Org",
+    pro: "Branch Scoped",
+    enterprise: "Strict Jurisdictional",
+  },
+  {
+    capability: "Deployment & Support SLA",
+    core: "Cloud / Local",
+    pro: "On-Prem / Cloud",
+    enterprise: "Sovereign + 24/7 SLA",
+  },
+];
+
 export function PricingEstimator() {
   const { openDemoModal } = useDemoModal();
   const [headcount, setHeadcount] = useState<string>("500-2500");
@@ -338,6 +400,55 @@ export function PricingEstimator() {
               <ArrowRightIcon className="size-4" />
             </Button>
           </div>
+        </div>
+      </Reveal>
+
+      {/* Side-by-Side Edition Feature Matrix */}
+      <Reveal className="mt-12 border border-border bg-card shadow-[var(--elevation-1)]">
+        <div className="border-b border-border px-6 py-5">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">
+            Detailed Specification
+          </p>
+          <h2 className="mt-1 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+            Compare Editions Side by Side
+          </h2>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <thead>
+              <tr className="border-b border-border bg-surface-container-low text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <th className="px-6 py-3.5">Capability</th>
+                <th className="px-6 py-3.5">Core</th>
+                <th className="px-6 py-3.5 text-[#d15f0c] dark:text-[#fdba74]">
+                  Pro
+                </th>
+                <th className="px-6 py-3.5 text-[#030359] dark:text-blue-200">
+                  Enterprise Sovereign
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {COMPARISON_MATRIX.map((row) => (
+                <tr
+                  key={row.capability}
+                  className="transition-colors hover:bg-surface-container-low/60"
+                >
+                  <td className="px-6 py-3.5 font-medium text-foreground">
+                    {row.capability}
+                  </td>
+                  <td className="px-6 py-3.5 text-muted-foreground">
+                    {row.core}
+                  </td>
+                  <td className="px-6 py-3.5 font-medium text-foreground">
+                    {row.pro}
+                  </td>
+                  <td className="px-6 py-3.5 font-semibold text-[#030359] dark:text-blue-200">
+                    {row.enterprise}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </Reveal>
     </section>

@@ -22,6 +22,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 import { BLOG_POSTS } from "@/data/blogs";
+import { SITE_CONFIG } from "@/data/site";
 
 interface BlogDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -39,9 +40,33 @@ export async function generateMetadata({
   if (!post) {
     return { title: "Article Not Found" };
   }
+  const canonicalPath = `/blogs/${post.slug}`;
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      type: "article",
+      url: canonicalPath,
+      title: post.title,
+      description: post.excerpt,
+      siteName: SITE_CONFIG.brandName,
+      authors: [post.author],
+      images: [
+        {
+          url: post.coverImage,
+          alt: post.coverAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [post.coverImage],
+    },
   };
 }
 

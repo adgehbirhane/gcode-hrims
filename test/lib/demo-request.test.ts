@@ -1,8 +1,16 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { POST as postDemoRequest } from "@/app/api/demo-request/route";
+import { resetDemoRateLimits } from "@/lib/demo-delivery";
 import { demoRequestSchema } from "@/lib/validations/demo-request";
 
-describe("demoRequestSchema", () => {
+describe("demoRequestSchema & /api/demo-request", () => {
+  afterEach(() => {
+    resetDemoRateLimits();
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
   it("accepts a valid institutional demo request", () => {
     const result = demoRequestSchema.safeParse({
       fullName: "Abebe Kebede",
@@ -36,5 +44,98 @@ describe("demoRequestSchema", () => {
       expect(fields.workEmail).toBeDefined();
       expect(fields.organizationName).toBeDefined();
     }
+  });
+
+  it("rejects submissions with non-empty honeypot and forwards valid leads to configured webhook", async () => {
+    const validPayload = {
+      fullName: "Selamawit Tadesse",
+      workEmail: "selam@dbu.edu.et",
+      organizationName: "Debre Birhan University",
+      sectorType: "university",
+      employeeScale: "2500-5000",
+      deploymentPreference: "on-premise",
+    };
+
+    const botRes = await postDemoRequest(
+      new Request("http://localhost/api/demo-request", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-forwarded-for": "198.51.100.10",
+        },
+        body: JSON.stringify({
+          ...validPayload,
+          companyWebsite: "https://spam.example",
+        }),
+      }),
+    );
+    expect(botRes.status).toBe(400);
+
+    const mockFetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", mockFetch);
+    vi.stubEnv("DEMO_WEBHOOK_URL", "https://hooks.example.com/hrms");
+
+    const okRes = await postDemoRequest(
+      new Request("http://localhost/api/demo-request", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-forwarded-for": "198.51.100.11",
+        },
+        body: JSON.stringify(validPayload),
+      }),
+    );
+
+    expect(okRes.status).toBe(201);
+    const json = (await okRes.json()) as { ok: boolean; referenceId: string };
+    expect(json.ok).toBe(true);
+    expect(json.referenceId).toMatch(/^HR-/);
+    expect(mockFetch).toHaveBeenCalledWith(
+      "https://hooks.example.com/hrms",
+      expect.objectContaining({ method: "POST" }),
+    );
+  });
+
+  it("rate-limits repeated submissions from the same IP", async () => {
+    const validPayload = {
+      fullName: "Dawit Bekele",
+      workEmail: "dawit@ministry.gov.et",
+      organizationName: "Ministry of Finance",
+      sectorType: "civil-service",
+      employeeScale: "500-2500",
+      deploymentPreference: "on-premise",
+    };
+
+    for (let i = 0; i < 5; i++) {
+      const res = await postDemoRequest(
+        new Request("http://localhost/api/demo-request", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-forwarded-for": "203.0.113.42",
+          },
+          body: JSON.stringify(validPayload),
+        }),
+      );
+      expect(res.status).toBe(201);
+    }
+
+    const blockedRes = await postDemoRequest(
+      new Request("http://localhost/api/demo-request", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-forwarded-for": "203.0.113.42",
+        },
+        body: JSON.stringify(validPayload),
+      }),
+    );
+    expect(blockedRes.status).toBe(429);
+    expect(blockedRes.headers.get("Retry-After")).toBeTruthy();
   });
 });

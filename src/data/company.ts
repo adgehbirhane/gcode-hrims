@@ -68,7 +68,7 @@ export const IMPLEMENTATION_PHASES: ImplementationPhase[] = [
     phase: "01",
     title: "Institutional Discovery & Mapping",
     description:
-      "We align HRIMS to your organizational hierarchy, departments, job grades, and regional governance structure.",
+      "We align HRMS to your organizational hierarchy, departments, job grades, and regional governance structure.",
   },
   {
     phase: "02",

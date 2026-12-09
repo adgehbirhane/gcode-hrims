@@ -47,22 +47,22 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
           <DialogTitle className="flex items-center gap-2.5 text-lg font-bold">
             <Image
               src="/logo.png"
-              alt="gCODE HRIMS"
+              alt="gCODE HRMS"
               width={116}
               height={58}
               className="h-9 w-auto object-contain dark:hidden"
             />
             <Image
               src="/logo-light.png"
-              alt="gCODE HRIMS"
+              alt="gCODE HRMS"
               width={116}
               height={58}
               className="hidden h-9 w-auto object-contain dark:block"
             />
-            <span className="sr-only">gCODE HRIMS</span>
+            <span className="sr-only">gCODE HRMS</span>
           </DialogTitle>
           <DialogDescription className="sr-only">
-            Site navigation menu for gCODE HRIMS.
+            Site navigation menu for gCODE HRMS.
           </DialogDescription>
 
           <nav

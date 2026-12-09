@@ -133,7 +133,7 @@ export function SiteFooter() {
               </a>
               <div className="flex items-start gap-2">
                 <MapPinIcon className="mt-0.5 size-4 shrink-0 text-[#d15f0c] dark:text-[#f27c22]" />
-                <span>Addis Ababa &amp; Debre Birhan, Ethiopia</span>
+                <span>{SITE_CONFIG.location}</span>
               </div>
             </address>
 

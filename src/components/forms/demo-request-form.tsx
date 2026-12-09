@@ -22,7 +22,7 @@ const QUICK_MODULES = [
   "Recruitment Portal",
   "Biometric Attendance",
   "Payroll & Finance",
-  "11 Request Desks",
+  "Self-Service & Approvals",
   "CR-80 ID Cards",
 ] as const;
 
@@ -60,6 +60,7 @@ export function DemoRequestForm({
       employeeScale: "500-2500",
       deploymentPreference: "on-premise",
       notes: "",
+      companyWebsite: "",
     },
   });
 
@@ -174,7 +175,7 @@ export function DemoRequestForm({
                 <CardTitle>
                   {isQuoteMode
                     ? "Request a Custom Quote"
-                    : "Schedule Your HRIMS Demo"}
+                    : "Schedule Your HRMS Demo"}
                 </CardTitle>
               </CardHeader>
             ) : null}
@@ -184,6 +185,16 @@ export function DemoRequestForm({
                 className={compact ? "space-y-3" : "space-y-4"}
                 noValidate
               >
+                <div aria-hidden="true" className="hidden">
+                  <label htmlFor="companyWebsite">Company Website</label>
+                  <input
+                    id="companyWebsite"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    {...register("companyWebsite")}
+                  />
+                </div>
                 {compact && pickedModules.length > 0 ? (
                   <div className="space-y-1.5 border border-border bg-surface-container-low p-3">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">

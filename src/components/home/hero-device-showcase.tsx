@@ -114,7 +114,7 @@ export function HeroDeviceShowcase() {
           <div className="relative aspect-[19/9] w-full overflow-hidden bg-white">
             <Image
               src="/images/hero-desktop-dashboard.png"
-              alt="gCODE HRIMS unified human resource, attendance, and payroll dashboard"
+              alt="gCODE HRMS unified human resource, attendance, and payroll dashboard"
               fill
               priority
               className="object-cover object-top"
@@ -157,7 +157,7 @@ export function HeroDeviceShowcase() {
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
               <Image
                 src="/images/hero-tablet-dashboard.png"
-                alt="gCODE HRIMS tablet dashboard workspace view"
+                alt="gCODE HRMS tablet dashboard workspace view"
                 fill
                 priority
                 className="object-cover object-top"
@@ -203,7 +203,7 @@ export function HeroDeviceShowcase() {
           <div className="relative aspect-[9/20] w-full overflow-hidden bg-white">
             <Image
               src="/images/hero-mobile-employee-profile.png"
-              alt="gCODE HRIMS mobile employee profile view"
+              alt="gCODE HRMS mobile employee profile view"
               fill
               priority
               className="object-cover object-top"

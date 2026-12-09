@@ -20,7 +20,7 @@ import { SITE_CONFIG } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact & Live Demo",
   description:
-    "Contact gCODE Technologies to schedule a tailored gCODE HRIMS demonstration for your institution.",
+    "Contact gCODE Technologies to schedule a tailored gCODE HRMS demonstration for your institution.",
 };
 
 export default function ContactPage() {
@@ -28,8 +28,8 @@ export default function ContactPage() {
     <>
       <PageBanner
         eyebrow="Live Walkthrough"
-        title="Schedule a Tailored gCODE HRIMS Demonstration"
-        description="Meet with gCODE Technologies specialists to see how gCODE HRIMS streamlines workforce records, biometric attendance, approvals, and payroll for your institution."
+        title="Schedule a Tailored gCODE HRMS Demonstration"
+        description="Meet with gCODE Technologies specialists to see how gCODE HRMS streamlines workforce records, biometric attendance, approvals, and payroll for your institution."
       />
 
       <ScrollSectionBand>

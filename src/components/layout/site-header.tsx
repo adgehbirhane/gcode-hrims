@@ -6,14 +6,17 @@ import {
   Building2Icon,
   CalendarCheckIcon,
   ChevronDownIcon,
+  ShieldCheckIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { BrandMark } from "@/components/shared/brand-mark";
+import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { EASE_ORGANIC } from "@/components/shared/motion";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { Button } from "@/components/ui/button";
 
 import { TOP_NAV_ITEMS } from "@/data/site";
 import { cn } from "@/lib/utils";
@@ -22,6 +25,7 @@ import { MobileNav } from "./mobile-nav";
 
 export function SiteHeader() {
   const pathname = usePathname() ?? "";
+  const { openDemoModal } = useDemoModal();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isWide, setIsWide] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
@@ -110,7 +114,7 @@ export function SiteHeader() {
   }, [cancelPendingClose]);
 
   return (
-    <header ref={headerRef} className="hrims-header-wrapper">
+    <header ref={headerRef} className="hrms-header-wrapper">
       <motion.div
         layout
         initial={false}
@@ -125,7 +129,7 @@ export function SiteHeader() {
           damping: 28,
         }}
         className={cn(
-          "hrims-header-bar w-full",
+          "hrms-header-bar w-full",
           isScrolled && "is-scrolled shadow-xs sm:shadow-sm",
         )}
       >
@@ -248,7 +252,9 @@ export function SiteHeader() {
                             const Icon =
                               link.href === "/contact"
                                 ? CalendarCheckIcon
-                                : Building2Icon;
+                                : link.href === "/security"
+                                  ? ShieldCheckIcon
+                                  : Building2Icon;
                             const isSubActive = pathname.startsWith(link.href);
                             return (
                               <li key={link.label}>
@@ -292,8 +298,17 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Right: Theme Icon Only (+ mobile menu trigger on small screens) */}
+        {/* Right: Primary Demo CTA + Theme Toggle (+ mobile menu trigger) */}
         <div className="relative z-20 flex shrink-0 items-center gap-2">
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => openDemoModal()}
+            className="hidden font-semibold lg:inline-flex"
+          >
+            <span>Request a Demo</span>
+            <ArrowRightIcon aria-hidden="true" className="size-3.5" />
+          </Button>
           <ThemeToggle />
           <MobileNav />
         </div>

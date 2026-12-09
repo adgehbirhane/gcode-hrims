@@ -69,9 +69,7 @@ export function HeroSection() {
             <Reveal immediate delay={0.04} y={14} className="space-y-3">
               <p className="inline-flex items-center gap-2 border border-[#030359]/20 bg-[#030359]/8 px-3 py-1 text-xs font-bold tracking-widest text-[#030359] dark:border-blue-300/25 dark:bg-white/10 dark:text-blue-100">
                 <span>gCODE</span>
-                <span className="text-[#b44b00] dark:text-[#fdba74]">
-                  HRIMS
-                </span>
+                <span className="text-[#b44b00] dark:text-[#fdba74]">HRMS</span>
               </p>
               <h1 className="text-[2rem] leading-[1.15] font-bold tracking-tight text-[#030359] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12] text-balance dark:text-white">
                 Unified Workforce, Attendance &amp;{" "}

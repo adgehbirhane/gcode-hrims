@@ -16,6 +16,9 @@ describe("Deployment & SEO endpoints", () => {
     expect(urls.some((u) => u.endsWith("/about"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/blogs"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/contact"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/security"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/privacy"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/terms"))).toBe(true);
 
     for (const post of BLOG_POSTS) {
       expect(urls.some((u) => u.endsWith(`/blogs/${post.slug}`))).toBe(true);
@@ -27,7 +30,7 @@ describe("Deployment & SEO endpoints", () => {
     expect(robotsConfig.sitemap).toContain("/sitemap.xml");
 
     const appManifest = manifest();
-    expect(appManifest.short_name).toBe("gCODE HRIMS");
+    expect(appManifest.short_name).toBe("gCODE HRMS");
     expect(appManifest.start_url).toBe("/");
 
     const healthRes = getHealth();

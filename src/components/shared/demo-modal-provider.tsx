@@ -50,16 +50,15 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
         <DialogContent className="max-w-2xl p-5 sm:p-6">
           <div className="mb-3 space-y-1.5 border-b border-border pb-3 pr-6">
             <Badge variant="gold">
-              <span className="normal-case">gCODE</span> HRIMS · Guided
+              <span className="normal-case">gCODE</span> HRMS · Guided
               Walkthrough
             </Badge>
             <DialogTitle className="text-xl font-bold text-foreground sm:text-2xl">
               Request an Institutional Demo
             </DialogTitle>
             <DialogDescription>
-              See how gCODE Technologies HRIMS brings employee records,
-              biometric attendance, approvals, and payroll together in one
-              unified system.
+              See how gCODE Technologies HRMS brings employee records, biometric
+              attendance, approvals, and payroll together in one unified system.
             </DialogDescription>
           </div>
           <DemoRequestForm compact initialInterests={interests} />

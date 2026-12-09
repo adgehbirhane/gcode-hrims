@@ -26,7 +26,7 @@ export default function GlobalError({
         </h1>
         <p className="mt-3 text-base text-muted-foreground leading-relaxed dark:text-blue-100">
           Please try reloading the page or return to the homepage to continue
-          exploring gCODE HRIMS.
+          exploring gCODE HRMS.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Button type="button" size="lg" onClick={reset}>

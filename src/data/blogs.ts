@@ -10,9 +10,9 @@ export const BLOG_CATEGORIES = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: "how-hrims-improves-organizational-productivity",
+    slug: "how-hrms-improves-organizational-productivity",
     title:
-      "How a Unified HRIMS Multiplies Institutional Productivity Across Departments",
+      "How a Unified HRMS Multiplies Institutional Productivity Across Departments",
     excerpt:
       "Moving away from fragmented spreadsheets and paper sign-offs gives HR, finance, and line managers hours back every week while eliminating avoidable delays.",
     category: "HR Operations",
@@ -32,7 +32,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "1. Removing the Hidden Cost of Disconnected Spreadsheets",
         paragraphs: [
           "Across large institutions, administrative slowdown rarely comes from a single major bottleneck—it builds up through dozens of daily manual handoffs. When employee records live in paper cabinets, leave balances sit in local spreadsheets, and attendance logs arrive in separate monthly exports, staff spend days reconciling numbers that should match automatically.",
-          "A unified HRIMS links organizational structure, personnel files, attendance, and payroll on one source of truth. Updating a department transfer, promotion, or allowance once immediately reflects wherever that employee record is referenced.",
+          "A unified HRMS links organizational structure, personnel files, attendance, and payroll on one source of truth. Updating a department transfer, promotion, or allowance once immediately reflects wherever that employee record is referenced.",
         ],
       },
       {
@@ -114,7 +114,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "1. Raw Terminal Punches Need Operational Context",
         paragraphs: [
           "In busy institutions, employees occasionally tap a terminal twice, power interruptions delay device syncs, and shift rules vary by department. Treating raw device logs directly as finalized payroll deductions leads to disputes and manual corrections.",
-          "An effective HRIMS normalizes each daily event against assigned shift calendars, approved leave records, and public holidays—producing clear daily attendance states while keeping the original timestamp traceable.",
+          "An effective HRMS normalizes each daily event against assigned shift calendars, approved leave records, and public holidays—producing clear daily attendance states while keeping the original timestamp traceable.",
         ],
       },
       {
@@ -171,7 +171,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
   },
   {
-    slug: "dual-calendar-and-localization-in-hrims",
+    slug: "dual-calendar-and-localization-in-hrms",
     title:
       "Supporting Dual Ethiopian & Gregorian Calendars Across Multi-Tier Institutions",
     excerpt:

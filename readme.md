@@ -1,4 +1,4 @@
-# gCODE HRIMS — Product Website
+# gCODE HRMS — Product Website
 
 Enterprise Human Resource, Biometric Attendance & Payroll platform website engineered by **gCODE Technologies**.
 
@@ -19,5 +19,5 @@ pnpm verify        # Run typecheck, lint, tests, and production build
 - `src/components/home/` — Minimal executive hero, scroll-driven 3D 14-stage employee lifecycle, platform capabilities & outcomes, leadership role views, FAQ, and CTA banner
 - `src/components/layout/` — Floating header with navigation, mobile drawer, and multi-column footer
 - `src/components/pricing/` — Streamlined 3-edition comparison and interactive plan recommender
-- `src/data/` — Strongly typed gCODE HRIMS lifecycle, capability, blog, FAQ, and company content
+- `src/data/` — Strongly typed gCODE HRMS lifecycle, capability, blog, FAQ, and company content
 - `test/` — Vitest unit and component tests

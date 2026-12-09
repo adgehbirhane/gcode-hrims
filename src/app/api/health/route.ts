@@ -4,7 +4,7 @@ export function GET() {
   return NextResponse.json(
     {
       ok: true,
-      service: "gcode-hrims-web",
+      service: "gcode-hrms-web",
       timestamp: new Date().toISOString(),
     },
     {
