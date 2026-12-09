@@ -323,6 +323,26 @@ export function LifecycleWorkflowSection() {
     return () => window.removeEventListener("keydown", handleWindowKeyDown);
   }, [goToStage]);
 
+  useEffect(() => {
+    function alignToHashStart() {
+      if (window.location.hash !== "#lifecycle-workflow") return;
+      const sectionEl = sectionRef.current;
+      if (!sectionEl || sectionEl.offsetHeight <= window.innerHeight) return;
+      const sectionTop = window.scrollY + sectionEl.getBoundingClientRect().top;
+      setActiveIndex(0);
+      activeIndexRef.current = 0;
+      programmaticScrollUntilRef.current = Date.now() + 700;
+      window.scrollTo({
+        top: sectionTop + 2,
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+      });
+    }
+
+    alignToHashStart();
+    window.addEventListener("hashchange", alignToHashStart);
+    return () => window.removeEventListener("hashchange", alignToHashStart);
+  }, [shouldReduceMotion]);
+
   const activeStage = LIFECYCLE_STAGES[activeIndex];
 
   return (
@@ -330,7 +350,7 @@ export function LifecycleWorkflowSection() {
       id="lifecycle-workflow"
       ref={sectionRef}
       aria-label="Employee Lifecycle Workflow from Recruitment to Exit"
-      className="relative h-[420vh] scroll-mt-20 border-y border-border/70 bg-background sm:h-[460vh] lg:h-[520vh]"
+      className="relative h-[420vh] border-y border-border/70 bg-background sm:h-[460vh] lg:h-[520vh]"
     >
       <div className="sticky top-0 flex min-h-[100dvh] flex-col overflow-x-clip pt-16 pb-3 sm:pt-20 sm:pb-5">
         {/* Subtle architectural grid + ambient depth */}

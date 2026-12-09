@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownIcon, ArrowRightIcon, CheckCircle2Icon } from "lucide-react";
 import Link from "next/link";
-import { useRef } from "react";
+import { type MouseEvent, useRef } from "react";
 
 import { HeroDeviceShowcase } from "@/components/home/hero-device-showcase";
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
@@ -22,6 +22,15 @@ export function HeroSection() {
   const orbOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.25]);
   const leftColumnY = useTransform(scrollYProgress, [0, 1], [0, -24]);
   const showcaseY = useTransform(scrollYProgress, [0, 1], [0, 32]);
+
+  function handleLifecycleJump(e: MouseEvent<HTMLAnchorElement>) {
+    const target = document.getElementById("lifecycle-workflow");
+    if (!target) return;
+    e.preventDefault();
+    const sectionTop = window.scrollY + target.getBoundingClientRect().top;
+    window.scrollTo({ top: sectionTop + 2, behavior: "smooth" });
+    window.history.replaceState(null, "", "/#lifecycle-workflow");
+  }
 
   return (
     <section
@@ -103,7 +112,10 @@ export function HeroSection() {
                   size="lg"
                   className="border-border bg-card/85 text-foreground hover:border-[#030359]/50 hover:bg-card dark:border-white/25 dark:bg-white/5 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/10"
                 >
-                  <Link href="/#capabilities">
+                  <Link
+                    href="/#lifecycle-workflow"
+                    onClick={handleLifecycleJump}
+                  >
                     Explore Platform
                     <ArrowDownIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
                   </Link>
@@ -144,6 +156,7 @@ export function HeroSection() {
 
       <Link
         href="/#lifecycle-workflow"
+        onClick={handleLifecycleJump}
         aria-label="Scroll to employee lifecycle workflow"
         className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 border border-border bg-card/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-foreground/80 backdrop-blur-sm transition-colors hover:border-[#030359]/50 hover:text-[#030359] dark:border-white/15 dark:bg-white/5 dark:text-blue-100/80 dark:hover:border-white/35 dark:hover:text-white lg:inline-flex"
       >
