@@ -71,7 +71,7 @@ export function HeroDeviceShowcase() {
           d="M-40 310C80 260 150 380 290 340C430 300 500 120 710 150"
           stroke="currentColor"
           strokeWidth="1.2"
-          className="text-secondary"
+          className="text-[#f27c22]"
           initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 1 }}
           transition={{ duration: 1.4, ease: EASE_ORGANIC }}
@@ -80,7 +80,7 @@ export function HeroDeviceShowcase() {
           d="M-30 345C110 295 190 405 335 355C480 305 530 150 720 185"
           stroke="currentColor"
           strokeWidth="1"
-          className="text-primary/45 dark:text-blue-200"
+          className="text-[#030359]/45 dark:text-blue-200"
           initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 0.75 }}
           transition={{ duration: 1.6, delay: 0.15, ease: EASE_ORGANIC }}
@@ -89,7 +89,7 @@ export function HeroDeviceShowcase() {
           d="M-20 380C140 330 230 430 380 370C530 310 560 180 730 220"
           stroke="currentColor"
           strokeWidth="0.9"
-          className="text-primary/30 dark:text-blue-300"
+          className="text-[#030359]/30 dark:text-blue-300"
           initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 0.55 }}
           transition={{ duration: 1.8, delay: 0.25, ease: EASE_ORGANIC }}
@@ -106,7 +106,7 @@ export function HeroDeviceShowcase() {
         style={shouldReduceMotion ? undefined : { x: laptopX, y: laptopY }}
         className="relative z-10 w-full sm:ml-[7%] sm:w-[86%]"
       >
-        <div className="border-[6px] border-slate-900 bg-slate-900 shadow-[0_28px_70px_-18px_rgba(45,5,107,0.28)] dark:border-slate-800 dark:shadow-[0_28px_70px_-15px_rgba(17,1,43,0.72)] sm:border-[10px]">
+        <div className="border-[6px] border-slate-900 bg-slate-900 shadow-[0_28px_70px_-18px_rgba(3,3,89,0.28)] dark:border-slate-800 dark:shadow-[0_28px_70px_-15px_rgba(1,1,36,0.72)] sm:border-[10px]">
           <div className="mx-auto mb-1 flex h-2 w-14 items-center justify-center bg-slate-950">
             <span className="size-1 bg-blue-400/70" />
           </div>

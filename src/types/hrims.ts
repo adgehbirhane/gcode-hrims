@@ -32,24 +32,11 @@ export interface TopNavItem {
   columns?: MegaMenuColumn[];
 }
 
-export interface StackSubFeature {
+export interface CapabilityItem {
   id: string;
   title: string;
   description: string;
-  previewBadge: string;
-  previewMetric: string;
-  imageSrc?: string;
-  imageAlt?: string;
-}
-
-export interface PlatformStackPillar {
-  id: string;
-  title: string;
-  summary: string;
   iconName: IconName;
-  imageSrc: string;
-  imageAlt: string;
-  subFeatures: StackSubFeature[];
 }
 
 export interface RoiMetricCard {
@@ -57,22 +44,6 @@ export interface RoiMetricCard {
   highlight: string;
   description: string;
   category: string;
-  iconName: IconName;
-}
-
-export interface EcosystemNode {
-  id: string;
-  title: string;
-  subtitle: string;
-  iconName: IconName;
-}
-
-export interface RoleVoiceCard {
-  id: string;
-  role: string;
-  department: string;
-  quote: string;
-  outcome: string;
   iconName: IconName;
 }
 
@@ -127,11 +98,11 @@ export interface BlogPost {
     | "Biometrics & Time"
     | "Payroll & Compliance"
     | "Governance";
+  coverImage: string;
+  coverAlt: string;
   publishedAt: string;
   readTime: string;
   author: string;
-  imageSrc: string;
-  imageAlt: string;
   highlights: string[];
   sections: BlogArticleSection[];
 }

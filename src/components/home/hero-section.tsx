@@ -105,7 +105,7 @@ export function HeroSection() {
                   size="lg"
                   className="border-border bg-card/85 text-foreground hover:border-[#030359]/50 hover:bg-card dark:border-white/25 dark:bg-white/5 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/10"
                 >
-                  <Link href="/#platform">
+                  <Link href="/#capabilities">
                     Explore Platform
                     <ArrowDownIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
                   </Link>

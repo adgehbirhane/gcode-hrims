@@ -16,8 +16,8 @@ pnpm verify        # Run typecheck, lint, tests, and production build
 ## Architecture
 
 - `src/app/` — App Router pages (`/`, `/about`, `/pricing`, `/blogs`, `/blogs/[slug]`, `/contact`, `/api/demo-request`)
-- `src/components/home/` — Hero & device showcase, trusted institutions, highlights, command spotlight, sticky stacking platform pillars, ROI impact, ecosystem hub, role workflows, FAQ, and CTA banner
+- `src/components/home/` — Minimal executive hero, scroll-driven 3D 14-stage employee lifecycle, platform capabilities & outcomes, leadership role views, FAQ, and CTA banner
 - `src/components/layout/` — Floating header with navigation, mobile drawer, and multi-column footer
-- `src/components/pricing/` — Tier comparison and interactive headcount, hosting & add-on recommendation tool
-- `src/data/` — Strongly typed gCODE HRIMS product, blog, FAQ, and company content
+- `src/components/pricing/` — Streamlined 3-edition comparison and interactive plan recommender
+- `src/data/` — Strongly typed gCODE HRIMS lifecycle, capability, blog, FAQ, and company content
 - `test/` — Vitest unit and component tests

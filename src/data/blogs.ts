@@ -2,56 +2,170 @@ import type { BlogPost } from "@/types/hrims";
 
 export const BLOG_CATEGORIES = [
   "All",
+  "HR Operations",
   "Biometrics & Time",
   "Payroll & Compliance",
+  "Governance",
 ] as const;
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: "biometric-attendance-to-payroll-automation",
+    slug: "how-hrims-improves-organizational-productivity",
     title:
-      "From Raw Biometric Punches to Double-Entry Payroll: Designing Audit-Proof Time-to-Ledger Pipelines",
+      "How a Unified HRIMS Multiplies Institutional Productivity Across Departments",
     excerpt:
-      "Why streaming fingerprint and face-recognition logs straight into payroll fails at scale—and how staging queues, immutable HR inputs, and double-entry accounting prevent month-end reconciliation drift.",
-    category: "Biometrics & Time",
-    publishedAt: "December 04, 2026",
-    readTime: "7 min read",
-    author: "gCODE Technologies Engineering",
-    imageSrc: "/images/stack-payroll.svg",
-    imageAlt:
-      "Architecture diagram showing biometric attendance normalization flowing into finance inputs and double-entry payroll ledgers",
+      "Moving away from fragmented spreadsheets and paper sign-offs gives HR, finance, and line managers hours back every week while eliminating avoidable delays.",
+    category: "HR Operations",
+    coverImage: "/images/blogs/organizational-productivity.jpg",
+    coverAlt:
+      "Editorial 3D illustration showing disorganized paperwork transforming into structured rising efficiency pillars",
+    publishedAt: "December 08, 2026",
+    readTime: "5 min read",
+    author: "gCODE Technologies",
     highlights: [
-      "Normalize raw biometric device events through shift-window and grace-period rules before touching payroll",
-      "Decouple HR approvals from financial settlement using an inspectable Finance HR Inputs staging queue",
-      "Make payroll generation idempotent with deterministic batch keys and background job queues (BullMQ)",
-      "Back every pay component with double-entry Position Accounts, General Ledgers, and immutable Journal Vouchers",
+      "Eliminate duplicate data entry across hiring, onboarding, attendance, and payroll cycles",
+      "Replace manual folder chasing with digital self-service desks and clear approval queues",
+      "Free HR specialists to focus on workforce development rather than repetitive clerical reconciliations",
     ],
     sections: [
       {
-        heading: "Lesson 1: Raw Device Events Are Not Payroll Facts",
+        heading: "1. Removing the Hidden Cost of Disconnected Spreadsheets",
         paragraphs: [
-          "A common architectural mistake in attendance systems is treating raw biometric terminal logs as finalized payroll data. In real institutions, employees tap twice by mistake, terminals buffer offline punches during power outages and flush them in bursts, and night shifts cross midnight boundaries.",
-          "Before finance ever sees an attendance figure, a dedicated normalization layer must evaluate each punch against assigned shift schedules, grace periods, approved leave records, and holiday calendars—producing explicit daily states (Present, Late, Half-Day, Absent, or Overtime) with a traceable link back to the original device event.",
+          "Across large institutions, administrative slowdown rarely comes from a single major bottleneck—it builds up through dozens of daily manual handoffs. When employee records live in paper cabinets, leave balances sit in local spreadsheets, and attendance logs arrive in separate monthly exports, staff spend days reconciling numbers that should match automatically.",
+          "A unified HRIMS links organizational structure, personnel files, attendance, and payroll on one source of truth. Updating a department transfer, promotion, or allowance once immediately reflects wherever that employee record is referenced.",
         ],
       },
       {
-        heading: "Lesson 2: Decouple HR Initiation from Financial Settlement",
+        heading: "2. Faster Turnaround Through Self-Service & Approval Clarity",
         paragraphs: [
-          "When HR approval workflows directly mutate payroll tables, auditors lose visibility into what changed and why. A far cleaner boundary is an explicit staging queue between HR operations and Finance: employees and supervisors initiate Overtime, Salary Advances, Loans, or Back Payments inside the Request Desk, and multi-step approvers sign off on the operational validity.",
-          "Only approved records enter the Finance HR Inputs queue. There, finance officers verify fiscal impact, hold or adjust disputed entries, and freeze the exact input snapshot for a payroll period—guaranteeing that late approvals never silently alter an already-audited payroll run.",
+          "Leave requests, overtime claims, acting delegations, and clearance letters often stall simply because nobody can see whose desk the paper sits on. Digital approval queues surface pending actions instantly, route requests in sequence, and record every decision cleanly.",
+          "Supervisors approve routine requests in seconds instead of collecting wet signatures, while employees see transparent real-time progress without walking between offices.",
         ],
       },
       {
-        heading: "Lesson 3: Make Payroll Runs Idempotent and Queue-Driven",
+        heading: "3. Turning Operational Activity into Strategic Insight",
         paragraphs: [
-          "Calculating gross salary, progressive income tax brackets, pension remittances, loan installments, and prorated day/month back payments across thousands of staff in a single synchronous HTTP request invites timeouts and partial writes. Offloading Payroll Generation to background workers (such as BullMQ) keeps the interface responsive and allows structured progress tracking.",
-          "Equally important is idempotency: every payroll batch and adjustment row should carry a deterministic period-and-input key. If a worker retries after a transient database error, already-settled deductions or advances are never applied twice.",
+          "When daily workflows run digitally, leadership no longer waits until quarter-end to ask basic staffing questions. HR directors can inspect vacancy fill rates, overtime patterns, and departmental attendance trends immediately—directing effort toward planning and service delivery rather than administrative catch-up.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "centralized-live-monitoring-for-dispersed-teams",
+    title:
+      "Live Workforce Visibility: Monitoring Dispersed Branches & Remote Teams in One Hub",
+    excerpt:
+      "How headquarters and multi-campus leaders oversee attendance, shift coverage, and unit staffing across dozens of regional offices from a single central dashboard.",
+    category: "Biometrics & Time",
+    coverImage: "/images/blogs/live-monitoring.jpg",
+    coverAlt:
+      "Editorial 3D architectural illustration of regional satellite offices connected by glowing data arcs to one headquarters hub",
+    publishedAt: "December 06, 2026",
+    readTime: "6 min read",
+    author: "gCODE Technologies",
+    highlights: [
+      "Consolidate attendance check-ins from regional biometric terminals and branch offices in real time",
+      "Spot unscheduled absences, shift gaps, and late arrivals early before service delivery suffers",
+      "Preserve regional autonomy with scoped permissions while giving leadership institution-wide visibility",
+    ],
+    sections: [
+      {
+        heading:
+          "1. Closing the Blind Spot Between Headquarters and Field Units",
+        paragraphs: [
+          "Managing a single central office is straightforward, but ministries, diocesan networks, universities, and multi-branch institutions operate across wide geographies. Without centralized live visibility, headquarters often learns about chronic understaffing or device downtime weeks later when monthly timesheets arrive.",
+          "By linking field biometric and face-recognition devices straight into a unified platform, authorized supervisors view live clock-in summaries across every branch, campus, or regional office in one place.",
         ],
       },
       {
-        heading: "Lesson 4: Close the Loop with Double-Entry Ledgers",
+        heading: "2. Balancing Central Oversight with Local Scoped Autonomy",
         paragraphs: [
-          "Payroll should not end as an isolated CSV export. By mapping earning codes, statutory tax liabilities, pension payables, and net bank transfers to Position Accounts inside a double-entry Chart of Accounts, every finalized payroll run automatically generates balanced General Ledger entries and Journal Vouchers—eliminating month-end manual reconciliation between HR and Finance.",
+          "Effective monitoring does not mean opening every employee file to everyone. Multi-tier jurisdictional controls ensure regional directors inspect statistics and exceptions within their own units, branch supervisors manage daily shift rosters locally, and executive leadership accesses institutional rollups without breaking confidentiality boundaries.",
+        ],
+      },
+      {
+        heading: "3. Keeping Delegations and Transfers Synchronized Live",
+        paragraphs: [
+          "Dispersed workforces change constantly through inter-branch transfers, field deployments, and temporary acting assignments. Keeping those transitions in the same live hub ensures supervisors always know who is actively on duty at each location and who holds acting sign-off authority on any given day.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "biometric-attendance-to-payroll-automation",
+    title:
+      "Connecting Biometric Attendance to Monthly Payroll Without Manual Spreadsheets",
+    excerpt:
+      "Why raw terminal logs require shift normalization and approval staging before entering monthly payroll—and how audit-ready workflows eliminate reconciliation drift.",
+    category: "Biometrics & Time",
+    coverImage: "/images/blogs/biometric-payroll.jpg",
+    coverAlt:
+      "Editorial 3D illustration of biometric fingerprint waves transitioning into organized payroll bars",
+    publishedAt: "December 04, 2026",
+    readTime: "5 min read",
+    author: "gCODE Technologies",
+    highlights: [
+      "Evaluate raw terminal punches against shift schedules, grace periods, and approved leave before payroll",
+      "Separate operational HR approvals from financial verification so late edits never alter closed pay runs",
+      "Process large institutional pay batches reliably with verifiable summaries and audit logs",
+    ],
+    sections: [
+      {
+        heading: "1. Raw Terminal Punches Need Operational Context",
+        paragraphs: [
+          "In busy institutions, employees occasionally tap a terminal twice, power interruptions delay device syncs, and shift rules vary by department. Treating raw device logs directly as finalized payroll deductions leads to disputes and manual corrections.",
+          "An effective HRIMS normalizes each daily event against assigned shift calendars, approved leave records, and public holidays—producing clear daily attendance states while keeping the original timestamp traceable.",
+        ],
+      },
+      {
+        heading: "2. Review Operational Inputs Before Financial Settlement",
+        paragraphs: [
+          "When operational approvals flow directly into final accounting tables without review, finance teams lose period control. Routing approved overtime, salary advances, and adjustments through an explicit verification step ensures finance officers can confirm totals before locking the payroll run.",
+        ],
+      },
+      {
+        heading: "3. Close the Loop with Audit-Ready Outputs",
+        paragraphs: [
+          "Once verified, monthly payroll generation produces statutory income tax schedules, pension remittances, bank transfer files, and balanced accounting summaries—removing manual CSV re-entry between HR and Finance.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "transparent-merit-based-recruitment-workflows",
+    title:
+      "Building Fast, Merit-Based Recruitment Pipelines from Requisition to Onboarding",
+    excerpt:
+      "How structured job requisitions, scored shortlisting, and automated onboarding checklists shorten time-to-hire while upholding civil service fairness.",
+    category: "HR Operations",
+    coverImage: "/images/blogs/merit-recruitment.jpg",
+    coverAlt:
+      "Editorial 3D illustration of ascending career gateways leading smoothly into an aligned organization structure",
+    publishedAt: "November 29, 2026",
+    readTime: "5 min read",
+    author: "gCODE Technologies",
+    highlights: [
+      "Tie every vacancy request directly to approved departmental headcount and budget availability",
+      "Standardize applicant screening and interview panel scoring for defensible merit selection",
+      "Convert selected candidates straight into active employee dossiers with zero duplicate typing",
+    ],
+    sections: [
+      {
+        heading: "1. Starting Hiring with Position & Budget Clarity",
+        paragraphs: [
+          "Recruitment delays often start before a job post is ever published—because managers submit ad-hoc staffing requests without checking approved position lines or department headcount limits. Integrating recruitment directly with organizational position structures confirms authorization before announcements go live.",
+        ],
+      },
+      {
+        heading: "2. Auditable Shortlisting & Structured Panel Interviews",
+        paragraphs: [
+          "Public and regulated institutions must be able to demonstrate that every candidate was evaluated consistently against objective criteria. Digital application pipelines record qualification checks, test results, and multi-member panel scores alongside clear decision notes.",
+        ],
+      },
+      {
+        heading: "3. Zero- Friction Day-One Onboarding",
+        paragraphs: [
+          "Once an offer is accepted, the worst experience for both HR and new hires is re-typing CVs, identification numbers, and contact details from scratch into separate personnel systems. Converting candidate profiles straight into employee records triggers probation tracking, workstation readiness, and ID card issuance immediately.",
         ],
       },
     ],
@@ -59,51 +173,119 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "dual-calendar-and-localization-in-hrims",
     title:
-      "Engineering Dual Ethiopian & Gregorian Calendars Alongside 5-Tier Institutional Governance",
+      "Supporting Dual Ethiopian & Gregorian Calendars Across Multi-Tier Institutions",
     excerpt:
-      "Practical architecture lessons from building a 4-language HR platform that reconciles 13-month Pagume fiscal boundaries, prorated pay formulas, and strict multi-tier data isolation.",
+      "Practical lessons from building a 4-language HR platform that reconciles 13-month fiscal boundaries, prorated pay calculations, and regional governance.",
     category: "Payroll & Compliance",
+    coverImage: "/images/blogs/dual-calendar.jpg",
+    coverAlt:
+      "Editorial 3D illustration of synchronized Ethiopian and Gregorian orbital calendar rings around a central timepiece",
     publishedAt: "November 18, 2026",
-    readTime: "8 min read",
-    author: "gCODE Platform Architecture",
-    imageSrc: "/images/announcement-locales.svg",
-    imageAlt:
-      "Dual Ethiopian and Gregorian calendar engine paired with four-language localization and multi-tier institutional governance",
+    readTime: "6 min read",
+    author: "gCODE Technologies",
     highlights: [
-      "Persist canonical UTC timestamps while resolving Ethiopian (13-month) and Gregorian boundaries in domain helpers",
-      "Prevent off-by-one proration errors across Pagume (5 or 6 days), probation milestones, and leave accrual windows",
-      "Enforce 5-tier organizational isolation (Region, Zone, District, Kebele, Org Unit) inside backend queries, not UI filters",
-      "Drive routes, sidebar visibility, audit logs, and multilingual guides from one shared capability registry",
+      "Synchronize 13-month Ethiopian and Gregorian calendars accurately across leave, probation, and fiscal periods",
+      "Handle Pagume day counts cleanly in prorated back-pay and entitlement calculations",
+      "Enforce strict multi-tier organizational visibility across regional, zonal, campus, and unit levels",
+    ],
+    sections: [
+      {
+        heading: "1. Beyond Simple Display-Time Date Formatting",
+        paragraphs: [
+          "Converting dates only on screen breaks down quickly in civil service HR and finance. Leave entitlements, probation milestones, and fiscal closings often follow the 13-month Ethiopian calendar while banking exports and contracts align with Gregorian dates.",
+          "By grounding every date calculation in deterministic calendar rules, teams working in English, Amharic, Afaan Oromo, and Tigrigna always see consistent deadlines and financial totals.",
+        ],
+      },
+      {
+        heading: "2. Handling Pagume Explicitly in Proration",
+        paragraphs: [
+          "The 13th Ethiopian month (Pagume) spans five days in ordinary years and six days in leap years. Treating calendar windows accurately prevents off-by-one discrepancies in prorated back payments and annual leave accruals.",
+        ],
+      },
+      {
+        heading: "3. Jurisdictional Access Boundaries",
+        paragraphs: [
+          "Public institutions and multi-campus organizations operate across layered jurisdictions. Enforcing regional, zonal, campus, and unit boundaries directly in platform access policies ensures every office manages its own staff data safely.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "transparent-workplace-governance-grievance-and-discipline",
+    title:
+      "Fair Workplace Governance: Managing Staff Loans, Complaints, and Discipline Digitally",
+    excerpt:
+      "Why formalizing employee loan recovery, confidential grievance escalation, and disciplinary due process in one system protects both employees and institutional integrity.",
+    category: "Governance",
+    coverImage: "/images/blogs/workplace-governance.jpg",
+    coverAlt:
+      "Editorial 3D illustration of balanced justice scales beside structured dossier blocks and a protective shield",
+    publishedAt: "November 11, 2026",
+    readTime: "6 min read",
+    author: "gCODE Technologies",
+    highlights: [
+      "Automate employee loan eligibility checks and predictable monthly installment deductions",
+      "Provide confidential, trackable complaint intake and impartial review documentation",
+      "Enforce consistent disciplinary due process timelines, evidence records, and resolution tracking",
+    ],
+    sections: [
+      {
+        heading: "1. Transparent & Predictable Staff Loan Administration",
+        paragraphs: [
+          "Many institutions extend emergency salary advances or long-term housing and personal loans as core staff benefits. Tracking balances manually creates repayment mistakes, missed deductions, or disputes when an employee transfers departments.",
+          "Digital loan workflows verify net-pay eligibility rules upfront, establish fixed monthly recovery schedules, and keep balances accurate automatically until final payoff or exit settlement.",
+        ],
+      },
+      {
+        heading: "2. Giving Staff Safe, Trackable Complaint Channels",
+        paragraphs: [
+          "When workplace grievances are handled via informal emails or loose paper notes, complaints risk getting lost or handled inconsistently across units. Formal complaint management logs submission dates, assigns impartial reviewers, and maintains a confidential case timeline until resolution.",
+        ],
+      },
+      {
+        heading: "3. Protecting Fairness in Disciplinary Actions",
+        paragraphs: [
+          "Fair discipline requires clear notice, opportunity for employee response, committee review, and proportionality to policy guidelines. Recording incidents, hearings, written warnings, and follow-up review dates in one controlled workspace protects both employee rights and institutional audit defensibility.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "institutional-resilience-performance-delegation-and-exit",
+    title:
+      "Preventing Knowledge Loss: Connecting Performance, Acting Delegation, and Structured Exits",
+    excerpt:
+      "How institutions sustain operational continuity during travel, seasonal leadership changes, and retirements through time-bounded delegation and clean clearances.",
+    category: "Governance",
+    coverImage: "/images/blogs/institutional-resilience.jpg",
+    coverAlt:
+      "Editorial 3D illustration of smooth interlocking orbital relay rings passing a baton sphere across rising milestones",
+    publishedAt: "November 02, 2026",
+    readTime: "5 min read",
+    author: "gCODE Technologies",
+    highlights: [
+      "Align team objectives with fair performance appraisals and structured development plans",
+      "Authorize time-bounded acting leadership delegations without sharing passwords or halting approvals",
+      "Complete multi-department clearance, asset recovery, and benefit settlement smoothly on exit",
     ],
     sections: [
       {
         heading:
-          "Lesson 1: UI Date Formatting Is Not Dual-Calendar Engineering",
+          "1. Keeping Operations Moving with Controlled Acting Delegation",
         paragraphs: [
-          "Converting dates only at display time works for simple timestamps, but it breaks down immediately in civil service HR and finance. Leave entitlements, probation completion checks, fiscal year closes, and statutory pension filings often follow the 13-month Ethiopian calendar while banking integrations, server logs, and international contracts run on Gregorian dates.",
-          "The reliable pattern is to store one unambiguous canonical UTC instant in the database, then pass it through deterministic calendar resolvers whenever the domain asks a calendar-dependent question—such as which fiscal month owns a transaction or when a 90-day probation window closes.",
+          "Critical approvals should never freeze because a director is on official travel or annual leave—nor should staff ever resort to sharing account credentials. Time-bounded acting delegation lets leaders assign specific approval authorities to a designated deputy with automatic start and expiration dates.",
         ],
       },
       {
-        heading:
-          "Lesson 2: Handle Pagume and Prorated Back Payments Explicitly",
+        heading: "2. Making Performance Appraisals Continuous and Constructive",
         paragraphs: [
-          "The 13th Ethiopian month (Pagume) lasts five days in ordinary years and six days in leap years. Naive formulas that assume 30-day uniform months or hardcode 12-month loops produce subtle off-by-one discrepancies in day/month back-payment proration and leave carry-over.",
-          "Treating calendar windows as first-class tested domain primitives—covering exact day counts, leap-year boundaries, and overlap checks between retroactive promotion dates and closed payroll periods—ensures officers in English, Amharic, Afaan Oromo, and Tigrigna see identical financial outcomes regardless of which calendar mode they work in.",
+          "Annual evaluations fail when goals exist only on forgotten forms filed away twelve months earlier. Linking measurable unit objectives, mid-cycle reviews, 360-degree feedback, and improvement plans in one workspace keeps recognition objective and skill gaps visible early.",
         ],
       },
       {
-        heading: "Lesson 3: Enforce 5-Tier Governance at the Query Layer",
+        heading: "3. Respectful, Auditable Clearance & Retirement Transitions",
         paragraphs: [
-          "Public institutions and multi-campus organizations rarely fit a flat single-tenant model. Authority flows through layered jurisdictions—Region, Zone, District, Kebele, and Organization Unit—where a regional auditor needs aggregate visibility across zones while a district officer may act only on their assigned unit.",
-          "Hiding rows or buttons in the frontend is never security. Every API handler, search query, and report generator must derive the caller's effective scope on the server and inject hierarchical predicates directly into the data-access layer, ensuring zero cross-tier data leakage even under crafted requests.",
-        ],
-      },
-      {
-        heading:
-          "Lesson 4: Keep Permissions, Navigation, and Docs in One Registry",
-        paragraphs: [
-          "In large enterprise platforms, route guards, sidebar menus, and user documentation frequently drift apart as modules evolve. Defining modules, required capabilities, and help topics in a single shared registry ensures that disabling a capability hides its menu link, blocks its API endpoint, logs the action consistently, and scopes interactive on-screen guides automatically.",
+          "When experienced civil servants retire or transition out, manual clearance sheets often force departing staff to chase signatures across IT, finance, property, and department desks for weeks. Digital clearance tracks every handoff concurrently so organizational assets are recovered and final benefits settle accurately and respectfully.",
         ],
       },
     ],

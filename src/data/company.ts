@@ -34,31 +34,31 @@ export const ROI_METRICS: RoiMetricCard[] = [
 
 export const COMPANY_PILLARS: CompanyPillar[] = [
   {
-    id: "compliance",
-    title: "Institutional Compliance",
+    id: "engineering",
+    title: "Institutional Engineering",
     description:
-      "Every module is structured around civil service regulations—from Position Budgets and multi-step Approval Chains to Pension & Income Tax schedules.",
+      "We design software around real public-sector governance, long-term maintainability, and verifiable accountability.",
     iconName: "ShieldCheck",
   },
   {
-    id: "reliability",
-    title: "Integrated Finance Core",
+    id: "local-context",
+    title: "Built in Ethiopia, for Ethiopia",
     description:
-      "Unlike standalone HR tools, gCODE HRIMS combines Payroll Generation, Back-Pay Proration, General Ledgers, and automated background processing.",
-    iconName: "CheckCircle2",
-  },
-  {
-    id: "localization",
-    title: "4-Language Localization",
-    description:
-      "Full interface, reports, and built-in interactive guides across English, Amharic, Afaan Oromo, and Tigrigna with dual Ethiopian and Gregorian calendars.",
+      "Our teams work directly alongside local institutions to respect national regulations, languages, and calendar conventions.",
     iconName: "Globe",
   },
   {
-    id: "people-first",
-    title: "On-Screen Guided Adoption",
+    id: "delivery",
+    title: "End-to-End Ownership",
     description:
-      "Built-in interactive manual callouts, unified Request Desks, and a public Recruitment Portal keep adoption effortless for staff and applicants.",
+      "From discovery and legacy record cleansing to deployment, our specialists take responsibility for every rollout milestone.",
+    iconName: "CheckCircle2",
+  },
+  {
+    id: "partnership",
+    title: "Dedicated Local Support",
+    description:
+      "Hands-on onboarding, practical staff training, and responsive local engineering support long after go-live.",
     iconName: "Award",
   },
 ];
@@ -100,12 +100,12 @@ export const PRICING_TIERS: PricingTier[] = [
     includesHeader: "Plan Includes:",
     ctaLabel: "Request Quote",
     features: [
-      "Centralized employee dossiers & probation reviews",
-      "5-tier Region-to-Kebele org & cost-center mapping",
-      "11 employee request desks & 1-to-N approval chains",
-      "Duplex CR-80 ID studio with Code-128 barcodes",
+      "Centralized staff dossiers & probation tracking",
+      "Multi-tier organizational & cost-center mapping",
+      "Employee self-service desks & approval chains",
+      "Official staff ID card printing studio",
       "4 languages (EN / AM / OM / TI) & dual calendars",
-      "Built-in interactive module guide & manual",
+      "Built-in interactive user guides",
     ],
     groups: [
       {
@@ -155,11 +155,11 @@ export const PRICING_TIERS: PricingTier[] = [
     recommended: true,
     ctaLabel: "Request Quote",
     features: [
-      "Public careers portal & 7-stage recruitment pipeline",
-      "Bulk exam scoring, panel interviews & vetting flows",
-      "Payroll inputs, back-payment proration & maintenance",
-      "Chart of accounts, ledgers, vouchers & statutory reports",
-      "Criteria-based appraisals & evaluation reports",
+      "Public careers portal & merit hiring pipeline",
+      "Exam scoring, panel interviews & vetting flows",
+      "Automated payroll runs & back-pay proration",
+      "Accounting ledgers, vouchers & statutory reports",
+      "Criteria-based performance appraisals",
       "Biometric terminal & face recognition attendance",
     ],
     groups: [
@@ -227,7 +227,7 @@ export const PRICING_TIERS: PricingTier[] = [
           {
             title: "Audit Trail & Role Matrix",
             detail:
-              "200+ granular permissions with complete actor, timestamp, and activity traceability.",
+              "Granular role-based permissions with complete actor, timestamp, and activity traceability.",
           },
         ],
       },

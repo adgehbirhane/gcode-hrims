@@ -63,7 +63,15 @@ export function BrandMark({
             )}
           >
             gCODE{" "}
-            <span className="text-[#d15f0c] dark:text-[#f27c22]">HRIMS</span>
+            <span
+              className={
+                inverted
+                  ? "text-[#f27c22]"
+                  : "text-[#d15f0c] dark:text-[#f27c22]"
+              }
+            >
+              HRIMS
+            </span>
           </span>
           <span
             className={cn(

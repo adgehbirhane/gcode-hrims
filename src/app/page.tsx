@@ -1,12 +1,9 @@
+import { CapabilitiesSection } from "@/components/home/capabilities-section";
 import { CtaBanner } from "@/components/home/cta-banner";
-import { EcosystemSection } from "@/components/home/ecosystem-section";
+import { DeliveryMethodologySection } from "@/components/home/delivery-methodology-section";
 import { FaqSection } from "@/components/home/faq-section";
 import { HeroSection } from "@/components/home/hero-section";
 import { LifecycleWorkflowSection } from "@/components/home/lifecycle-workflow-section";
-import { PlatformStackSection } from "@/components/home/platform-stack-section";
-import { RoiImpactSection } from "@/components/home/roi-impact-section";
-import { RolesCarouselSection } from "@/components/home/roles-carousel-section";
-import { SpotlightSection } from "@/components/home/spotlight-section";
 import { ScrollSectionBand } from "@/components/shared/motion";
 
 export default function HomePage() {
@@ -15,17 +12,10 @@ export default function HomePage() {
       <HeroSection />
       <LifecycleWorkflowSection />
       <ScrollSectionBand>
-        <SpotlightSection />
-      </ScrollSectionBand>
-      <PlatformStackSection />
-      <ScrollSectionBand>
-        <RoiImpactSection />
+        <CapabilitiesSection />
       </ScrollSectionBand>
       <ScrollSectionBand>
-        <EcosystemSection />
-      </ScrollSectionBand>
-      <ScrollSectionBand>
-        <RolesCarouselSection />
+        <DeliveryMethodologySection />
       </ScrollSectionBand>
       <ScrollSectionBand>
         <FaqSection />

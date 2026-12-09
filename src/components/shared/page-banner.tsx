@@ -1,8 +1,10 @@
+import type * as React from "react";
+
 import { Reveal } from "@/components/shared/motion";
 import { Badge } from "@/components/ui/badge";
 
 interface PageBannerProps {
-  eyebrow: string;
+  eyebrow: React.ReactNode;
   title: string;
   description: string;
 }

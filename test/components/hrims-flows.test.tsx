@@ -1,10 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { BlogsExplorer } from "@/components/blogs/blogs-explorer";
+import { CapabilitiesSection } from "@/components/home/capabilities-section";
+import { DeliveryMethodologySection } from "@/components/home/delivery-methodology-section";
 import { HeroSection } from "@/components/home/hero-section";
 import { LifecycleWorkflowSection } from "@/components/home/lifecycle-workflow-section";
-import { PlatformStackSection } from "@/components/home/platform-stack-section";
-import { RolesCarouselSection } from "@/components/home/roles-carousel-section";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PricingEstimator } from "@/components/pricing/pricing-estimator";
 import { DemoModalProvider } from "@/components/shared/demo-modal-provider";
@@ -44,33 +46,43 @@ describe("HRIMS product website interactive flows", () => {
     ).toBeInTheDocument();
   });
 
-  it("switches sub-feature tabs inside stacking platform pillar cards", async () => {
+  it("renders concise platform capabilities and outcomes without exposing internal screens", () => {
     render(
       <DemoModalProvider>
-        <PlatformStackSection />
+        <CapabilitiesSection />
       </DemoModalProvider>,
     );
 
-    fireEvent.click(
-      screen.getByRole("tab", { name: "Multi-Tier Org & Positions" }),
-    );
-    expect(await screen.findByText("Position Budgeting")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: "Everything Your HR & Finance Teams Need",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Multi-Tier Org Control")).toBeInTheDocument();
+    expect(screen.getByText("Zero Paper File Chasing")).toBeInTheDocument();
   });
 
-  it("cycles through roles carousel slides", async () => {
+  it("cycles through the 4-phase delivery methodology onboarding carousel", async () => {
     render(
       <DemoModalProvider>
-        <RolesCarouselSection />
+        <DeliveryMethodologySection />
       </DemoModalProvider>,
     );
 
     expect(
-      screen.getByText("Strategic Workforce Visibility"),
+      screen.getByRole("heading", {
+        name: "A Structured 4-Phase Onboarding Path",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Phase 01")).toBeInTheDocument();
+    expect(
+      screen.getByText("Institutional Discovery & Mapping"),
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Next role" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next phase" }));
+    expect(await screen.findByText("Phase 02")).toBeInTheDocument();
     expect(
-      await screen.findByText("Predictable Budget Control"),
+      screen.getByText("Data Migration & Verification"),
     ).toBeInTheDocument();
   });
 
@@ -138,9 +150,7 @@ describe("HRIMS product website interactive flows", () => {
         name: "Stage 9: Complaint Management",
       }),
     );
-    expect(
-      await screen.findByText("Complaint Submission"),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("Complaint Submission")).toBeInTheDocument();
 
     fireEvent.click(
       screen.getByRole("tab", {
@@ -155,5 +165,31 @@ describe("HRIMS product website interactive flows", () => {
       }),
     );
     expect(await screen.findByText("Benefits Settlement")).toBeInTheDocument();
+  });
+
+  it("renders all 7 blogs with editorial cover images, filters categories, and renders the footer", async () => {
+    render(
+      <>
+        <BlogsExplorer />
+        <SiteFooter />
+      </>,
+    );
+
+    expect(screen.getByText("Showing 7 articles")).toBeInTheDocument();
+    expect(
+      screen.getByAltText(
+        "Editorial 3D architectural illustration of regional satellite offices connected by glowing data arcs to one headquarters hub",
+      ),
+    ).toHaveAttribute("src", expect.stringContaining("live-monitoring.jpg"));
+
+    fireEvent.click(screen.getByRole("button", { name: "Governance" }));
+    expect(await screen.findByText("Showing 2 articles")).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("link", { name: "Schedule a Demo" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "About gCODE Technologies" }),
+    ).toBeInTheDocument();
   });
 });

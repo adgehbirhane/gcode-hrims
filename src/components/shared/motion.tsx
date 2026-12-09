@@ -1,14 +1,7 @@
 "use client";
 
-import {
-  MotionConfig,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type Variants,
-} from "framer-motion";
-import * as React from "react";
+import { MotionConfig, motion, type Variants } from "framer-motion";
+import type * as React from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -184,32 +177,13 @@ interface ScrollSectionBandProps {
 }
 
 /**
- * Wraps page sections with a scroll-linked divider sweep and subtle
- * elevation transition so section boundaries are clearly felt on scroll.
+ * Structural band wrapper around page sections. Keeps zero vertical/opacity
+ * offset on full-bleed sections so curved section transitions never detach
+ * or expose a horizontal seam during scroll.
  */
 export function ScrollSectionBand({
   children,
   className,
 }: ScrollSectionBandProps) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 92%", "start 48%"],
-  });
-  const bandY = useTransform(scrollYProgress, [0, 1], [18, 0]);
-  const bandOpacity = useTransform(scrollYProgress, [0, 0.7], [0.88, 1]);
-
-  return (
-    <div ref={ref} className={cn("relative", className)}>
-      <motion.div
-        style={{
-          y: shouldReduceMotion ? 0 : bandY,
-          opacity: shouldReduceMotion ? 1 : bandOpacity,
-        }}
-      >
-        {children}
-      </motion.div>
-    </div>
-  );
+  return <div className={cn("relative", className)}>{children}</div>;
 }

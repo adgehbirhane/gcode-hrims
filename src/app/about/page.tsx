@@ -1,3 +1,9 @@
+import {
+  Building2Icon,
+  CalendarIcon,
+  MapPinIcon,
+  ShieldCheckIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 
@@ -9,75 +15,119 @@ import {
   StaggerGrid,
   StaggerItem,
 } from "@/components/shared/motion";
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { PageBanner } from "@/components/shared/page-banner";
+import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 
-import { COMPANY_PILLARS, IMPLEMENTATION_PHASES } from "@/data/company";
+import { COMPANY_PILLARS } from "@/data/company";
 
 export const metadata: Metadata = {
   title: "Our Story | About gCODE Technologies",
   description:
-    "Learn about gCODE Technologies, our story, principles, and 4-phase methodology for deploying gCODE HRIMS.",
+    "Learn about gCODE Technologies, our mission, local offices, and institutional software engineering principles.",
 };
 
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-surface-container pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal immediate className="mx-auto max-w-2xl space-y-3 text-center">
-            <Badge variant="gold">
-              About <span className="normal-case">gCODE</span> Technologies
-            </Badge>
-            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-              Our Story
-            </h1>
-            <p className="text-base text-muted-foreground leading-relaxed">
-              Building transparent, localized, and audit-ready workforce
-              infrastructure for civil service and enterprise institutions.
-            </p>
-          </Reveal>
+      <PageBanner
+        eyebrow={
+          <>
+            About <span className="normal-case">gCODE</span> Technologies
+          </>
+        }
+        title="Our Story"
+        description="An Ethiopian software engineering company building dependable, transparent digital infrastructure for public and enterprise institutions."
+      />
 
-          <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:items-center">
+      <section className="bg-surface py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <Reveal
               immediate
               direction="right"
               delay={0.08}
-              className="lg:col-span-6"
+              className="lg:col-span-5"
             >
-              <div className="relative aspect-[3/2] w-full overflow-hidden border border-border bg-[#030359] shadow-[var(--elevation-3)]">
-                <Image
-                  src="/images/announcement-org.svg"
-                  alt="gCODE HRIMS organizational hierarchy and workforce directory"
-                  fill
-                  priority
-                  className="object-contain"
-                />
-              </div>
+              <Card className="border-t-4 border-t-[#030359] p-7 sm:p-8 dark:border-t-[#f27c22]">
+                <div className="border-b border-border pb-6">
+                  <Image
+                    src="/logo.png"
+                    alt="gCODE Technologies"
+                    width={176}
+                    height={88}
+                    priority
+                    className="h-14 w-auto object-contain dark:hidden"
+                  />
+                  <Image
+                    src="/logo-light.png"
+                    alt="gCODE Technologies"
+                    width={176}
+                    height={88}
+                    priority
+                    className="hidden h-14 w-auto object-contain dark:block"
+                  />
+                  <p className="mt-3 text-xs font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">
+                    Software Engineering &amp; Enterprise Systems
+                  </p>
+                </div>
+
+                <ul className="mt-6 space-y-3.5 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-3">
+                    <MapPinIcon className="mt-0.5 size-4 shrink-0 text-[#d15f0c] dark:text-[#f27c22]" />
+                    <span>
+                      Offices in{" "}
+                      <strong className="text-foreground">Addis Ababa</strong>{" "}
+                      &amp;{" "}
+                      <strong className="text-foreground">Debre Birhan</strong>,
+                      Ethiopia
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Building2Icon className="mt-0.5 size-4 shrink-0 text-[#d15f0c] dark:text-[#f27c22]" />
+                    <span>
+                      Serving ministries, public universities, diocesan offices,
+                      and multi-branch organizations
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CalendarIcon className="mt-0.5 size-4 shrink-0 text-[#d15f0c] dark:text-[#f27c22]" />
+                    <span>
+                      Dedicated in-country engineering, migration &amp; support
+                      specialists
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-[#d15f0c] dark:text-[#f27c22]" />
+                    <span>
+                      Engineered for data sovereignty, auditability &amp;
+                      long-term institutional reliability
+                    </span>
+                  </li>
+                </ul>
+              </Card>
             </Reveal>
 
             <Reveal
               immediate
               direction="left"
               delay={0.14}
-              className="space-y-4 lg:col-span-6"
+              className="space-y-4 lg:col-span-7"
             >
-              <h2 className="text-3xl font-bold tracking-tight text-[#030359] dark:text-white">
+              <h2 className="text-3xl font-bold tracking-tight text-foreground">
                 Built for civil service &amp; enterprise institutions.
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed">
-                gCODE Technologies created gCODE HRIMS with a clear mission: to
-                free HR officers, finance teams, and institutional leaders from
-                fragmented spreadsheets and paper bottlenecks. We empower public
-                ministries, universities, regional administrations, and growing
-                enterprises to simplify complex personnel processes so teams can
-                focus on supporting their people.
+                gCODE Technologies was founded with a straightforward
+                conviction: public institutions and growing organizations
+                deserve enterprise software crafted around their actual
+                regulations, languages, and operational realities—not adapted
+                foreign templates.
+              </p>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                Our engineers, implementation specialists, and trainers partner
+                closely with HR directors, finance officers, and IT leaders to
+                replace manual spreadsheets and fragmented paper files with
+                dependable, accountable digital workflows.
               </p>
             </Reveal>
           </div>
@@ -85,126 +135,44 @@ export default function AboutPage() {
       </section>
 
       <ScrollSectionBand>
-        <section className="bg-background py-16 lg:py-20">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
-            <Reveal
-              direction="right"
-              className="order-2 space-y-4 lg:order-1 lg:col-span-6"
-            >
-              <h2 className="text-3xl font-bold tracking-tight text-foreground">
-                Accurate records power accountable teams.
-              </h2>
-              <p className="text-base text-muted-foreground leading-relaxed">
-                Every public service mandate and organizational milestone
-                depends on an engaged, well-supported workforce. Accountability,
-                retention, and timely service delivery start with accurate
-                records and transparent workflows.
-              </p>
-              <p className="text-base text-muted-foreground leading-relaxed">
-                With gCODE HRIMS, HR professionals and department leaders spend
-                less time reconciling attendance logs or chasing signatures—and
-                more time building capable, motivated teams.
-              </p>
-            </Reveal>
-
-            <Reveal
-              direction="left"
-              delay={0.08}
-              className="order-1 lg:order-2 lg:col-span-6"
-            >
-              <div className="relative aspect-[2/1] w-full overflow-hidden border border-border bg-white shadow-brand-edge">
-                <Image
-                  src="/images/hero-desktop-dashboard.png"
-                  alt="gCODE HRIMS personnel records and staff profiles"
-                  fill
-                  className="object-contain"
-                />
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      </ScrollSectionBand>
-
-      <ScrollSectionBand>
-        <section className="bg-surface-container py-16 lg:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-              <Reveal direction="right" className="space-y-4 lg:col-span-5">
-                <h2 className="text-3xl font-bold tracking-tight text-foreground">
-                  Engineering standards that endure.
-                </h2>
-                <p className="text-base text-muted-foreground leading-relaxed">
-                  Our engineering and service values inform everything we build
-                  at gCODE Technologies—setting the standard for reliability,
-                  security, local relevance, and long-term partnership with
-                  every institution we serve.
-                </p>
-              </Reveal>
-
-              <Reveal direction="left" delay={0.08} className="lg:col-span-7">
-                <div className="relative aspect-[2/1] w-full overflow-hidden border border-border bg-white shadow-[var(--elevation-3)]">
-                  <Image
-                    src="/images/hero-desktop-employee-profile.png"
-                    alt="gCODE HRIMS institutional command center"
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-              </Reveal>
-            </div>
-
-            <StaggerGrid className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {COMPANY_PILLARS.map((pillar) => (
-                <StaggerItem key={pillar.id} interactive>
-                  <Card className="h-full border-t-4 border-t-[#030359] dark:border-t-[#f27c22]">
-                    <CardHeader>
-                      <div className="flex size-11 items-center justify-center bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#fdba74]">
-                        <ModuleIcon name={pillar.iconName} className="size-5" />
-                      </div>
-                      <CardTitle className="pt-2 text-lg">
-                        {pillar.title}
-                      </CardTitle>
-                      <CardDescription>{pillar.description}</CardDescription>
-                    </CardHeader>
-                  </Card>
-                </StaggerItem>
-              ))}
-            </StaggerGrid>
-          </div>
-        </section>
-      </ScrollSectionBand>
-
-      <ScrollSectionBand>
-        <section id="methodology" className="bg-background py-16">
+        <section className="bg-surface-container py-16 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="mx-auto max-w-2xl space-y-3 text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">
-                Rollout Methodology
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">
+                Our Principles
               </p>
-              <h2 className="text-3xl font-bold tracking-tight text-foreground">
-                A Structured 4-Phase Institutional Onboarding Path
+              <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                How we work and build
               </h2>
-              <p className="text-base text-muted-foreground leading-relaxed">
-                From organizational mapping and records verification to workflow
-                alignment and hands-on team training.
+              <p className="text-sm text-muted-foreground leading-relaxed sm:text-base">
+                Our engineering and service standards guide every institutional
+                engagement from first discovery to ongoing support.
               </p>
             </Reveal>
 
-            <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {IMPLEMENTATION_PHASES.map((item) => (
-                <StaggerItem key={item.phase} interactive>
-                  <Card className="h-full border-t-4 border-t-[#f27c22]">
-                    <CardHeader>
-                      <p className="text-2xl font-bold text-[#d15f0c] dark:text-[#fdba74]">
-                        {item.phase}
-                      </p>
-                      <CardTitle className="mt-1 text-lg">
-                        {item.title}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="text-sm text-muted-foreground leading-relaxed">
-                      {item.description}
-                    </CardContent>
+            <StaggerGrid className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {COMPANY_PILLARS.map((pillar, index) => (
+                <StaggerItem key={pillar.id} interactive>
+                  <Card className="flex h-full flex-col justify-between p-6 transition-colors hover:border-[#030359]/45 dark:hover:border-[#f27c22]/50">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex size-11 items-center justify-center bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#fdba74]">
+                          <ModuleIcon
+                            name={pillar.iconName}
+                            className="size-5"
+                          />
+                        </div>
+                        <span className="font-mono text-xs font-semibold text-muted-foreground">
+                          0{index + 1}
+                        </span>
+                      </div>
+                      <div className="space-y-2">
+                        <CardTitle className="text-foreground">
+                          {pillar.title}
+                        </CardTitle>
+                        <CardDescription>{pillar.description}</CardDescription>
+                      </div>
+                    </div>
                   </Card>
                 </StaggerItem>
               ))}
@@ -214,7 +182,7 @@ export default function AboutPage() {
       </ScrollSectionBand>
 
       <ScrollSectionBand>
-        <CtaBanner topFillClassName="fill-background" />
+        <CtaBanner />
       </ScrollSectionBand>
     </>
   );

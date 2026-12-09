@@ -103,20 +103,15 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       <ScrollSectionBand>
         <article className="bg-surface py-12 lg:py-16">
           <div className="mx-auto max-w-4xl space-y-10 px-4 sm:px-6 lg:px-8">
-            <Reveal>
-              <div
-                className={
-                  post.imageSrc.includes("announcement-")
-                    ? "relative aspect-[3/2] w-full overflow-hidden border border-border bg-[#11012b] shadow-[var(--elevation-3)]"
-                    : "relative aspect-[4/3] w-full overflow-hidden border border-border bg-[#f7f4ff] shadow-[var(--elevation-3)] dark:bg-[#16082f]"
-                }
-              >
+            <Reveal immediate>
+              <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-surface-container shadow-[var(--elevation-2)]">
                 <Image
-                  src={post.imageSrc}
-                  alt={post.imageAlt}
+                  src={post.coverImage}
+                  alt={post.coverAlt}
                   fill
-                  className="object-contain p-2"
                   priority
+                  sizes="(max-width: 896px) 100vw, 896px"
+                  className="object-cover"
                 />
               </div>
             </Reveal>
@@ -180,17 +175,17 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     <StaggerItem key={related.slug} interactive>
                       <Link
                         href={`/blogs/${related.slug}`}
-                        className="group flex h-full flex-col justify-between border border-border bg-card p-5 transition-colors hover:border-primary/45"
+                        className="group flex h-full flex-col justify-between border border-border bg-card p-5 transition-colors hover:border-[#030359]/45 dark:hover:border-[#f27c22]/50"
                       >
                         <div className="space-y-2">
                           <Badge variant="gold">{related.category}</Badge>
-                          <h3 className="text-base font-bold leading-snug text-foreground group-hover:text-primary">
+                          <h3 className="text-base font-bold leading-snug text-foreground group-hover:text-[#030359] dark:group-hover:text-[#fdba74]">
                             {related.title}
                           </h3>
                         </div>
-                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#030359] dark:text-blue-200">
                           <span>Read Article</span>
-                          <ArrowRightIcon className="size-3.5 text-secondary transition-transform group-hover:translate-x-0.5" />
+                          <ArrowRightIcon className="size-3.5 text-[#f27c22] transition-transform group-hover:translate-x-0.5" />
                         </span>
                       </Link>
                     </StaggerItem>

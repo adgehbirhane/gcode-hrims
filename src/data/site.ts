@@ -1,4 +1,3 @@
-import { PLATFORM_MODULES } from "@/data/modules";
 import type { TopNavItem } from "@/types/hrims";
 
 export const SITE_CONFIG = {
@@ -57,25 +56,46 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
 
 export const FOOTER_COLUMNS = [
   {
-    title: "Modules",
-    links: PLATFORM_MODULES.map((mod) => ({
-      label: mod.title,
-      href: `/#${mod.id}`,
-    })),
+    title: "Platform",
+    links: [
+      { label: "Overview", href: "/" },
+      { label: "Employee Lifecycle", href: "/#lifecycle-workflow" },
+      { label: "Platform Capabilities", href: "/#capabilities" },
+      { label: "Onboarding Path", href: "/#methodology" },
+    ],
+  },
+  {
+    title: "Plans & Support",
+    links: [
+      { label: "Pricing & Plans", href: "/pricing" },
+      { label: "Frequently Asked Questions", href: "/#faq" },
+      { label: "Schedule a Demo", href: "/contact" },
+    ],
+  },
+  {
+    title: "Insights",
+    links: [
+      { label: "All Articles", href: "/blogs" },
+      {
+        label: "Workforce Productivity",
+        href: "/blogs/how-hrims-improves-organizational-productivity",
+      },
+      {
+        label: "Live Branch Monitoring",
+        href: "/blogs/centralized-live-monitoring-for-dispersed-teams",
+      },
+      {
+        label: "Dual Calendar Localization",
+        href: "/blogs/dual-calendar-and-localization-in-hrims",
+      },
+    ],
   },
   {
     title: "Company",
     links: [
-      { label: "About Us", href: "/about" },
+      { label: "About gCODE Technologies", href: "/about" },
+      { label: "Our Principles", href: "/about#principles" },
       { label: "Contact Us", href: "/contact" },
-    ],
-  },
-  {
-    title: "Explore",
-    links: [
-      { label: "Pricing & Plans", href: "/pricing" },
-      { label: "Blogs & Insights", href: "/blogs" },
-      { label: "Frequently Asked Questions", href: "/#faq" },
     ],
   },
 ] as const;

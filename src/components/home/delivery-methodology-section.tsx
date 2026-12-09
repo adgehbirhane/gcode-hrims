@@ -12,33 +12,43 @@ import { SectionCurve } from "@/components/shared/section-curve";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-import { ROLE_VOICE_CARDS } from "@/data/modules";
+import { IMPLEMENTATION_PHASES } from "@/data/company";
 import { cn } from "@/lib/utils";
+import type { IconName } from "@/types/hrims";
 
-export function RolesCarouselSection() {
+const PHASE_ICONS: Record<string, IconName> = {
+  "01": "Network",
+  "02": "FileCheck",
+  "03": "ScanFace",
+  "04": "Award",
+};
+
+export function DeliveryMethodologySection() {
   const { openDemoModal } = useDemoModal();
   const [activeIndex, setActiveIndex] = useState(0);
 
   function stepSlide(delta: -1 | 1) {
     setActiveIndex(
       (prev) =>
-        (prev + delta + ROLE_VOICE_CARDS.length) % ROLE_VOICE_CARDS.length,
+        (prev + delta + IMPLEMENTATION_PHASES.length) %
+        IMPLEMENTATION_PHASES.length,
     );
   }
 
-  const activeCard = ROLE_VOICE_CARDS[activeIndex];
+  const activePhase = IMPLEMENTATION_PHASES[activeIndex];
+  const activeIcon = PHASE_ICONS[activePhase.phase] ?? "CheckCircle2";
 
   return (
-    <section id="roles" className="bg-[#030359] text-white">
-      <SectionCurve fillClassName="fill-[#020236]" flip />
+    <section id="methodology" className="bg-[#030359] text-white">
+      <SectionCurve fillClassName="fill-surface" flip />
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <Reveal className="space-y-2 text-center">
           <p className="text-[11px] font-bold uppercase tracking-widest text-[#f27c22]">
-            Built for Every Stakeholder
+            Delivery Methodology
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            How every institutional team works with gCODE HRIMS
+            A Structured 4-Phase Onboarding Path
           </h2>
         </Reveal>
 
@@ -49,14 +59,14 @@ export function RolesCarouselSection() {
                 <ShieldCheckIcon className="size-6" />
               </div>
               <p className="text-xs font-bold uppercase tracking-widest text-[#f27c22]">
-                Institutional Readiness
+                Institutional Rollout
               </p>
               <h3 className="text-2xl font-bold text-white">
-                4 Core Teams. 1 Unified Platform.
+                4 Phases. 1 Guided Rollout.
               </h3>
               <p className="text-sm text-blue-100 leading-relaxed">
-                Explore how gCODE HRIMS supports HR directors, finance officers,
-                department supervisors, and IT administrators every day.
+                From organizational mapping and records verification to workflow
+                alignment and hands-on team training.
               </p>
             </div>
 
@@ -65,7 +75,7 @@ export function RolesCarouselSection() {
                 type="button"
                 variant="outline"
                 size="icon"
-                aria-label="Previous role"
+                aria-label="Previous phase"
                 onClick={() => stepSlide(-1)}
                 className="border-white/30 bg-white/10 text-white hover:bg-white/20"
               >
@@ -75,18 +85,18 @@ export function RolesCarouselSection() {
                 type="button"
                 variant="outline"
                 size="icon"
-                aria-label="Next role"
+                aria-label="Next phase"
                 onClick={() => stepSlide(1)}
                 className="border-white/30 bg-white/10 text-white hover:bg-white/20"
               >
                 <ArrowRightIcon className="size-4" />
               </Button>
               <div className="ml-2 flex items-center gap-1.5">
-                {ROLE_VOICE_CARDS.map((card, idx) => (
+                {IMPLEMENTATION_PHASES.map((phase, idx) => (
                   <button
-                    key={card.id}
+                    key={phase.phase}
                     type="button"
-                    aria-label={`View ${card.role}`}
+                    aria-label={`View Phase ${phase.phase}: ${phase.title}`}
                     aria-pressed={idx === activeIndex}
                     onClick={() => setActiveIndex(idx)}
                     className={cn(
@@ -99,7 +109,7 @@ export function RolesCarouselSection() {
                 ))}
               </div>
               <span className="ml-auto font-mono text-xs text-blue-200">
-                0{activeIndex + 1} / 0{ROLE_VOICE_CARDS.length}
+                0{activeIndex + 1} / 0{IMPLEMENTATION_PHASES.length}
               </span>
             </div>
           </div>
@@ -110,18 +120,18 @@ export function RolesCarouselSection() {
           >
             <div
               role="tablist"
-              aria-label="Team roles"
+              aria-label="Onboarding phases"
               onKeyDown={(e) => {
                 if (e.key === "ArrowLeft") stepSlide(-1);
                 if (e.key === "ArrowRight") stepSlide(1);
               }}
               className="flex flex-wrap gap-2 border-b border-border pb-4"
             >
-              {ROLE_VOICE_CARDS.map((card, idx) => {
+              {IMPLEMENTATION_PHASES.map((phase, idx) => {
                 const isActive = idx === activeIndex;
                 return (
                   <button
-                    key={card.id}
+                    key={phase.phase}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
@@ -136,18 +146,20 @@ export function RolesCarouselSection() {
                     {isActive ? (
                       <>
                         <motion.span
-                          layoutId="roles-active-tab-bg"
+                          layoutId="methodology-active-tab-bg"
                           transition={{ duration: 0.25, ease: EASE_ORGANIC }}
                           className="absolute inset-0 bg-[#030359]/[0.08] dark:bg-blue-400/18"
                         />
                         <motion.span
-                          layoutId="roles-active-tab-line"
+                          layoutId="methodology-active-tab-line"
                           transition={{ duration: 0.25, ease: EASE_ORGANIC }}
                           className="absolute inset-x-0 bottom-0 h-[2px] bg-[#f27c22]"
                         />
                       </>
                     ) : null}
-                    <span className="relative z-10">{card.role}</span>
+                    <span className="relative z-10">
+                      {phase.phase} · {phase.title}
+                    </span>
                   </button>
                 );
               })}
@@ -155,27 +167,28 @@ export function RolesCarouselSection() {
 
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeCard.id}
+                key={activePhase.phase}
                 initial={{ opacity: 0, x: 10 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -10 }}
                 transition={{ duration: 0.2, ease: EASE_ORGANIC }}
                 className="my-6 space-y-5"
               >
-                <Badge variant="gold">{activeCard.outcome}</Badge>
+                <Badge variant="gold">Phase {activePhase.phase}</Badge>
                 <p className="text-lg font-medium text-foreground leading-relaxed sm:text-xl">
-                  {activeCard.quote}
+                  {activePhase.description}
                 </p>
                 <div className="flex items-center gap-3 pt-2">
                   <div className="flex size-10 items-center justify-center bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#fdba74]">
-                    <ModuleIcon name={activeCard.iconName} className="size-5" />
+                    <ModuleIcon name={activeIcon} className="size-5" />
                   </div>
                   <div>
                     <p className="text-sm font-bold text-foreground">
-                      {activeCard.role}
+                      {activePhase.title}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {activeCard.department}
+                      Phase {activePhase.phase} of 0
+                      {IMPLEMENTATION_PHASES.length} · Onboarding Milestone
                     </p>
                   </div>
                 </div>
@@ -185,7 +198,7 @@ export function RolesCarouselSection() {
             <div className="flex flex-wrap items-center gap-3 border-t border-border pt-5">
               <Button
                 type="button"
-                onClick={() => openDemoModal([activeCard.role])}
+                onClick={() => openDemoModal([activePhase.title])}
               >
                 Request a Demo
                 <ArrowRightIcon className="size-4" />
