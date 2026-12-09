@@ -58,7 +58,7 @@ export function HeroDeviceShowcase() {
   return (
     <div
       ref={stageRef}
-      className="relative mx-auto w-full max-w-[780px] select-none pt-1 pb-6 sm:pb-16 lg:pb-16"
+      className="relative mx-auto w-full max-w-[780px] select-none pt-1 pb-12 sm:pb-16 lg:pb-16"
     >
       {/* Flowing SVG technical contour lines behind multi-device composition */}
       <svg
@@ -104,7 +104,7 @@ export function HeroDeviceShowcase() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.55, delay: 0.08, ease: EASE_ORGANIC }}
         style={shouldReduceMotion ? undefined : { x: laptopX, y: laptopY }}
-        className="relative z-10 w-full sm:ml-[7%] sm:w-[86%]"
+        className="relative z-10 mx-auto w-[92%] sm:ml-[7%] sm:w-[86%]"
       >
         <div className="border-[6px] border-slate-900 bg-slate-900 shadow-[0_28px_70px_-18px_rgba(3,3,89,0.28)] dark:border-slate-800 dark:shadow-[0_28px_70px_-15px_rgba(1,1,36,0.72)] sm:border-[10px]">
           <div className="mx-auto mb-1 flex h-2 w-14 items-center justify-center bg-slate-950">
@@ -150,7 +150,7 @@ export function HeroDeviceShowcase() {
                 rotateY: 8,
               }
         }
-        className="relative z-20 mt-4 hidden sm:mt-0 sm:block sm:absolute sm:-bottom-4 sm:left-0 sm:w-[35%] lg:w-[34%]"
+        className="absolute bottom-0 left-0 z-20 w-[44%] sm:-bottom-4 sm:w-[35%] lg:w-[34%]"
       >
         <div className="relative flex items-end">
           <div className="w-full border-[5px] border-slate-900 bg-slate-900 shadow-[0_24px_50px_-12px_rgba(3,3,89,0.3)] dark:border-slate-800 dark:shadow-[0_24px_50px_-10px_rgba(1,1,36,0.78)]">
@@ -180,7 +180,7 @@ export function HeroDeviceShowcase() {
         whileHover={shouldReduceMotion ? undefined : { y: -8, scale: 1.02 }}
         transition={{ duration: 0.65, delay: 0.34, ease: EASE_ORGANIC }}
         style={shouldReduceMotion ? undefined : { x: phoneX, y: phoneY }}
-        className="relative z-30 ml-auto -mt-12 mr-2 w-[36%] sm:mr-0 sm:mt-0 sm:absolute sm:-bottom-4 sm:right-0 sm:w-[19%]"
+        className="absolute right-0 bottom-0 z-30 w-[23%] sm:-bottom-4 sm:w-[19%]"
       >
         <motion.div
           animate={shouldReduceMotion ? undefined : { y: [0, -5, 0] }}
