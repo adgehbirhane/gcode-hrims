@@ -137,3 +137,17 @@ export interface LifecycleStage {
   items: string[];
   analyticsFocus: string;
 }
+
+export interface CustomerTestimonial {
+  id: string;
+  name: string;
+  category: string;
+  logoSrc: string;
+  logoAlt: string;
+  websiteUrl: string;
+  websiteLabel: string;
+  quote: string;
+  attribution: string;
+  impactMetric: string;
+  summary: string;
+}

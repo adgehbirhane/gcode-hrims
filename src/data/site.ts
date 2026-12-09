@@ -1,4 +1,8 @@
-import type { TopNavItem } from "@/types/hrims";
+import type { CustomerTestimonial, TopNavItem } from "@/types/hrims";
+
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://hrims.gcodetechnologies.com";
 
 export const SITE_CONFIG = {
   brandName: "gCODE HRIMS",
@@ -14,6 +18,39 @@ export const SITE_CONFIG = {
   telegramUrl: "https://t.me/gcodetechnologies",
   linkedinUrl: "https://et.linkedin.com/company/gcode-technologies-2024",
 } as const;
+
+export const TRUSTED_CUSTOMERS: CustomerTestimonial[] = [
+  {
+    id: "dbu",
+    name: "Debre Birhan University",
+    category: "Public Higher Education",
+    logoSrc: "/images/customers/dbu-logo.png",
+    logoAlt: "Debre Birhan University logo",
+    websiteUrl: "https://www.dbu.edu.et/",
+    websiteLabel: "dbu.edu.et",
+    quote:
+      "Unifying academic and administrative staff records with biometric shift tracking eliminated month-end payroll delays across all campuses.",
+    attribution: "Human Resource & Payroll Directorate",
+    impactMetric: "Multi-Campus HR & Payroll",
+    summary:
+      "Deployed gCODE HRIMS across academic and administrative divisions to unify personnel dossiers, biometric shift tracking, and automated payroll workflows across campuses.",
+  },
+  {
+    id: "abukelemsis",
+    name: "North Shoa Diocese",
+    category: "Diocesan Administration",
+    logoSrc: "/images/customers/abukelemsis-logo.png",
+    logoAlt: "North Shoa Diocese logo",
+    websiteUrl: "https://northshoadiocese.com/",
+    websiteLabel: "northshoadiocese.com",
+    quote:
+      "Centralized personnel records and structured leave and transfer approvals gave every parish office consistent, transparent HR oversight.",
+    attribution: "Diocesan Administration & Finance Office",
+    impactMetric: "Multi-Tier Parish Approvals",
+    summary:
+      "Adopted gCODE HRIMS to centralize multi-tier staff records, leave requests, hierarchical approvals, and monthly payroll coordination across parish offices.",
+  },
+];
 
 export const TOP_NAV_ITEMS: TopNavItem[] = [
   {

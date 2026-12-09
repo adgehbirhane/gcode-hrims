@@ -77,7 +77,7 @@ export function DeliveryMethodologySection() {
                 size="icon"
                 aria-label="Previous phase"
                 onClick={() => stepSlide(-1)}
-                className="border-white/30 bg-white/10 text-white hover:bg-white/20"
+                className="border-white/30 bg-white/10 text-white hover:border-white/50 hover:bg-white/20 hover:text-white"
               >
                 <ArrowLeftIcon className="size-4" />
               </Button>
@@ -87,7 +87,7 @@ export function DeliveryMethodologySection() {
                 size="icon"
                 aria-label="Next phase"
                 onClick={() => stepSlide(1)}
-                className="border-white/30 bg-white/10 text-white hover:bg-white/20"
+                className="border-white/30 bg-white/10 text-white hover:border-white/50 hover:bg-white/20 hover:text-white"
               >
                 <ArrowRightIcon className="size-4" />
               </Button>

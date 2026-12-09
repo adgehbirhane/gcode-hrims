@@ -7,7 +7,6 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
-  useTransform,
 } from "framer-motion";
 import {
   ArchiveIcon,
@@ -32,13 +31,12 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 import { LIFECYCLE_STAGES } from "@/data/lifecycle";
 import { cn } from "@/lib/utils";
-import type { LifecycleIconName } from "@/types/hrims";
+import type { LifecycleIconName, LifecycleStage } from "@/types/hrims";
 
 const LIFECYCLE_ICON_MAP: Record<LifecycleIconName, LucideIcon> = {
   UserPlus: UserPlusIcon,
@@ -68,14 +66,167 @@ function StageIcon({
   return <Icon aria-hidden="true" className={className} />;
 }
 
+function formatStep(step: number): string {
+  return String(step).padStart(2, "0");
+}
+
+function isEditableTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  return (
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    target.isContentEditable ||
+    Boolean(target.closest("[role='dialog']"))
+  );
+}
+
+function StageCardBody({
+  stage,
+  prevStage,
+  nextStage,
+  isCenter,
+  shouldReduceMotion,
+}: {
+  stage: LifecycleStage;
+  prevStage: LifecycleStage | null;
+  nextStage: LifecycleStage | null;
+  isCenter: boolean;
+  shouldReduceMotion: boolean | null;
+}) {
+  return (
+    <div className="relative p-5 sm:p-7 lg:p-8">
+      {/* Subtle Architectural Background Numeral (opacity transition keeps DOM stable) */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute right-6 bottom-16 hidden select-none font-mono text-[6.5rem] font-black leading-none tracking-tighter text-[#030359]/[0.04] transition-opacity duration-300 lg:block dark:text-white/[0.035]",
+          isCenter ? "opacity-100" : "opacity-0",
+        )}
+      >
+        {formatStep(stage.step)}
+      </span>
+
+      {/* Card Header Metadata */}
+      <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="flex size-9 items-center justify-center bg-[#030359] font-mono text-sm font-bold text-[#f27c22] dark:bg-[#f27c22] dark:text-[#030359]">
+            {formatStep(stage.step)}
+          </span>
+          <Badge variant="gold">
+            Stage {formatStep(stage.step)} · {stage.phase}
+          </Badge>
+        </div>
+        <span className="inline-flex items-center gap-1.5 bg-surface-container-low px-2.5 py-1 text-xs font-semibold text-[#030359] dark:bg-blue-400/10 dark:text-blue-200">
+          <BarChart3Icon
+            aria-hidden="true"
+            className="size-3.5 text-[#f27c22]"
+          />
+          <span>{stage.analyticsFocus}</span>
+        </span>
+      </div>
+
+      {/* Main 3D Elevated Stage Content */}
+      <div
+        style={{
+          transform: shouldReduceMotion
+            ? "none"
+            : isCenter
+              ? "translateZ(20px)"
+              : "translateZ(0px)",
+          transition: "transform 360ms cubic-bezier(0.22, 1, 0.36, 1)",
+        }}
+        className="relative mt-5 grid gap-5 md:min-h-[212px] md:grid-cols-12 md:items-start lg:gap-7"
+      >
+        {/* Left: Stage Identity & Narrative */}
+        <div className="space-y-4 md:col-span-5">
+          <div className="flex items-start gap-3.5">
+            <div className="flex size-12 shrink-0 items-center justify-center border border-[#f27c22]/35 bg-transparent text-[#030359] dark:border-[#f27c22]/45 dark:text-[#f27c22]">
+              <StageIcon name={stage.iconName} className="size-6" />
+            </div>
+            <div className="space-y-1">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#d15f0c] dark:text-[#fdba74]">
+                Step {formatStep(stage.step)} of {LIFECYCLE_STAGES.length}
+              </p>
+              <h3 className="text-xl font-bold leading-tight tracking-tight text-foreground sm:text-2xl">
+                {stage.title}
+              </h3>
+            </div>
+          </div>
+
+          <p className="text-sm text-muted-foreground leading-relaxed sm:text-[15px]">
+            {stage.summary}
+          </p>
+        </div>
+
+        {/* Right: Structured Workflow Modules Grid */}
+        <div className="border-t border-border pt-4 md:col-span-7 md:border-t-0 md:border-l md:pt-0 md:pl-7">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#030359] dark:text-[#fdba74]">
+            Core Stage Capabilities
+          </p>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {stage.items.map((item) => (
+              <li
+                key={item}
+                className="flex items-center gap-2.5 border border-border/80 bg-surface-container-low/75 px-3 py-2 text-xs font-medium text-foreground sm:text-[13px]"
+              >
+                <CheckCircle2Icon
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-[#f27c22]"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Footer: Connected Flow Progression */}
+      <div className="relative mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          {prevStage ? (
+            <span className="hidden items-center gap-1.5 sm:inline-flex">
+              <span className="opacity-70">{prevStage.title}</span>
+              <ArrowRightIcon
+                aria-hidden="true"
+                className="size-3 text-[#f27c22]"
+              />
+            </span>
+          ) : null}
+          <span className="font-semibold text-[#030359] dark:text-[#fdba74]">
+            {stage.title}
+          </span>
+          {nextStage ? (
+            <span className="inline-flex items-center gap-1.5">
+              <ArrowRightIcon
+                aria-hidden="true"
+                className="size-3 text-[#f27c22]"
+              />
+              <span>{nextStage.title}</span>
+            </span>
+          ) : null}
+        </div>
+
+        <span className="font-mono text-[11px] font-semibold text-muted-foreground">
+          {formatStep(stage.step)} / {LIFECYCLE_STAGES.length}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export function LifecycleWorkflowSection() {
-  const { openDemoModal } = useDemoModal();
   const shouldReduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const deckRef = useRef<HTMLDivElement>(null);
+  const touchStartXRef = useRef<number | null>(null);
+  const programmaticScrollUntilRef = useRef<number>(0);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDesktop, setIsDesktop] = useState(false);
+  const activeIndexRef = useRef(0);
+  activeIndexRef.current = activeIndex;
 
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
@@ -91,26 +242,19 @@ export function LifecycleWorkflowSection() {
     offset: ["start start", "end end"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 160,
-    damping: 26,
-    mass: 0.4,
-  });
-
-  const railWidth = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
-
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (!isDesktop) return;
+    if (Date.now() < programmaticScrollUntilRef.current) return;
+
     const clamped = Math.min(0.9999, Math.max(0, latest));
     const nextIndex = Math.floor(clamped * LIFECYCLE_STAGES.length);
     setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
   });
 
-  // Mouse-driven 3D micro-tilt for the active stage card
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
-  const smoothTiltX = useSpring(tiltX, { stiffness: 150, damping: 20 });
-  const smoothTiltY = useSpring(tiltY, { stiffness: 150, damping: 20 });
+  const smoothTiltX = useSpring(tiltX, { stiffness: 150, damping: 24 });
+  const smoothTiltY = useSpring(tiltY, { stiffness: 150, damping: 24 });
 
   useEffect(() => {
     const el = deckRef.current;
@@ -121,8 +265,8 @@ export function LifecycleWorkflowSection() {
       const rect = el.getBoundingClientRect();
       const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      tiltY.set(normX * 5.5);
-      tiltX.set(-normY * 4);
+      tiltY.set(normX * 4);
+      tiltX.set(-normY * 3);
     }
 
     function handleLeave() {
@@ -144,9 +288,11 @@ export function LifecycleWorkflowSection() {
         LIFECYCLE_STAGES.length - 1,
         Math.max(0, targetIdx),
       );
+      activeIndexRef.current = clamped;
       setActiveIndex(clamped);
 
       if (isDesktop && sectionRef.current) {
+        programmaticScrollUntilRef.current = Date.now() + 700;
         const rect = sectionRef.current.getBoundingClientRect();
         const sectionTop = window.scrollY + rect.top;
         const scrollableSpan = Math.max(
@@ -163,160 +309,126 @@ export function LifecycleWorkflowSection() {
     [isDesktop, shouldReduceMotion],
   );
 
+  useEffect(() => {
+    function handleWindowKeyDown(e: KeyboardEvent) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (isEditableTarget(e.target)) return;
+
+      const sectionEl = sectionRef.current;
+      if (!sectionEl) return;
+
+      const hasFocusWithin = sectionEl.contains(document.activeElement);
+      const rect = sectionEl.getBoundingClientRect();
+      const inView =
+        rect.height > 0 &&
+        rect.top < window.innerHeight * 0.68 &&
+        rect.bottom > window.innerHeight * 0.32;
+
+      if (!hasFocusWithin && !inView) return;
+
+      e.preventDefault();
+      goToStage(activeIndexRef.current + (e.key === "ArrowRight" ? 1 : -1));
+    }
+
+    window.addEventListener("keydown", handleWindowKeyDown);
+    return () => window.removeEventListener("keydown", handleWindowKeyDown);
+  }, [goToStage]);
+
   const activeStage = LIFECYCLE_STAGES[activeIndex];
-  const fallbackPercent = `${Math.round(((activeIndex + 1) / LIFECYCLE_STAGES.length) * 100)}%`;
 
   return (
     <section
       id="lifecycle-workflow"
       ref={sectionRef}
       aria-label="Employee Lifecycle Workflow from Recruitment to Exit"
-      className="relative border-y border-border/70 bg-background lg:h-[520vh]"
+      className="relative scroll-mt-20 border-y border-border/70 bg-background lg:h-[520vh]"
     >
-      <div className="relative flex flex-col justify-center overflow-hidden py-12 lg:sticky lg:top-0 lg:h-[100dvh] lg:py-0">
-        {/* Subtle architectural grid + ambient depth glow */}
+      <div className="relative flex flex-col overflow-x-clip py-6 sm:py-8 lg:sticky lg:top-0 lg:min-h-[100dvh] lg:pt-20 lg:pb-5">
+        {/* Subtle architectural grid + ambient depth */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-40 dark:opacity-25"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 size-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f27c22]/8 blur-[140px] dark:bg-[#f27c22]/10"
+          className="pointer-events-none absolute top-1/2 left-1/2 size-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f27c22]/8 blur-[150px] dark:bg-[#f27c22]/10"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 lg:pt-14">
-          {/* Slim Professional Lifecycle Nav Strip */}
-          <div className="mx-auto flex max-w-[920px] flex-col gap-2.5 border border-border/80 bg-card/85 px-4 py-2.5 backdrop-blur-md">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <h2 className="truncate text-xs font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">
-                  Employee Lifecycle
-                </h2>
-                <span
-                  aria-hidden="true"
-                  className="hidden text-border sm:inline"
-                >
-                  /
-                </span>
-                <span className="hidden truncate text-xs font-medium text-muted-foreground sm:inline">
-                  {activeStage.title}
-                </span>
-              </div>
-
-              <div className="flex shrink-0 items-center gap-2">
-                <span className="font-mono text-[11px] font-semibold text-muted-foreground">
-                  <span className="text-[#030359] dark:text-[#fdba74]">
-                    {String(activeStage.step).padStart(2, "0")}
-                  </span>
-                  {` / ${LIFECYCLE_STAGES.length}`}
-                </span>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  aria-label="Previous lifecycle stage"
-                  disabled={activeIndex === 0}
-                  onClick={() => goToStage(activeIndex - 1)}
-                  className="size-7"
-                >
-                  <ArrowLeftIcon className="size-3.5" />
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  aria-label="Next lifecycle stage"
-                  disabled={activeIndex === LIFECYCLE_STAGES.length - 1}
-                  onClick={() => goToStage(activeIndex + 1)}
-                  className="size-7"
-                >
-                  <ArrowRightIcon className="size-3.5" />
-                </Button>
-              </div>
-            </div>
-
-            {/* Slim Segmented Progress & Step Dots */}
-            <div className="space-y-1.5">
-              <div className="relative h-0.5 w-full overflow-hidden bg-border">
-                {isDesktop && !shouldReduceMotion ? (
-                  <motion.div
-                    style={{ width: railWidth }}
-                    className="h-full bg-[#f27c22]"
-                  />
-                ) : (
-                  <div
-                    style={{ width: fallbackPercent }}
-                    className="h-full bg-[#f27c22] transition-all duration-300"
-                  />
-                )}
-              </div>
-
-              <div
-                role="tablist"
-                aria-label="Employee lifecycle stages"
-                className="grid grid-cols-7 gap-1 sm:grid-cols-14"
-              >
-                {LIFECYCLE_STAGES.map((stage, idx) => {
-                  const isActive = idx === activeIndex;
-                  const isPast = idx < activeIndex;
-                  return (
-                    <button
-                      key={stage.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={`Stage ${stage.step}: ${stage.title}`}
-                      title={`${String(stage.step).padStart(2, "0")} · ${stage.title}`}
-                      onClick={() => goToStage(idx)}
-                      className={cn(
-                        "h-6 font-mono text-[10px] font-bold transition-colors",
-                        isActive
-                          ? "bg-[#f27c22] text-[#030359]"
-                          : isPast
-                            ? "bg-[#030359]/12 text-[#030359] hover:bg-[#f27c22]/25 dark:bg-blue-400/18 dark:text-blue-100"
-                            : "bg-surface-container-low text-muted-foreground hover:bg-surface-container-high hover:text-foreground",
-                      )}
-                    >
-                      {String(stage.step).padStart(2, "0")}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Spacious Full-Width 3D Perspective Stage Showcase */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-4 sm:px-6 lg:px-8">
+          {/* Spacious Interactive 3D Perspective Stage Showcase */}
           <div
             ref={deckRef}
-            style={{ perspective: "1600px" }}
-            className="relative mt-6 flex min-h-[400px] items-center justify-center sm:min-h-[430px] md:h-[450px] lg:h-[480px]"
+            onTouchStart={(e) => {
+              touchStartXRef.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const startX = touchStartXRef.current;
+              const endX = e.changedTouches[0]?.clientX ?? null;
+              touchStartXRef.current = null;
+              if (startX === null || endX === null) return;
+              const deltaX = endX - startX;
+              if (Math.abs(deltaX) < 42) return;
+              goToStage(activeIndex + (deltaX < 0 ? 1 : -1));
+            }}
+            style={{ perspective: "1700px" }}
+            className="relative my-auto flex w-full items-center justify-center py-4 lg:py-6"
           >
             {LIFECYCLE_STAGES.map((stage, idx) => {
               const offset = idx - activeIndex;
-              if (Math.abs(offset) > 1) return null;
+              if (Math.abs(offset) > 2) return null;
 
               const isCenter = offset === 0;
+              const isImmediateNeighbor = Math.abs(offset) === 1;
               const translateX =
-                offset === 0 ? "0%" : offset === -1 ? "-78%" : "78%";
-              const translateZ = offset === 0 ? 0 : -200;
-              const rotateY = offset === 0 ? 0 : offset === -1 ? 26 : -26;
-              const scale = offset === 0 ? 1 : 0.76;
-              const opacity = offset === 0 ? 1 : 0.42;
-              const zIndex = isCenter ? 30 : 10;
+                offset === 0
+                  ? "0%"
+                  : offset < 0
+                    ? offset === -1
+                      ? "-74%"
+                      : "-108%"
+                    : offset === 1
+                      ? "74%"
+                      : "108%";
+              const translateZ = isCenter
+                ? 0
+                : isImmediateNeighbor
+                  ? -210
+                  : -380;
+              const rotateY = isCenter
+                ? 0
+                : offset < 0
+                  ? isImmediateNeighbor
+                    ? 24
+                    : 34
+                  : isImmediateNeighbor
+                    ? -24
+                    : -34;
+              const scale = isCenter ? 1 : isImmediateNeighbor ? 0.74 : 0.58;
+              const opacity = isCenter ? 1 : isImmediateNeighbor ? 0.42 : 0;
+              const zIndex = isCenter ? 30 : isImmediateNeighbor ? 15 : 5;
+
+              const prevStage = idx > 0 ? LIFECYCLE_STAGES[idx - 1] : null;
+              const nextStage =
+                idx < LIFECYCLE_STAGES.length - 1
+                  ? LIFECYCLE_STAGES[idx + 1]
+                  : null;
 
               return (
                 <motion.div
                   key={stage.id}
-                  role={isCenter ? undefined : "button"}
-                  tabIndex={isCenter ? undefined : 0}
+                  role={isImmediateNeighbor ? "button" : undefined}
+                  tabIndex={isImmediateNeighbor ? 0 : undefined}
+                  aria-hidden={!isCenter && !isImmediateNeighbor}
                   aria-label={
-                    isCenter
-                      ? undefined
-                      : `Inspect stage ${stage.step}: ${stage.title}`
+                    isImmediateNeighbor
+                      ? `Inspect stage ${stage.step}: ${stage.title}`
+                      : undefined
                   }
-                  onClick={!isCenter ? () => goToStage(idx) : undefined}
+                  onClick={
+                    isImmediateNeighbor ? () => goToStage(idx) : undefined
+                  }
                   onKeyDown={
-                    !isCenter
+                    isImmediateNeighbor
                       ? (e) => {
                           if (e.key === "Enter" || e.key === " ") {
                             e.preventDefault();
@@ -334,10 +446,8 @@ export function LifecycleWorkflowSection() {
                     opacity,
                   }}
                   transition={{
-                    type: "spring",
-                    stiffness: 210,
-                    damping: 26,
-                    mass: 0.85,
+                    duration: shouldReduceMotion ? 0 : 0.46,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                   style={{
                     zIndex,
@@ -345,10 +455,12 @@ export function LifecycleWorkflowSection() {
                     rotateX: isCenter && !shouldReduceMotion ? smoothTiltX : 0,
                   }}
                   className={cn(
-                    "select-none md:absolute",
+                    "select-none",
                     isCenter
-                      ? "relative w-full max-w-[880px]"
-                      : "hidden w-[62%] max-w-[700px] cursor-pointer md:block",
+                      ? "relative mx-auto w-full max-w-[980px] xl:max-w-[1060px]"
+                      : isImmediateNeighbor
+                        ? "hidden w-full max-w-[940px] cursor-pointer md:absolute md:inset-x-0 md:mx-auto md:block"
+                        : "pointer-events-none hidden w-full max-w-[940px] md:absolute md:inset-x-0 md:mx-auto md:block",
                   )}
                 >
                   <motion.div
@@ -358,96 +470,95 @@ export function LifecycleWorkflowSection() {
                       transformStyle: "preserve-3d",
                     }}
                     className={cn(
-                      "relative overflow-hidden border bg-card transition-shadow",
+                      "relative overflow-hidden border bg-card transition-[border-color,box-shadow] duration-300",
                       isCenter
-                        ? "border-2 border-[#f27c22] p-6 shadow-[0_32px_70px_-18px_rgba(3,3,89,0.28)] sm:p-9 dark:shadow-[0_32px_70px_-18px_rgba(0,0,0,0.78)]"
-                        : "border-border p-6 opacity-90 shadow-[var(--elevation-2)]",
+                        ? "border-[#f27c22] shadow-[0_32px_70px_-20px_rgba(3,3,89,0.24)] dark:shadow-[0_32px_70px_-20px_rgba(0,0,0,0.78)]"
+                        : "border-border shadow-[var(--elevation-2)] hover:border-[#f27c22]/60",
                     )}
                   >
-                    {/* Card Header Bar */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="flex size-9 items-center justify-center bg-[#030359] font-mono text-sm font-bold text-white dark:bg-[#f27c22] dark:text-[#030359]">
-                          {String(stage.step).padStart(2, "0")}
-                        </span>
-                        <Badge variant="gold">
-                          Stage {String(stage.step).padStart(2, "0")} ·{" "}
-                          {stage.phase}
-                        </Badge>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#030359] dark:text-blue-200">
-                        <BarChart3Icon className="size-4 text-[#f27c22]" />
-                        <span>{stage.analyticsFocus}</span>
-                      </span>
-                    </div>
-
-                    {/* Card Main Content */}
-                    <div
-                      style={{
-                        transform:
-                          isCenter && !shouldReduceMotion
-                            ? "translateZ(24px)"
-                            : undefined,
-                      }}
-                      className="mt-6 grid gap-6 md:grid-cols-12 md:items-start"
-                    >
-                      {/* Stage Identity & Summary */}
-                      <div className="space-y-3 md:col-span-6">
-                        <div className="flex items-center gap-4">
-                          <div className="flex size-14 shrink-0 items-center justify-center border border-[#f27c22]/40 bg-[#f27c22]/12 text-[#030359] dark:bg-[#f27c22]/20 dark:text-[#fdba74]">
-                            <StageIcon
-                              name={stage.iconName}
-                              className="size-7"
-                            />
-                          </div>
-                          <h3 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-[1.75rem]">
-                            {stage.title}
-                          </h3>
-                        </div>
-                        <p className="text-sm text-muted-foreground leading-relaxed sm:text-base">
-                          {stage.summary}
-                        </p>
-                      </div>
-
-                      {/* Stage Deliverables Checklist */}
-                      <div className="border-t border-border pt-4 md:col-span-6 md:border-t-0 md:border-l md:pt-0 md:pl-7">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#030359] dark:text-[#fdba74]">
-                          Core Stage Capabilities
-                        </p>
-                        <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
-                          {stage.items.map((item) => (
-                            <li
-                              key={item}
-                              className="flex items-start gap-2 text-xs font-medium text-foreground sm:text-sm"
-                            >
-                              <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    {/* Card Footer Actions */}
-                    <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                      <Button
-                        type="button"
-                        size="sm"
-                        onClick={() => openDemoModal([stage.title])}
-                      >
-                        See Stage in Demo
-                        <ArrowRightIcon className="size-3.5" />
-                      </Button>
-                      <span className="font-mono text-xs font-medium text-muted-foreground">
-                        Scroll to advance ·{" "}
-                        {String(stage.step).padStart(2, "0")} /{" "}
-                        {LIFECYCLE_STAGES.length}
-                      </span>
-                    </div>
+                    <StageCardBody
+                      stage={stage}
+                      prevStage={prevStage}
+                      nextStage={nextStage}
+                      isCenter={isCenter}
+                      shouldReduceMotion={shouldReduceMotion}
+                    />
                   </motion.div>
                 </motion.div>
               );
             })}
+          </div>
+
+          {/* Ultra-Slim Silent Bottom Dock Navigation */}
+          <div className="mx-auto mt-4 flex w-full max-w-[860px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border border-border/80 bg-card/90 px-4 py-2.5 backdrop-blur-md sm:flex-nowrap sm:py-2">
+            <h2 className="shrink-0 text-[11px] font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">
+              Employee Lifecycle
+            </h2>
+
+            <div
+              role="tablist"
+              aria-label="Employee lifecycle stages"
+              className="order-3 flex w-full min-w-0 items-center justify-between gap-1 sm:order-2 sm:w-auto sm:flex-1 sm:justify-center"
+            >
+              {LIFECYCLE_STAGES.map((stage, idx) => {
+                const isActive = idx === activeIndex;
+                const isPast = idx < activeIndex;
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Stage ${stage.step}: ${stage.title}`}
+                    title={`${formatStep(stage.step)} · ${stage.title}`}
+                    onClick={() => goToStage(idx)}
+                    className="group flex h-5 items-center px-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#f27c22]"
+                  >
+                    <span
+                      className={cn(
+                        "block h-1.5 transition-all duration-300",
+                        isActive
+                          ? "w-6 bg-[#f27c22] sm:w-8"
+                          : isPast
+                            ? "w-2 bg-[#030359]/35 group-hover:bg-[#f27c22]/70 sm:w-3 dark:bg-blue-400/40"
+                            : "w-2 bg-border group-hover:bg-[#f27c22]/60 sm:w-3",
+                      )}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="order-2 flex shrink-0 items-center gap-2 sm:order-3">
+              <span className="hidden font-mono text-[11px] font-semibold text-muted-foreground sm:inline">
+                <span className="text-[#030359] dark:text-[#fdba74]">
+                  {formatStep(activeStage.step)}
+                </span>
+                {` / ${LIFECYCLE_STAGES.length}`}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label="Previous lifecycle stage"
+                disabled={activeIndex === 0}
+                onClick={() => goToStage(activeIndex - 1)}
+                className="size-6 border-border/80"
+              >
+                <ArrowLeftIcon aria-hidden="true" className="size-3" />
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label="Next lifecycle stage"
+                disabled={activeIndex === LIFECYCLE_STAGES.length - 1}
+                onClick={() => goToStage(activeIndex + 1)}
+                className="size-6 border-border/80"
+              >
+                <ArrowRightIcon aria-hidden="true" className="size-3" />
+              </Button>
+            </div>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { CapabilitiesSection } from "@/components/home/capabilities-section";
-import { CtaBanner } from "@/components/home/cta-banner";
+import { CustomersMarqueeSection } from "@/components/home/customers-marquee-section";
 import { DeliveryMethodologySection } from "@/components/home/delivery-methodology-section";
 import { FaqSection } from "@/components/home/faq-section";
 import { HeroSection } from "@/components/home/hero-section";
@@ -21,7 +21,7 @@ export default function HomePage() {
         <FaqSection />
       </ScrollSectionBand>
       <ScrollSectionBand>
-        <CtaBanner />
+        <CustomersMarqueeSection />
       </ScrollSectionBand>
     </>
   );

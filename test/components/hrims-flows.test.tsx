@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { BlogsExplorer } from "@/components/blogs/blogs-explorer";
 import { CapabilitiesSection } from "@/components/home/capabilities-section";
+import { CustomersMarqueeSection } from "@/components/home/customers-marquee-section";
 import { DeliveryMethodologySection } from "@/components/home/delivery-methodology-section";
 import { HeroSection } from "@/components/home/hero-section";
 import { LifecycleWorkflowSection } from "@/components/home/lifecycle-workflow-section";
@@ -129,6 +130,9 @@ describe("HRIMS product website interactive flows", () => {
         name: "Employee Lifecycle",
       }),
     ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /See Stage in Demo/i }),
+    ).not.toBeInTheDocument();
     expect(screen.getAllByText("Workforce Planning").length).toBeGreaterThan(0);
 
     fireEvent.click(
@@ -164,6 +168,12 @@ describe("HRIMS product website interactive flows", () => {
         name: "Stage 14: Retirement / Termination Complete",
       }),
     );
+    expect(await screen.findByText("Benefits Settlement")).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "ArrowLeft" });
+    expect(await screen.findByText("Final Settlement")).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "ArrowRight" });
     expect(await screen.findByText("Benefits Settlement")).toBeInTheDocument();
   });
 
@@ -213,5 +223,66 @@ describe("HRIMS product website interactive flows", () => {
     expect(
       screen.queryByText("Human Resource Information Management System"),
     ).not.toBeInTheDocument();
+  });
+
+  it("renders Client Testimonials carousel with DBU and North Shoa Diocese, numbered vertical rail, and website links", async () => {
+    render(<CustomersMarqueeSection />);
+
+    expect(
+      screen.getByRole("heading", { name: "Client Testimonials" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("tab")).toHaveLength(2);
+    expect(
+      screen.getByRole("heading", {
+        level: 3,
+        name: "Debre Birhan University",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByAltText("Debre Birhan University logo")).toHaveAttribute(
+      "src",
+      expect.stringContaining("dbu-logo.png"),
+    );
+    const dbuLink = screen.getByRole("link", {
+      name: "Debre Birhan University",
+    });
+    expect(dbuLink).toHaveAttribute("href", "https://www.dbu.edu.et/");
+    expect(dbuLink).toHaveAttribute("target", "_blank");
+    expect(dbuLink).toHaveAttribute("rel", "noopener noreferrer");
+
+    fireEvent.click(
+      screen.getByRole("tab", { name: "02. North Shoa Diocese" }),
+    );
+    expect(
+      await screen.findByRole("heading", {
+        level: 3,
+        name: "North Shoa Diocese",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByAltText("North Shoa Diocese logo"),
+    ).toHaveAttribute("src", expect.stringContaining("abukelemsis-logo.png"));
+    expect(
+      screen.getByRole("link", {
+        name: "North Shoa Diocese",
+      }),
+    ).toHaveAttribute("href", "https://northshoadiocese.com/");
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Previous testimonial" }),
+    );
+    expect(
+      await screen.findByRole("heading", {
+        level: 3,
+        name: "Debre Birhan University",
+      }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Next testimonial" }));
+    expect(
+      await screen.findByRole("heading", {
+        level: 3,
+        name: "North Shoa Diocese",
+      }),
+    ).toBeInTheDocument();
   });
 });

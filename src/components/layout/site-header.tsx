@@ -240,7 +240,7 @@ export function SiteHeader() {
                       exit={{ opacity: 0, y: -6, scale: 0.97 }}
                       transition={{ duration: 0.22, ease: EASE_ORGANIC }}
                       style={{ transformOrigin: "top left" }}
-                      className="absolute left-0 top-full z-50 w-76 pt-3"
+                      className="absolute left-0 top-full z-50 w-76 max-w-[calc(100vw-2rem)] pt-3"
                     >
                       <div className="rounded-[8px] border border-border bg-card p-2 text-foreground shadow-[var(--elevation-4)]">
                         <ul className="space-y-1">

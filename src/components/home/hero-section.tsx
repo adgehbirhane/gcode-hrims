@@ -59,7 +59,7 @@ export function HeroSection() {
         className="pointer-events-none absolute bottom-12 -left-24 size-[380px] rounded-full bg-primary/14 blur-[120px] dark:bg-blue-400/18"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-24 lg:pb-16">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-24 lg:pb-24">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* LEFT COLUMN: Concise Value & CTA */}
           <motion.div
@@ -73,7 +73,7 @@ export function HeroSection() {
                   HRIMS
                 </span>
               </p>
-              <h1 className="text-4xl font-bold tracking-tight text-[#030359] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12] text-balance dark:text-white">
+              <h1 className="text-[2rem] leading-[1.15] font-bold tracking-tight text-[#030359] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12] text-balance dark:text-white">
                 Unified Workforce, Attendance &amp;{" "}
                 <span className="text-[#d15f0c] dark:text-[#f27c22]">
                   Payroll

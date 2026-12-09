@@ -44,7 +44,7 @@ export function CtaBanner({
             asChild
             variant="outline"
             size="lg"
-            className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10"
+            className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10 hover:text-white"
           >
             <Link href={secondaryHref}>{secondaryLabel}</Link>
           </Button>

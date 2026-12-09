@@ -387,6 +387,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 84px;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -394,6 +395,7 @@
 
   body {
     @apply bg-background text-foreground font-sans;
+    overflow-x: clip;
     letter-spacing: var(--tracking-normal);
   }
 
@@ -428,6 +430,12 @@
       scroll-behavior: auto !important;
       /* biome-ignore-end lint/complexity/noImportantStyles: reduced-motion must override all component animations */
     }
+  }
+
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
   }
 
   button:not(:disabled),

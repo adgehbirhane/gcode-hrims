@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
 import type * as React from "react";
 
@@ -9,7 +9,7 @@ import { DemoModalProvider } from "@/components/shared/demo-modal-provider";
 import { MotionProvider } from "@/components/shared/motion";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 
-import { SITE_CONFIG } from "@/data/site";
+import { SITE_CONFIG, SITE_URL } from "@/data/site";
 
 import "./globals.css";
 
@@ -20,10 +20,18 @@ const roboto = Roboto({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f5ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#020236" },
+  ],
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://hrims.gcodetechnologies.com",
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${SITE_CONFIG.brandName}: ${SITE_CONFIG.tagline}`,
     template: `%s | ${SITE_CONFIG.brandName}`,
