@@ -52,9 +52,9 @@ describe("HRIMS product website interactive flows", () => {
     );
 
     fireEvent.click(
-      screen.getByRole("tab", { name: "Org & Position Hierarchy" }),
+      screen.getByRole("tab", { name: "Multi-Tier Org & Positions" }),
     );
-    expect(await screen.findByText("Multi-Tier Scoping")).toBeInTheDocument();
+    expect(await screen.findByText("Position Budgeting")).toBeInTheDocument();
   });
 
   it("cycles through roles carousel slides", async () => {
@@ -64,11 +64,13 @@ describe("HRIMS product website interactive flows", () => {
       </DemoModalProvider>,
     );
 
-    expect(screen.getByText("Unified Workforce Registry")).toBeInTheDocument();
+    expect(
+      screen.getByText("Strategic Workforce Visibility"),
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Next role" }));
     expect(
-      await screen.findByText("Zero-Reconciliation Payroll"),
+      await screen.findByText("Predictable Budget Control"),
     ).toBeInTheDocument();
   });
 
@@ -103,7 +105,7 @@ describe("HRIMS product website interactive flows", () => {
     ).toBeInTheDocument();
   });
 
-  it("steps through the 12-stage employee lifecycle workflow from Recruitment to Exit", async () => {
+  it("steps through the 14-stage employee lifecycle workflow from Recruitment to Exit", async () => {
     render(
       <DemoModalProvider>
         <LifecycleWorkflowSection />
@@ -126,7 +128,30 @@ describe("HRIMS product website interactive flows", () => {
 
     fireEvent.click(
       screen.getByRole("tab", {
-        name: "Stage 12: Retirement / Termination Complete",
+        name: "Stage 8: Loan Management",
+      }),
+    );
+    expect(await screen.findByText("Loan Application")).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("tab", {
+        name: "Stage 9: Complaint Management",
+      }),
+    );
+    expect(
+      await screen.findByText("Complaint Submission"),
+    ).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("tab", {
+        name: "Stage 10: Discipline Management",
+      }),
+    );
+    expect(await screen.findByText("Incident Logging")).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("tab", {
+        name: "Stage 14: Retirement / Termination Complete",
       }),
     );
     expect(await screen.findByText("Benefits Settlement")).toBeInTheDocument();

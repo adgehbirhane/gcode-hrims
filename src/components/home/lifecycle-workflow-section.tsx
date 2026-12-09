@@ -14,14 +14,16 @@ import {
   ArrowLeftIcon,
   ArrowLeftRightIcon,
   ArrowRightIcon,
+  BanknoteIcon,
   BarChart3Icon,
   CalendarCheckIcon,
   CheckCircle2Icon,
   ClipboardCheckIcon,
   DoorOpenIcon,
   IdCardIcon,
-  LandmarkIcon,
   type LucideIcon,
+  MessageSquareWarningIcon,
+  ScaleIcon,
   ScanFaceIcon,
   TrendingUpIcon,
   UserPlusIcon,
@@ -41,13 +43,15 @@ import type { LifecycleIconName } from "@/types/hrims";
 const LIFECYCLE_ICON_MAP: Record<LifecycleIconName, LucideIcon> = {
   UserPlus: UserPlusIcon,
   IdCard: IdCardIcon,
-  ArrowLeftRight: ArrowLeftRightIcon,
+  ScanFace: ScanFaceIcon,
   CalendarCheck: CalendarCheckIcon,
   TrendingUp: TrendingUpIcon,
-  ScanFace: ScanFaceIcon,
-  Landmark: LandmarkIcon,
-  Wallet: WalletIcon,
+  ArrowLeftRight: ArrowLeftRightIcon,
   UsersRound: UsersRoundIcon,
+  Banknote: BanknoteIcon,
+  MessageSquareWarning: MessageSquareWarningIcon,
+  Scale: ScaleIcon,
+  Wallet: WalletIcon,
   ClipboardCheck: ClipboardCheckIcon,
   DoorOpen: DoorOpenIcon,
   Archive: ArchiveIcon,
@@ -204,7 +208,7 @@ export function LifecycleWorkflowSection() {
                   <span className="text-[#030359] dark:text-[#fdba74]">
                     {String(activeStage.step).padStart(2, "0")}
                   </span>
-                  {" / 12"}
+                  {` / ${LIFECYCLE_STAGES.length}`}
                 </span>
                 <Button
                   type="button"
@@ -250,7 +254,7 @@ export function LifecycleWorkflowSection() {
               <div
                 role="tablist"
                 aria-label="Employee lifecycle stages"
-                className="grid grid-cols-12 gap-1"
+                className="grid grid-cols-7 gap-1 sm:grid-cols-14"
               >
                 {LIFECYCLE_STAGES.map((stage, idx) => {
                   const isActive = idx === activeIndex;
@@ -436,7 +440,8 @@ export function LifecycleWorkflowSection() {
                       </Button>
                       <span className="font-mono text-xs font-medium text-muted-foreground">
                         Scroll to advance ·{" "}
-                        {String(stage.step).padStart(2, "0")} / 12
+                        {String(stage.step).padStart(2, "0")} /{" "}
+                        {LIFECYCLE_STAGES.length}
                       </span>
                     </div>
                   </motion.div>
