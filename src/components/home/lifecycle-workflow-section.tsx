@@ -96,7 +96,7 @@ function StageCardBody({
   shouldReduceMotion: boolean | null;
 }) {
   return (
-    <div className="relative p-5 sm:p-7 lg:p-8">
+    <div className="relative p-4 sm:p-7 lg:p-8">
       {/* Subtle Architectural Background Numeral (opacity transition keeps DOM stable) */}
       <span
         aria-hidden="true"
@@ -165,11 +165,11 @@ function StageCardBody({
           <p className="text-[11px] font-bold uppercase tracking-wider text-[#030359] dark:text-[#fdba74]">
             Core Stage Capabilities
           </p>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-2.5 grid gap-1.5 sm:mt-3 sm:grid-cols-2 sm:gap-2">
             {stage.items.map((item) => (
               <li
                 key={item}
-                className="flex items-center gap-2.5 border border-border/80 bg-surface-container-low/75 px-3 py-2 text-xs font-medium text-foreground sm:text-[13px]"
+                className="flex items-center gap-2 border border-border/80 bg-surface-container-low/75 px-2.5 py-1.5 text-xs font-medium text-foreground sm:gap-2.5 sm:px-3 sm:py-2 sm:text-[13px]"
               >
                 <CheckCircle2Icon
                   aria-hidden="true"
@@ -220,22 +220,12 @@ export function LifecycleWorkflowSection() {
   const shouldReduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const deckRef = useRef<HTMLDivElement>(null);
-  const touchStartXRef = useRef<number | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const programmaticScrollUntilRef = useRef<number>(0);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isDesktop, setIsDesktop] = useState(false);
   const activeIndexRef = useRef(0);
   activeIndexRef.current = activeIndex;
-
-  useEffect(() => {
-    if (typeof window.matchMedia !== "function") return;
-    const media = window.matchMedia("(min-width: 1024px)");
-    const update = () => setIsDesktop(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -243,7 +233,6 @@ export function LifecycleWorkflowSection() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (!isDesktop) return;
     if (Date.now() < programmaticScrollUntilRef.current) return;
 
     const clamped = Math.min(0.9999, Math.max(0, latest));
@@ -291,22 +280,22 @@ export function LifecycleWorkflowSection() {
       activeIndexRef.current = clamped;
       setActiveIndex(clamped);
 
-      if (isDesktop && sectionRef.current) {
-        programmaticScrollUntilRef.current = Date.now() + 700;
-        const rect = sectionRef.current.getBoundingClientRect();
-        const sectionTop = window.scrollY + rect.top;
-        const scrollableSpan = Math.max(
-          1,
-          sectionRef.current.offsetHeight - window.innerHeight,
-        );
-        const fraction = (clamped + 0.35) / LIFECYCLE_STAGES.length;
-        window.scrollTo({
-          top: sectionTop + scrollableSpan * Math.min(1, fraction),
-          behavior: shouldReduceMotion ? "auto" : "smooth",
-        });
+      if (sectionRef.current) {
+        const scrollableSpan =
+          sectionRef.current.offsetHeight - window.innerHeight;
+        if (scrollableSpan > 0) {
+          programmaticScrollUntilRef.current = Date.now() + 700;
+          const rect = sectionRef.current.getBoundingClientRect();
+          const sectionTop = window.scrollY + rect.top;
+          const fraction = (clamped + 0.35) / LIFECYCLE_STAGES.length;
+          window.scrollTo({
+            top: sectionTop + scrollableSpan * Math.min(1, fraction),
+            behavior: shouldReduceMotion ? "auto" : "smooth",
+          });
+        }
       }
     },
-    [isDesktop, shouldReduceMotion],
+    [shouldReduceMotion],
   );
 
   useEffect(() => {
@@ -341,9 +330,9 @@ export function LifecycleWorkflowSection() {
       id="lifecycle-workflow"
       ref={sectionRef}
       aria-label="Employee Lifecycle Workflow from Recruitment to Exit"
-      className="relative scroll-mt-20 border-y border-border/70 bg-background lg:h-[520vh]"
+      className="relative h-[420vh] scroll-mt-20 border-y border-border/70 bg-background sm:h-[460vh] lg:h-[520vh]"
     >
-      <div className="relative flex flex-col overflow-x-clip py-6 sm:py-8 lg:sticky lg:top-0 lg:min-h-[100dvh] lg:pt-20 lg:pb-5">
+      <div className="sticky top-0 flex min-h-[100dvh] flex-col overflow-x-clip pt-16 pb-3 sm:pt-20 sm:pb-5">
         {/* Subtle architectural grid + ambient depth */}
         <div
           aria-hidden="true"
@@ -359,19 +348,24 @@ export function LifecycleWorkflowSection() {
           <div
             ref={deckRef}
             onTouchStart={(e) => {
-              touchStartXRef.current = e.touches[0]?.clientX ?? null;
+              const touch = e.touches[0];
+              touchStartRef.current = touch
+                ? { x: touch.clientX, y: touch.clientY }
+                : null;
             }}
             onTouchEnd={(e) => {
-              const startX = touchStartXRef.current;
-              const endX = e.changedTouches[0]?.clientX ?? null;
-              touchStartXRef.current = null;
-              if (startX === null || endX === null) return;
-              const deltaX = endX - startX;
-              if (Math.abs(deltaX) < 42) return;
+              const start = touchStartRef.current;
+              const endTouch = e.changedTouches[0];
+              touchStartRef.current = null;
+              if (!start || !endTouch) return;
+              const deltaX = endTouch.clientX - start.x;
+              const deltaY = endTouch.clientY - start.y;
+              if (Math.abs(deltaX) < 42 || Math.abs(deltaX) <= Math.abs(deltaY))
+                return;
               goToStage(activeIndex + (deltaX < 0 ? 1 : -1));
             }}
             style={{ perspective: "1700px" }}
-            className="relative my-auto flex w-full items-center justify-center py-4 lg:py-6"
+            className="relative my-auto flex w-full items-center justify-center py-2 sm:py-4 lg:py-6"
           >
             {LIFECYCLE_STAGES.map((stage, idx) => {
               const offset = idx - activeIndex;

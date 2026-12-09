@@ -85,13 +85,13 @@ export function CustomersMarqueeSection() {
         />
       </svg>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         {/* Centered Header */}
         <div className="text-center">
-          <h2 className="text-[2rem] leading-none font-semibold tracking-tight text-white sm:text-[2.5rem]">
+          <h2 className="text-[1.75rem] leading-tight font-semibold tracking-tight text-white sm:text-[2.5rem] sm:leading-none">
             Client Testimonials
           </h2>
-          <p className="mt-3.5 text-[15px] leading-none text-blue-100/80">
+          <p className="mt-3 text-sm leading-snug text-blue-100/80 sm:mt-3.5 sm:text-[15px] sm:leading-none">
             Reviews from Our Customers
           </p>
         </div>
@@ -110,13 +110,13 @@ export function CustomersMarqueeSection() {
             if (Math.abs(deltaX) < 40) return;
             selectIndex(activeIndex + (deltaX < 0 ? 1 : -1));
           }}
-          className="relative mx-auto mt-12 flex max-w-[970px] flex-col lg:mt-16 lg:block lg:pl-[120px]"
+          className="relative mx-auto mt-10 flex max-w-[970px] flex-col lg:mt-16 lg:block lg:pl-[120px]"
         >
-          {/* Left Vertical Numbered Pagination on Desktop / Centered Horizontal Row Below on Mobile */}
+          {/* Left Vertical Numbered Pagination on Desktop / Centered Horizontal Row on Mobile */}
           <div
             role="tablist"
             aria-label="Select client organization"
-            className="order-2 mt-10 flex items-center justify-center gap-7 sm:gap-9 lg:absolute lg:top-1/2 lg:left-0 lg:z-10 lg:mt-0 lg:-translate-y-1/2 lg:flex-col lg:items-start lg:gap-[32px]"
+            className="order-2 mt-7 flex items-center justify-center gap-6 sm:gap-8 lg:absolute lg:top-1/2 lg:left-0 lg:z-10 lg:mt-0 lg:-translate-y-1/2 lg:flex-col lg:items-start lg:gap-[32px]"
           >
             {TRUSTED_CUSTOMERS.map((customer, idx) => {
               const isActive = idx === activeIndex;
@@ -130,10 +130,10 @@ export function CustomersMarqueeSection() {
                   aria-label={`${numLabel} ${customer.name}`}
                   onClick={() => selectIndex(idx)}
                   className={cn(
-                    "border-b pb-1.5 font-sans text-[15px] font-bold leading-none transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f27c22] lg:origin-left",
+                    "border-b pb-1.5 font-sans font-bold leading-none transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f27c22] lg:origin-left",
                     isActive
-                      ? "scale-[1.85] border-[#f27c22] text-[#f27c22] sm:scale-[2.2] lg:scale-[2.45]"
-                      : "border-white/25 text-blue-200/75 hover:scale-[1.25] hover:border-[#f27c22] hover:text-white",
+                      ? "border-[#f27c22] text-xl text-[#f27c22] lg:scale-[2.45] lg:text-[15px]"
+                      : "border-white/25 text-sm text-blue-200/75 hover:border-[#f27c22] hover:text-white lg:text-[15px] lg:hover:scale-[1.25]",
                   )}
                 >
                   {numLabel}
@@ -142,7 +142,7 @@ export function CustomersMarqueeSection() {
             })}
           </div>
 
-          {/* Center-Left Transparent Client Logo + Right Left-Aligned Quote & Website Link */}
+          {/* Center-Left Transparent Client Logo + Right Quote & Website Link */}
           <div aria-live="polite" className="order-1">
             <AnimatePresence mode="wait">
               <motion.div
@@ -151,7 +151,7 @@ export function CustomersMarqueeSection() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={shouldReduceMotion ? undefined : { opacity: 0, x: -36 }}
                 transition={{ duration: 0.35, ease: EASE_ORGANIC }}
-                className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10"
+                className="grid grid-cols-1 items-center gap-6 sm:gap-8 md:grid-cols-12 md:gap-10"
               >
                 {/* Center-Left Zone: Fully Transparent Client Logo linked to Organization Website */}
                 <div className="flex justify-center md:col-span-5">
@@ -160,21 +160,21 @@ export function CustomersMarqueeSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Visit ${activeCustomer.name} website`}
-                    className="relative block h-36 w-60 transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f27c22] sm:h-40 sm:w-72"
+                    className="relative block h-28 w-52 transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f27c22] sm:h-36 sm:w-64 lg:h-40 lg:w-72"
                   >
                     <Image
                       src={activeCustomer.logoSrc}
                       alt={activeCustomer.logoAlt}
                       fill
-                      sizes="(max-width: 640px) 240px, 288px"
+                      sizes="(max-width: 640px) 208px, (max-width: 1024px) 256px, 288px"
                       className="object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.35)]"
                     />
                   </a>
                 </div>
 
-                {/* Right Zone: Left-Aligned Client Organization Name Hover Link + Testimonial Quote */}
-                <div className="mx-auto w-full max-w-[455px] text-left md:col-span-7 md:mx-0">
-                  <h3 className="text-2xl leading-tight font-semibold text-white">
+                {/* Right Zone: Organization Name Hover Link + Testimonial Quote */}
+                <div className="mx-auto w-full max-w-[455px] text-center md:col-span-7 md:mx-0 md:text-left">
+                  <h3 className="text-xl leading-tight font-semibold text-white sm:text-2xl">
                     <a
                       href={activeCustomer.websiteUrl}
                       target="_blank"
@@ -189,7 +189,7 @@ export function CustomersMarqueeSection() {
                     </a>
                   </h3>
 
-                  <p className="mt-3 text-[15px] font-light leading-[1.87] text-blue-100/90">
+                  <p className="mt-3 text-sm font-light leading-[1.8] text-blue-100/90 sm:text-[15px] sm:leading-[1.87]">
                     “{activeCustomer.quote}”
                   </p>
                 </div>
@@ -197,23 +197,17 @@ export function CustomersMarqueeSection() {
             </AnimatePresence>
           </div>
 
-          {/* Bottom-Right Slim Navigation Arrows */}
-          <div className="order-3 mt-8 flex items-center justify-end gap-2 lg:mt-6">
-            <span className="mr-1 font-mono text-[11px] font-semibold text-blue-200/75">
-              <span className="text-[#f27c22]">
-                {formatSlideNumber(activeIndex)}
-              </span>
-              {` / ${formatSlideNumber(CUSTOMER_COUNT - 1)}`}
-            </span>
+          {/* Bottom-Right Navigation Arrows */}
+          <div className="order-3 mt-7 flex items-center justify-end gap-2 lg:mt-8">
             <Button
               type="button"
               variant="outline"
               size="icon"
               aria-label="Previous testimonial"
               onClick={() => selectIndex(activeIndex - 1)}
-              className="size-6 border-white/25 bg-white/[0.06] text-blue-100 transition-colors hover:border-[#f27c22] hover:bg-white/[0.14] hover:text-white"
+              className="border-white/30 bg-white/10 text-white hover:border-white/50 hover:bg-white/20 hover:text-white"
             >
-              <ArrowLeftIcon aria-hidden="true" className="size-3" />
+              <ArrowLeftIcon aria-hidden="true" className="size-4" />
             </Button>
             <Button
               type="button"
@@ -221,9 +215,9 @@ export function CustomersMarqueeSection() {
               size="icon"
               aria-label="Next testimonial"
               onClick={() => selectIndex(activeIndex + 1)}
-              className="size-6 border-white/25 bg-white/[0.06] text-blue-100 transition-colors hover:border-[#f27c22] hover:bg-white/[0.14] hover:text-white"
+              className="border-white/30 bg-white/10 text-white hover:border-white/50 hover:bg-white/20 hover:text-white"
             >
-              <ArrowRightIcon aria-hidden="true" className="size-3" />
+              <ArrowRightIcon aria-hidden="true" className="size-4" />
             </Button>
           </div>
         </div>
