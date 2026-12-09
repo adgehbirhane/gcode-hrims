@@ -103,7 +103,9 @@ describe("HRMS product website interactive flows", () => {
 
     fireEvent.mouseEnter(screen.getByRole("button", { name: /^Company$/i }));
     expect(await screen.findByText("About Us")).toBeInTheDocument();
-    expect(screen.getByText("Security & Sovereignty")).toBeInTheDocument();
+    expect(
+      screen.queryByText("Security & Sovereignty"),
+    ).not.toBeInTheDocument();
     expect(screen.getByText("Contact Us")).toBeInTheDocument();
 
     expect(

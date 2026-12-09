@@ -6,7 +6,6 @@ import {
   Building2Icon,
   CalendarCheckIcon,
   ChevronDownIcon,
-  ShieldCheckIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -252,9 +251,7 @@ export function SiteHeader() {
                             const Icon =
                               link.href === "/contact"
                                 ? CalendarCheckIcon
-                                : link.href === "/security"
-                                  ? ShieldCheckIcon
-                                  : Building2Icon;
+                                : Building2Icon;
                             const isSubActive = pathname.startsWith(link.href);
                             return (
                               <li key={link.label}>

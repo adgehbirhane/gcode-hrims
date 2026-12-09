@@ -72,12 +72,6 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
               "Learn about gCODE Technologies and our institutional HRMS mission.",
           },
           {
-            label: "Security & Sovereignty",
-            href: "/security",
-            description:
-              "On-premise data ownership, role-based access, and full audit logging.",
-          },
-          {
             label: "Contact Us",
             href: "/contact",
             description:
