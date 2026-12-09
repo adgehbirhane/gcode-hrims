@@ -2,7 +2,7 @@
   "name": "hrims",
   "version": "1.0.0",
   "private": true,
-  "description": "HRIMS — Enterprise Human Resource, Attendance & Payroll Platform by GCode Technologies",
+  "description": "gCODE HRIMS — Enterprise Human Resource, Attendance & Payroll Platform by gCODE Technologies",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

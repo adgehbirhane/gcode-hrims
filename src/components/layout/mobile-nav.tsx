@@ -8,7 +8,12 @@ import { useState } from "react";
 
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 import { TOP_NAV_ITEMS } from "@/data/site";
 import { cn } from "@/lib/utils";
@@ -56,6 +61,9 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
             />
             <span className="sr-only">gCODE HRIMS</span>
           </DialogTitle>
+          <DialogDescription className="sr-only">
+            Site navigation menu for gCODE HRIMS.
+          </DialogDescription>
 
           <nav
             aria-label="Mobile Navigation"
@@ -106,9 +114,11 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                     <div className="mt-1 space-y-3 pb-2 pl-2">
                       {item.columns.map((col) => (
                         <div key={col.heading} className="space-y-1">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-primary">
-                            {col.heading}
-                          </p>
+                          {col.heading !== item.label ? (
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-primary dark:text-blue-300">
+                              {col.heading}
+                            </p>
+                          ) : null}
                           <ul className="space-y-1">
                             {col.items.map((link) => {
                               const isSubActive = pathname.startsWith(
@@ -149,7 +159,7 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                   openDemoModal();
                 }}
               >
-                <span>Get a Free Demo</span>
+                <span>Request a Demo</span>
                 <ArrowRightIcon className="size-4" />
               </Button>
             </div>

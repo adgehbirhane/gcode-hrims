@@ -111,24 +111,21 @@
 
 /*
  * Brand palette — single source of truth for the app's colors.
- * Overrides Tailwind defaults so utility classes (bg-blue-*, bg-orange-*,
- * bg-yellow-*, bg-slate-*, etc.) inherit the unified institutional scales.
- *
- * Primary brand color:   #2d056b (deep royal purple — buttons, links, active nav).
- * Secondary brand color: #ff6e03 (vibrant logo orange — secondary actions, highlights).
+ * Primary brand color:   #f27c22 (vibrant orange — primary CTAs, active highlights).
+ * Secondary brand color: #030359 (deep royal indigo — institutional authority, headers, dark surfaces).
  */
 @theme {
-  --color-blue-50: #f4f0ff;
-  --color-blue-100: #e8dcff;
-  --color-blue-200: #d0b8ff;
-  --color-blue-300: #b187ff;
-  --color-blue-400: #9352ff;
-  --color-blue-500: #7424eb;
-  --color-blue-600: #4f0fa6;
-  --color-blue-700: #2d056b;
-  --color-blue-800: #230354;
-  --color-blue-900: #1a0240;
-  --color-blue-950: #11012b;
+  --color-blue-50: #eef0ff;
+  --color-blue-100: #dde1ff;
+  --color-blue-200: #bcc4ff;
+  --color-blue-300: #93a0ff;
+  --color-blue-400: #6373f5;
+  --color-blue-500: #3b49df;
+  --color-blue-600: #1b22a3;
+  --color-blue-700: #030359;
+  --color-blue-800: #020245;
+  --color-blue-900: #020236;
+  --color-blue-950: #010124;
 
   --color-yellow-50: #fefce8;
   --color-yellow-100: #fef9c3;
@@ -142,15 +139,15 @@
   --color-yellow-900: #713f12;
   --color-yellow-950: #422006;
 
-  --color-brand-primary: #2d056b;
-  --color-brand-primary-foreground: #ffffff;
-  --color-brand-secondary: #ff6e03;
-  --color-brand-secondary-foreground: #1a0900;
+  --color-brand-primary: #f27c22;
+  --color-brand-primary-foreground: #030359;
+  --color-brand-secondary: #030359;
+  --color-brand-secondary-foreground: #ffffff;
 
-  --color-brand-gold: var(--color-brand-secondary);
-  --color-brand-gold-foreground: var(--color-brand-secondary-foreground);
-  --color-brand-blue: var(--color-brand-primary);
-  --color-brand-blue-foreground: var(--color-brand-primary-foreground);
+  --color-brand-gold: var(--color-brand-primary);
+  --color-brand-gold-foreground: var(--color-brand-primary-foreground);
+  --color-brand-blue: var(--color-brand-secondary);
+  --color-brand-blue-foreground: var(--color-brand-secondary-foreground);
 
   --color-red-50: #fef2f2;
   --color-red-100: #fee2e2;
@@ -188,20 +185,20 @@
   --color-slate-900: #0f172a;
   --color-slate-950: #020617;
 
-  --color-orange-50: #fff4ed;
-  --color-orange-100: #ffe5d1;
-  --color-orange-200: #ffc79e;
-  --color-orange-300: #ffa060;
-  --color-orange-400: #ff8429;
-  --color-orange-500: #ff6e03;
-  --color-orange-600: #db5800;
-  --color-orange-700: #b34400;
-  --color-orange-800: #8c3504;
-  --color-orange-900: #6e2907;
-  --color-orange-950: #3d1402;
+  --color-orange-50: #fff5ec;
+  --color-orange-100: #ffe6d2;
+  --color-orange-200: #ffcaa3;
+  --color-orange-300: #ffa669;
+  --color-orange-400: #f78c3c;
+  --color-orange-500: #f27c22;
+  --color-orange-600: #d15f0c;
+  --color-orange-700: #a64607;
+  --color-orange-800: #85370b;
+  --color-orange-900: #6b2e0c;
+  --color-orange-950: #3b1504;
 
   --color-brand-orange: var(--color-brand-primary);
-  --color-brand-orange-foreground: #ffffff;
+  --color-brand-orange-foreground: #030359;
 }
 
 /*
@@ -215,7 +212,6 @@
   --card-foreground: var(--on-surface);
   --popover-foreground: var(--on-surface);
   --primary-foreground: var(--on-primary);
-  /* High-contrast dark ink on vibrant #ff6e03 secondary actions (6.9:1 AA+). */
   --secondary-foreground: var(--color-brand-secondary-foreground);
   --muted: var(--surface-container-high);
   --muted-foreground: var(--on-surface-variant);
@@ -243,8 +239,8 @@
 }
 
 /*
- * Light scheme. Primary is #2d056b (deep royal purple) and secondary is #ff6e03
- * (vibrant logo orange); neutral surfaces use a soft plum-violet undertone.
+ * Light scheme. Primary is #f27c22 (vibrant orange) with #030359 ink;
+ * secondary is #030359 (deep institutional indigo).
  */
 :root {
   --background: var(--surface-container-low);
@@ -252,37 +248,36 @@
   --popover: var(--surface-container-lowest);
 
   --primary: var(--color-brand-primary);
-  --on-primary: #ffffff;
-  --primary-container: var(--color-blue-100);
-  --on-primary-container: var(--color-blue-900);
+  --on-primary: var(--color-brand-primary-foreground);
+  --primary-container: var(--color-orange-100);
+  --on-primary-container: var(--color-orange-900);
   --secondary: var(--color-brand-secondary);
-  /* Tonal orange chips/badges: soft orange fill, deep orange-brown text. */
   --secondary-container: var(--color-orange-100);
   --on-secondary-container: var(--color-orange-900);
-  --accent: oklch(0.955 0.012 295);
-  --surface: oklch(0.985 0.005 295);
+  --accent: oklch(0.955 0.012 275);
+  --surface: oklch(0.985 0.005 275);
   --surface-container-lowest: oklch(1 0 0);
-  --surface-container-low: oklch(0.97 0.008 295);
-  --surface-container: oklch(0.955 0.012 295);
-  --surface-container-high: oklch(0.94 0.014 295);
-  --surface-container-highest: oklch(0.925 0.018 295);
-  --on-surface: oklch(0.17 0.018 295);
-  --on-surface-variant: oklch(0.45 0.018 295);
-  --outline: oklch(0.66 0.016 295);
-  --outline-variant: oklch(0.9 0.012 295);
+  --surface-container-low: oklch(0.97 0.007 275);
+  --surface-container: oklch(0.955 0.01 275);
+  --surface-container-high: oklch(0.94 0.012 275);
+  --surface-container-highest: oklch(0.925 0.015 275);
+  --on-surface: oklch(0.16 0.025 275);
+  --on-surface-variant: oklch(0.43 0.02 275);
+  --outline: oklch(0.66 0.018 275);
+  --outline-variant: oklch(0.89 0.014 275);
 
-  --elevation-1: 0 1px 2px 0 hsl(268 30% 15% / 0.06);
+  --elevation-1: 0 1px 2px 0 hsl(240 60% 15% / 0.06);
   --elevation-2:
-    0 1px 3px 0 hsl(268 30% 15% / 0.08), 0 1px 2px -1px hsl(268 30% 15% / 0.06);
+    0 1px 3px 0 hsl(240 60% 15% / 0.08), 0 1px 2px -1px hsl(240 60% 15% / 0.06);
   --elevation-3:
-    0 4px 6px -1px hsl(268 30% 15% / 0.08),
-    0 2px 4px -2px hsl(268 30% 15% / 0.05);
+    0 4px 6px -1px hsl(240 60% 15% / 0.08),
+    0 2px 4px -2px hsl(240 60% 15% / 0.05);
   --elevation-4:
-    0 10px 15px -3px hsl(268 30% 15% / 0.08),
-    0 4px 6px -4px hsl(268 30% 15% / 0.05);
+    0 10px 15px -3px hsl(240 60% 15% / 0.08),
+    0 4px 6px -4px hsl(240 60% 15% / 0.05);
   --elevation-5:
-    0 20px 25px -5px hsl(268 30% 15% / 0.1),
-    0 8px 10px -6px hsl(268 30% 15% / 0.06);
+    0 20px 25px -5px hsl(240 60% 15% / 0.1),
+    0 8px 10px -6px hsl(240 60% 15% / 0.06);
 
   --destructive: #dc2626;
   --destructive-foreground: oklch(1 0 0);
@@ -293,7 +288,7 @@
   --info: #2563eb;
   --info-foreground: oklch(1 0 0);
 
-  /* Data-viz palette: primary (#2d056b) + secondary (#ff6e03) and tonal steps. */
+  /* Data-viz palette: primary (#f27c22) + secondary (#030359) and tonal steps. */
   --chart-1: var(--color-brand-primary);
   --chart-2: var(--color-brand-secondary);
   --chart-3: var(--color-blue-400);
@@ -301,40 +296,39 @@
   --chart-5: var(--color-orange-300);
 
   --radius: 0rem;
-  --shadow-2xs: 0px 1px 2px 0px hsl(268 18% 50% / 0.04);
-  --shadow-xs: 0px 1px 3px 0px hsl(268 18% 50% / 0.06);
+  --shadow-2xs: 0px 1px 2px 0px hsl(240 20% 50% / 0.04);
+  --shadow-xs: 0px 1px 3px 0px hsl(240 20% 50% / 0.06);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 }
 
 /*
- * Dark scheme. Primary is lifted along the exact #2d056b royal-purple hue so
- * `text-primary` and filled `bg-primary text-primary-foreground` buttons both
- * meet WCAG contrast on dark surfaces; secondary remains #ff6e03.
+ * Dark scheme. Deep #030359-anchored indigo surfaces with high-contrast
+ * lavender/indigo foreground accents and vibrant #f27c22 primary CTAs.
  */
 .dark {
   --background: var(--surface);
   --card: var(--surface-container-low);
   --popover: var(--surface-container);
 
-  --primary: #8942e5;
-  --on-primary: #ffffff;
-  --primary-container: var(--color-blue-900);
-  --on-primary-container: var(--color-blue-100);
-  --secondary: var(--color-brand-secondary);
+  --primary: #f27c22;
+  --on-primary: #030359;
+  --primary-container: var(--color-orange-900);
+  --on-primary-container: var(--color-orange-100);
+  --secondary: #030359;
   --secondary-container: var(--color-orange-900);
-  --on-secondary-container: var(--color-orange-100);
-  --accent: oklch(0.27 0.03 295);
-  --surface: oklch(0.165 0.02 295);
-  --surface-container-lowest: oklch(0.135 0.015 295);
-  --surface-container-low: oklch(0.2 0.024 295);
-  --surface-container: oklch(0.225 0.026 295);
-  --surface-container-high: oklch(0.255 0.028 295);
-  --surface-container-highest: oklch(0.29 0.032 295);
-  --on-surface: oklch(0.94 0.008 295);
-  --on-surface-variant: oklch(0.73 0.018 295);
-  --outline: oklch(0.6 0.018 295);
-  --outline-variant: oklch(0.33 0.024 295);
+  --on-secondary-container: #fdba74;
+  --accent: oklch(0.26 0.035 275);
+  --surface: #090920;
+  --surface-container-lowest: #050516;
+  --surface-container-low: #101033;
+  --surface-container: #151540;
+  --surface-container-high: #1c1c50;
+  --surface-container-highest: #232362;
+  --on-surface: #f1f3ff;
+  --on-surface-variant: #c2c8eb;
+  --outline: #58609e;
+  --outline-variant: #2c316b;
 
   --elevation-1:
     0 1px 2px 0 hsl(0 0% 0% / 0.4), 0 1px 3px 1px hsl(0 0% 0% / 0.2);
@@ -445,6 +439,7 @@
 @utility no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
+
   &::-webkit-scrollbar {
     display: none;
   }
@@ -453,79 +448,67 @@
 @utility scrollbar-none {
   scrollbar-width: none;
   -ms-overflow-style: none;
+
   &::-webkit-scrollbar {
     display: none;
   }
 }
 
 .bg-institutional-hero {
-  background-color: #f7f4ff;
+  background-color: #f4f5ff;
   background-image:
     radial-gradient(
       ellipse 66% 54% at 74% 58%,
-      rgba(255, 110, 3, 0.1) 0%,
+      rgba(242, 124, 34, 0.12) 0%,
       transparent 64%
     ),
     radial-gradient(
       ellipse 92% 72% at 34% 48%,
-      rgba(116, 36, 235, 0.12) 0%,
-      rgba(232, 220, 255, 0.42) 48%,
-      rgba(248, 246, 255, 1) 88%
+      rgba(3, 3, 89, 0.1) 0%,
+      rgba(221, 225, 255, 0.45) 48%,
+      rgba(246, 247, 255, 1) 88%
     );
 }
 
 .dark .bg-institutional-hero {
-  background-color: #11012b;
+  background-color: #020236;
   background-image:
     radial-gradient(
       ellipse 68% 55% at 72% 58%,
-      rgba(255, 110, 3, 0.14) 0%,
+      rgba(242, 124, 34, 0.16) 0%,
       transparent 64%
     ),
     radial-gradient(
       ellipse 95% 72% at 38% 52%,
-      rgba(116, 36, 235, 0.36) 0%,
-      rgba(45, 5, 107, 0.84) 48%,
-      rgba(17, 1, 43, 1) 88%
+      rgba(59, 73, 223, 0.34) 0%,
+      rgba(3, 3, 89, 0.88) 48%,
+      rgba(1, 1, 36, 1) 88%
     );
 }
 
 .bg-institutional-spotlight {
-  background: linear-gradient(135deg, #11012b 0%, #1a0240 55%, #2d056b 100%);
+  background: linear-gradient(135deg, #010124 0%, #020236 52%, #030359 100%);
 }
 
 .shadow-brand-edge {
-  box-shadow: 0 5px 0 0 #7424eb;
+  box-shadow: 0 5px 0 0 #f27c22;
 }
 
 .bg-blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(45, 5, 107, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(45, 5, 107, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(3, 3, 89, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(3, 3, 89, 0.06) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 .dark .bg-blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(208, 184, 255, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(208, 184, 255, 0.14) 1px, transparent 1px);
+    linear-gradient(to right, rgba(188, 196, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(188, 196, 255, 0.14) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
-@keyframes hrims-marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-hrims-marquee {
-  animation: hrims-marquee 36s linear infinite;
-}
-
-/* Floating spring dock header on scroll (matching Erkab header behavior) */
+/* Floating spring dock header on scroll */
 .hrims-header-wrapper {
   position: fixed;
   top: 0;
@@ -584,7 +567,7 @@
 }
 
 .hrims-header-bar.is-scrolled {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(48px) saturate(200%);
   -webkit-backdrop-filter: blur(48px) saturate(200%);
   border-color: rgba(208, 184, 255, 0.45);
@@ -595,7 +578,7 @@
 }
 
 .dark .hrims-header-bar.is-scrolled {
-  background: rgba(17, 1, 43, 0.92);
+  background: rgba(17, 1, 43, 0.97);
   border-color: rgba(255, 255, 255, 0.14);
   box-shadow:
     0 12px 36px -4px rgba(0, 0, 0, 0.45),
@@ -608,7 +591,7 @@
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(48px) saturate(200%);
   -webkit-backdrop-filter: blur(48px) saturate(200%);
   border: 1px solid rgba(208, 184, 255, 0.45);
@@ -626,7 +609,7 @@
 }
 
 .dark .hrims-header-bar:before {
-  background: rgba(17, 1, 43, 0.92);
+  background: rgba(17, 1, 43, 0.97);
   border-color: rgba(255, 255, 255, 0.14);
   box-shadow:
     0 12px 36px -4px rgba(0, 0, 0, 0.45),

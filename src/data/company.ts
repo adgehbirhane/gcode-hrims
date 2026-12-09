@@ -8,26 +8,26 @@ import type {
 export const ROI_METRICS: RoiMetricCard[] = [
   {
     id: "zero-duplicates",
-    highlight: "11 Self-Service Desks",
+    highlight: "Zero Paper File Chasing",
     description:
-      "unifying Leave, Overtime, Loans, Salary Advances, Back Payments, Transfers, Delegations, Discipline, Position Changes, Resignations & Clearances.",
-    category: "Unified Request Desk",
+      "Replace physical folders and scattered spreadsheets with instant staff record lookup and transparent digital request histories.",
+    category: "Speed & Clarity",
     iconName: "Network",
   },
   {
     id: "automated-payroll",
-    highlight: "100% Finance & Payroll Sync",
+    highlight: "Single-Pass Period Close",
     description:
-      "bridging biometric attendance and HR payroll inputs straight to Payroll Maintenance, Chart of Accounts, Journal Vouchers & Bank Sheets.",
-    category: "Finance & Payroll",
+      "Eliminate month-end manual reconciliation by keeping approved operational changes aligned directly with monthly pay runs.",
+    category: "Financial Accuracy",
     iconName: "Landmark",
   },
   {
     id: "audit-traceability",
-    highlight: "5-Tier Hierarchical Control",
+    highlight: "Inspection-Ready Accountability",
     description:
-      "scoping users cleanly across Region, Zone, District, Kebele, and Organization Units with granular RBAC and System Audit Logs.",
-    category: "Governance",
+      "Every approval decision, record adjustment, and status change automatically records the actor, timestamp, and justification.",
+    category: "Compliance",
     iconName: "ShieldCheck",
   },
 ];
@@ -37,28 +37,28 @@ export const COMPANY_PILLARS: CompanyPillar[] = [
     id: "compliance",
     title: "Institutional Compliance",
     description:
-      "Every module is structured around civil service regulations—from Position Budgets and 1-to-N Approval Chains to Pension & Income Tax schedules.",
+      "Every module is structured around civil service regulations—from Position Budgets and multi-step Approval Chains to Pension & Income Tax schedules.",
     iconName: "ShieldCheck",
   },
   {
     id: "reliability",
     title: "Integrated Finance Core",
     description:
-      "Unlike standalone HR tools, gCODE HRIMS combines Payroll Generation, Back-Pay Proration, General Ledgers, and BullMQ background processing.",
+      "Unlike standalone HR tools, gCODE HRIMS combines Payroll Generation, Back-Pay Proration, General Ledgers, and automated background processing.",
     iconName: "CheckCircle2",
   },
   {
     id: "localization",
     title: "4-Language Localization",
     description:
-      "Full interface, reports, and built-in interactive guides across English, Amharic, Afaan Oromo, and Tigrigna with dual Ethiopian/Gregorian calendars.",
+      "Full interface, reports, and built-in interactive guides across English, Amharic, Afaan Oromo, and Tigrigna with dual Ethiopian and Gregorian calendars.",
     iconName: "Globe",
   },
   {
     id: "people-first",
     title: "On-Screen Guided Adoption",
     description:
-      "Built-in interactive manual callouts, unified Request Desks, and a public Recruitment Portal keep adoption effortless for staff and citizens.",
+      "Built-in interactive manual callouts, unified Request Desks, and a public Recruitment Portal keep adoption effortless for staff and applicants.",
     iconName: "Award",
   },
 ];
@@ -98,7 +98,7 @@ export const PRICING_TIERS: PricingTier[] = [
     tagline:
       "Foundational HR automation and employee records to move your institution forward.",
     includesHeader: "Plan Includes:",
-    ctaLabel: "Get Quote",
+    ctaLabel: "Request Quote",
     features: [
       "Centralized employee dossiers & probation reviews",
       "5-tier Region-to-Kebele org & cost-center mapping",
@@ -153,14 +153,13 @@ export const PRICING_TIERS: PricingTier[] = [
       "Complete workforce, recruitment, biometric attendance, and payroll suite.",
     includesHeader: "Everything in Core, plus:",
     recommended: true,
-    ctaLabel: "Get Quote",
+    ctaLabel: "Request Quote",
     features: [
-      "Everything in Core",
       "Public careers portal & 7-stage recruitment pipeline",
-      "Bulk paper exam, interview & background check flows",
+      "Bulk exam scoring, panel interviews & vetting flows",
       "Payroll inputs, back-payment proration & maintenance",
-      "Chart of accounts, ledgers, vouchers & 7 reports",
-      "Criteria-based appraisals & evaluation overview",
+      "Chart of accounts, ledgers, vouchers & statutory reports",
+      "Criteria-based appraisals & evaluation reports",
       "Biometric terminal & face recognition attendance",
     ],
     groups: [
@@ -208,11 +207,11 @@ export const PRICING_TIERS: PricingTier[] = [
     tagline:
       "Full-scale sovereign deployment for national ministries, universities, and regional networks.",
     includesHeader: "Everything in Pro, plus:",
-    ctaLabel: "Get Quote",
+    ctaLabel: "Request Quote",
     features: [
-      "Everything in Pro across unlimited departments",
-      "On-premise data center or sovereign cloud",
-      "Strict regional, zonal & campus isolation",
+      "Unlimited departments, campuses & regional units",
+      "On-premise data center or sovereign cloud hosting",
+      "Strict regional, zonal & campus data isolation",
       "Custom finance & legacy data migration",
       "Dedicated implementation team & 24/7 SLA",
     ],
@@ -228,7 +227,7 @@ export const PRICING_TIERS: PricingTier[] = [
           {
             title: "Audit Trail & Role Matrix",
             detail:
-              "70+ granular permissions with complete actor, timestamp, and activity traceability.",
+              "200+ granular permissions with complete actor, timestamp, and activity traceability.",
           },
         ],
       },

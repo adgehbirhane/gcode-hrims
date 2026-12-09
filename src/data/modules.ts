@@ -1,220 +1,188 @@
 import type {
-  AnnouncementCard,
   EcosystemNode,
   PlatformStackPillar,
   RoleVoiceCard,
 } from "@/types/hrims";
 
-export const PLATFORM_HIGHLIGHTS: AnnouncementCard[] = [
-  {
-    id: "connected-workforce",
-    badge: "HQ to Branch & Campus",
-    title: "Multi-Layer Organization & Workforce Control",
-    description:
-      "Connect head offices, campuses, directorates, and regional-to-woreda tiers in one unified structure with strict authority-based access control.",
-    href: "/#pillar-hr-data",
-    ctaLabel: "Learn More",
-    imageSrc: "/images/announcement-org.svg",
-    imageAlt:
-      "gCODE HRIMS organizational hierarchy and employee directory preview",
-  },
-  {
-    id: "zero-reentry-payroll",
-    badge: "Attendance to Payroll",
-    title: "Stream Attendance, Advances & Back-Pay to Finance",
-    description:
-      "Sync manual logs, fingerprint (Ashara), and face-recognition attendance with overtime, salary advances, and back payments directly into monthly payroll.",
-    href: "/#pillar-payroll",
-    ctaLabel: "Learn More",
-    imageSrc: "/images/announcement-payroll.svg",
-    imageAlt: "gCODE HRIMS biometric attendance and automated payroll summary",
-  },
-  {
-    id: "bilingual-decisions",
-    badge: "4 Locales · Dual Calendar",
-    title: "Less Paperwork. More Efficiency. Better Governance.",
-    description:
-      "Operate natively across English, Amharic (አማርኛ), Afaan Oromo, and Tigrigna with synchronized Ethiopian and Gregorian calendars and live executive reports.",
-    href: "/#pillar-performance",
-    ctaLabel: "Learn More",
-    imageSrc: "/images/announcement-locales.svg",
-    imageAlt: "gCODE HRIMS workforce analytics and dual calendar overview",
-  },
-];
-
 export const PLATFORM_MODULES: PlatformStackPillar[] = [
   {
     id: "pillar-hr-data",
-    title: "Employees & Org Structure",
+    title: "Org Structure & Registry",
     summary:
-      "Your single source of truth from head office to branch and campus—uniting employee dossiers, 5-tier org trees, probation tracking, CR-80 ID badges, and statutory reports.",
+      "Model your entire institution from headquarters to regional directorates, campuses, workplaces, cost centers, and budgeted job positions.",
     iconName: "Network",
     imageSrc: "/images/hero-desktop-dashboard.png",
-    imageAlt: "gCODE HRIMS employee records and organizational hierarchy UI",
+    imageAlt: "gCODE HRIMS organizational structure and workforce registry",
     subFeatures: [
       {
         id: "employee-records",
-        title: "Employee Profiles & Probation",
+        title: "Centralized Staff Registry",
         description:
-          "Manage digital staff profiles, appointments, education, dependents, study & warranty tracking, and probation review workflows in one place.",
-        previewBadge: "Digital Dossier",
-        previewMetric: "Centralized Registry",
+          "Maintain verified personal records, dependents, education, work history, probation milestones, and contract status in one searchable directory.",
+        previewBadge: "Staff Registry",
+        previewMetric: "Single Source of Truth",
+        imageSrc: "/images/hero-desktop-employee-profile.png",
+        imageAlt: "gCODE HRIMS employee profile dossier and position details",
       },
       {
         id: "org-hierarchy",
-        title: "Org & Position Hierarchy",
+        title: "Multi-Tier Org & Positions",
         description:
-          "Model Sectors, Departments, Workplaces, Cost Centers, Job Titles, and multi-layer hierarchies from Region, Zone, and District down to Branch and Unit.",
-        previewBadge: "Multi-Layer Scope",
-        previewMetric: "Multi-Tier Scoping",
+          "Configure sectors, departments, campuses, job grades, and position reporting lines with real-time vacancy and headcount visibility.",
+        previewBadge: "Org Modeling",
+        previewMetric: "Position Budgeting",
+        imageSrc: "/images/announcement-org.svg",
+        imageAlt: "gCODE HRIMS organizational hierarchy",
       },
       {
         id: "automated-reporting",
-        title: "CR-80 ID Cards & Reports",
+        title: "Workforce & Statutory Reports",
         description:
-          "Generate centralized HR, Leave, Income Tax, Pension, Payroll Sheet, Bank Payroll, and Performance analytics alongside duplex Code-128 ID cards.",
-        previewBadge: "Executive Outputs",
-        previewMetric: "7 Core Reports",
+          "Generate instant headcount, gender, tenure, turnover, and statutory summary reports ready for leadership review.",
+        previewBadge: "Analytics Suite",
+        previewMetric: "Live Dashboards",
+        imageSrc: "/images/hero-desktop-dashboard.png",
+        imageAlt: "gCODE HRIMS executive workforce analytics dashboard",
       },
     ],
   },
   {
     id: "pillar-hiring",
-    title: "Recruitment & Career Portal",
+    title: "Public Careers & Merit Hiring",
     summary:
-      "Manage every step from manpower requests and public job portals to exam scoring, panel interviews, background checks, and day-one onboarding.",
+      "Publish approved openings to a public job portal, score written exams in bulk, and transition selected candidates straight into active staff.",
     iconName: "Briefcase",
     imageSrc: "/images/stack-hiring.svg",
-    imageAlt: "gCODE HRIMS applicant tracking and onboarding pipeline UI",
+    imageAlt: "gCODE HRIMS recruitment and public careers portal",
     subFeatures: [
       {
         id: "manpower-portal",
-        title: "Public Careers Portal",
+        title: "Public Job Portal",
         description:
-          "Publish verified vacancies online so candidates browse open positions and track application status in real time without manual calls.",
-        previewBadge: "Merit Hiring",
-        previewMetric: "Public Portal",
+          "Let citizens and candidates browse verified openings, submit credentials online, and track application progress with unique tracking codes.",
+        previewBadge: "Candidate Portal",
+        previewMetric: "Self-Service Tracking",
       },
       {
         id: "exam-interview",
-        title: "Exams, Interviews & Vetting",
+        title: "Bulk Exams & Panel Scoring",
         description:
-          "Process Manpower Requests, Vacancies, Applications, bulk Paper Exam recording, Panel Interviews, and Background Checks cleanly.",
-        previewBadge: "Committee Review",
-        previewMetric: "7-Stage Hiring",
+          "Record paper exam scores, shortlists, committee interview rubrics, and background vetting in one transparent audit-ready pipeline.",
+        previewBadge: "Merit Selection",
+        previewMetric: "Committee Rubrics",
       },
       {
         id: "onboarding-tasks",
-        title: "Day-One Onboarding",
+        title: "Direct Hire Conversion",
         description:
-          "Transition selected candidates straight into active employee dossiers, workplace assignments, and official CR-80 ID issuance.",
-        previewBadge: "Day-One Ready",
-        previewMetric: "Guided Onboarding",
+          "Convert approved offers directly into active employee appointments, workplace assignments, and official onboarding checklists.",
+        previewBadge: "Seamless Handoff",
+        previewMetric: "Zero Re-Typing",
       },
     ],
   },
   {
     id: "pillar-payroll",
-    title: "Attendance, Finance & Payroll",
+    title: "Finance Ledgers & Accounting",
     summary:
-      "Capture presence via manual registration, fingerprint (Ashara), or face recognition and connect HR inputs straight to monthly payroll and ledgers.",
+      "Bridge HR cost centers with double-entry Chart of Accounts, Position Accounts, General & Subsidiary Ledgers, and Journal Vouchers.",
     iconName: "Landmark",
     imageSrc: "/images/stack-payroll.svg",
-    imageAlt: "gCODE HRIMS biometric attendance and automated payroll UI",
+    imageAlt: "gCODE HRIMS double-entry finance and payroll accounting",
     subFeatures: [
       {
-        id: "biometric-time",
-        title: "Biometric Time Tracking",
-        description:
-          "Track daily attendance across manual entry, fingerprint (Ashara) devices, and facial recognition cameras aligned with department shift rules.",
-        previewBadge: "Live Attendance",
-        previewMetric: "Ashara & Face Sync",
-      },
-      {
         id: "hr-inputs-backpay",
-        title: "Payroll, Advances & Back-Pay",
+        title: "Finance HR Inputs Staging",
         description:
-          "Process salaries, overtime, loans, salary advances, penalties, and day/month prorated back payments through Finance HR Inputs and Maintenance.",
-        previewBadge: "Payroll Engine",
-        previewMetric: "Zero Re-Entry",
+          "Review approved overtime, salary advances, loan installments, and prorated back payments in an inspectable staging queue before posting.",
+        previewBadge: "Staging Queue",
+        previewMetric: "Verified Inputs",
       },
       {
         id: "payroll-automation",
-        title: "Chart of Accounts & Ledgers",
+        title: "Double-Entry Ledgers & Vouchers",
         description:
-          "Unify Position Accounts, Chart of Accounts, General & Subsidiary Ledgers, Journal Vouchers, Income Tax, Pension, and Bank Payroll sheets.",
-        previewBadge: "Finance Suite",
-        previewMetric: "Full Ledger Sync",
+          "Auto-generate balanced General Ledger postings, Subsidiary Ledgers, and Journal Vouchers mapped cleanly to Position Accounts.",
+        previewBadge: "Accounting Core",
+        previewMetric: "Balanced Ledgers",
+      },
+      {
+        id: "period-settlement",
+        title: "Period Lock & Audit Freeze",
+        description:
+          "Freeze finalized pay periods so retroactive adjustments prorate cleanly into the next cycle without altering closed financial history.",
+        previewBadge: "Period Control",
+        previewMetric: "Zero Drift",
       },
     ],
   },
   {
     id: "pillar-workflows",
-    title: "Request Desk & Approvals",
+    title: "1-to-N Approval Engine",
     summary:
-      "Digitize the entire employee lifecycle—handling leave, promotions, transfers, delegations, complaints, clearances, resignation, and retirement.",
+      "Route employee and supervisor requests across sequential institutional tiers with balance validation and clear escalation paths.",
     iconName: "ClipboardCheck",
     imageSrc: "/images/stack-workflows.svg",
-    imageAlt: "gCODE HRIMS digital leave and multi-step approval workflow UI",
+    imageAlt: "gCODE HRIMS multi-step approval routing engine",
     subFeatures: [
       {
         id: "request-desk",
-        title: "Leave, Transfer & Promotion",
+        title: "Configurable Approval Chains",
         description:
-          "Automate leave approvals and entitlements alongside inter-unit Transfer Management, Position Changes, and Promotion workflows.",
-        previewBadge: "Lifecycle Mobility",
-        previewMetric: "11 Request Desks",
+          "Define 1-to-N approval steps per request type—routing cleanly from direct supervisors to department heads, sector heads, HR, and finance.",
+        previewBadge: "Workflow Rules",
+        previewMetric: "Multi-Tier Routing",
       },
       {
         id: "approval-routing",
-        title: "Delegations & Complaints",
+        title: "Submit-on-Behalf & Notifications",
         description:
-          "Manage acting responsibility Delegations, employee Complaint submissions, Study Leave, and Discipline reviews through 1-to-N approval chains.",
-        previewBadge: "Approval Chain",
-        previewMetric: "1-to-N Routing",
+          "Empower supervisors and HR officers to initiate requests for field staff with real-time alerts and pending action queues.",
+        previewBadge: "Team Operations",
+        previewMetric: "Live Action Queue",
       },
       {
         id: "clearance-offboarding",
-        title: "Clearance & Separation",
+        title: "Policy & Balance Guardrails",
         description:
-          "Coordinate multi-department Clearance sign-offs plus structured Resignation and Retirement termination workflows with full audit history.",
-        previewBadge: "Exit Control",
-        previewMetric: "Clean Offboarding",
+          "Validate leave entitlements, loan caps, and acting delegation dates automatically before a request ever enters the queue.",
+        previewBadge: "Automated Checks",
+        previewMetric: "Policy Enforced",
       },
     ],
   },
   {
     id: "pillar-performance",
-    title: "Performance & Governance",
+    title: "Access Governance & Audit",
     summary:
-      "Drive merit appraisals and capacity building while safeguarding institutional data through authority-based access control and audit logs.",
+      "Protect sensitive institutional data with jurisdictional scoping, role-based permission gates, and complete activity audit trails.",
     iconName: "ShieldCheck",
     imageSrc: "/images/stack-performance.svg",
-    imageAlt: "gCODE HRIMS performance appraisals and governance UI",
+    imageAlt: "gCODE HRIMS role-based access governance and audit logs",
     subFeatures: [
       {
-        id: "appraisals",
-        title: "Appraisals & Criteria",
+        id: "rbac-governance",
+        title: "5-Tier Jurisdictional Isolation",
         description:
-          "Configure weighted appraisal criteria, assign evaluators cleanly, monitor capacity/training milestones, and print official evaluation reports.",
-        previewBadge: "Evaluation Cycle",
-        previewMetric: "Weighted Criteria",
+          "Enforce strict server-side boundaries across Region, Zone, District/Woreda, Kebele, and Organization Unit so each office sees only its own data.",
+        previewBadge: "Scoped Access",
+        previewMetric: "5 Governance Tiers",
       },
       {
-        id: "rbac-governance",
-        title: "User Roles & Access Scope",
+        id: "role-matrix",
+        title: "Granular Role Permissions",
         description:
-          "Enforce role-based permissions and strict Region, Zone, District/Woreda, Kebele, and Org-Unit access isolation across every action.",
-        previewBadge: "Data Isolation",
-        previewMetric: "5 Scope Tiers",
+          "Compose employee self-service with specialized HR, Finance, Clearance, and Executive roles using 200+ fine-grained permission gates.",
+        previewBadge: "RBAC Matrix",
+        previewMetric: "200+ Permissions",
       },
       {
         id: "audit-trail",
-        title: "System Logs, Jobs & Manual",
+        title: "System Logs & Built-In Manuals",
         description:
-          "Monitor System Audit Logs and BullMQ queues alongside native English, Amharic, Afaan Oromo, and Tigrigna interactive page manuals.",
-        previewBadge: "Governance",
-        previewMetric: "Full Traceability",
+          "Inspect immutable actor-and-timestamp audit trails alongside interactive on-screen manuals tailored to each module.",
+        previewBadge: "Traceability",
+        previewMetric: "Full Audit Log",
       },
     ],
   },
@@ -223,38 +191,38 @@ export const PLATFORM_MODULES: PlatformStackPillar[] = [
 export const ECOSYSTEM_NODES: EcosystemNode[] = [
   {
     id: "biometrics",
-    title: "Biometric & Face Auth",
-    subtitle: "Shift logs & face recognition",
+    title: "Biometric Gate Hardware",
+    subtitle: "Fingerprint (Ashara) & facial terminals synced on schedule",
     iconName: "ScanFace",
   },
   {
     id: "banks",
-    title: "Finance & Bank Sheets",
-    subtitle: "Ledgers, vouchers & transfers",
+    title: "Bank Disbursement Formats",
+    subtitle: "Export-ready salary transfer & remittance files for banks",
     iconName: "Landmark",
   },
   {
     id: "tax-pension",
-    title: "Tax & Pension Rules",
-    subtitle: "7 statutory & HR reports",
+    title: "Statutory Tax & Pension Rules",
+    subtitle: "Configurable national income tax brackets & pension rates",
     iconName: "FileCheck",
   },
   {
     id: "id-printers",
-    title: "CR-80 ID Card Studio",
-    subtitle: "Duplex cards with Code-128",
+    title: "CR-80 Card Printers",
+    subtitle: "Duplex thermal ID badges with Code-128 barcodes",
     iconName: "IdCard",
   },
   {
     id: "calendars",
-    title: "4 Locales · Dual Calendar",
-    subtitle: "EN / AM / OM / TI + ET & GC",
+    title: "4 Locales · Dual Calendars",
+    subtitle: "EN / AM / OM / TI interfaces with ET & GC date engines",
     iconName: "CalendarCheck",
   },
   {
     id: "hosting",
-    title: "5-Tier Scoped Access",
-    subtitle: "Region to Org-Unit isolation",
+    title: "Sovereign Infrastructure",
+    subtitle: "On-premise servers, private cloud & background job workers",
     iconName: "Lock",
   },
 ];
@@ -263,37 +231,37 @@ export const ROLE_VOICE_CARDS: RoleVoiceCard[] = [
   {
     id: "hr-director",
     role: "HR Director",
-    department: "Civil Service & People Operations",
+    department: "Workforce Strategy & Staffing",
     quote:
-      "Employee dossiers, probation reviews, 7-stage recruitment, and CR-80 ID cards sit inside one centralized registry—ending manual folder chasing across directorates.",
-    outcome: "Unified Workforce Registry",
+      "Gain real-time visibility into staffing gaps, probation milestones, and workforce turnover across every campus or branch so strategic hiring stays proactive.",
+    outcome: "Strategic Workforce Visibility",
     iconName: "Users",
   },
   {
     id: "finance-lead",
     role: "Finance & Payroll Head",
-    department: "Payroll, Accounts & Ledgers",
+    department: "Budgeting & Disbursement",
     quote:
-      "Overtime, attendance logs, loans, advances, and day/month back payments flow directly into Payroll Generation, Position Accounts, Journal Vouchers, and Bank Sheets.",
-    outcome: "Zero-Reconciliation Payroll",
+      "Verify departmental payroll budgets against approved positions before disbursement, ensuring clean statutory remittances and timely monthly closure.",
+    outcome: "Predictable Budget Control",
     iconName: "Landmark",
   },
   {
     id: "dept-manager",
     role: "Department Supervisor",
-    department: "Operations & Request Desk",
+    department: "Daily Unit Operations",
     quote:
-      "All 11 request desks—from leave and delegations to transfers and clearances—route automatically through approval chains with live fiscal balance validation.",
-    outcome: "11-Desk Paperless Flow",
+      "Monitor team attendance trends, act quickly on time-off or acting coverage requests, and keep unit productivity high without chasing signatures.",
+    outcome: "Agile Team Supervision",
     iconName: "ClipboardCheck",
   },
   {
     id: "it-admin",
     role: "IT & Governance Lead",
-    department: "Security & System Admin",
+    department: "Security & Infrastructure",
     quote:
-      "5-tier jurisdictional scoping (Region, Zone, District, Kebele, Org Unit), role permissions, System Logs, and BullMQ job queues keep enterprise data strictly isolated.",
-    outcome: "5-Tier Sovereign Control",
+      "Maintain strict jurisdictional data boundaries across offices, automate scheduled backups, and monitor system health in cloud or on-premise setups.",
+    outcome: "Reliable Infrastructure Control",
     iconName: "ShieldCheck",
   },
 ];

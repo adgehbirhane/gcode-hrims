@@ -9,6 +9,15 @@ export const demoRequestSchema = z.object({
     .string()
     .trim()
     .email("Please enter a valid institutional or work email address."),
+  phone: z
+    .string()
+    .trim()
+    .max(30, "Phone number must be 30 characters or fewer.")
+    .refine(
+      (val) => val.length === 0 || /^[+\d\s()-]{7,30}$/.test(val),
+      "Please enter a valid phone number.",
+    )
+    .optional(),
   organizationName: z
     .string()
     .trim()
@@ -20,8 +29,16 @@ export const demoRequestSchema = z.object({
     "public-enterprise",
     "other",
   ]),
-  employeeScale: z.enum(["under-500", "500-2500", "2500-10000", "10000-plus"]),
+  employeeScale: z.enum([
+    "under-500",
+    "500-2500",
+    "2500-5000",
+    "2500-10000",
+    "5000-plus",
+    "10000-plus",
+  ]),
   deploymentPreference: z.enum(["on-premise", "private-cloud", "managed-saas"]),
+  interestedModules: z.array(z.string().trim().max(80)).max(12).optional(),
   notes: z
     .string()
     .trim()

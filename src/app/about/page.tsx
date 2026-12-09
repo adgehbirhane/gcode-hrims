@@ -32,7 +32,9 @@ export default function AboutPage() {
       <section className="relative overflow-hidden bg-surface-container pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal immediate className="mx-auto max-w-2xl space-y-3 text-center">
-            <Badge variant="gold">About gCODE Technologies</Badge>
+            <Badge variant="gold">
+              About <span className="normal-case">gCODE</span> Technologies
+            </Badge>
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
               Our Story
             </h1>
@@ -49,12 +51,13 @@ export default function AboutPage() {
               delay={0.08}
               className="lg:col-span-6"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden border border-border bg-card shadow-[var(--elevation-3)]">
+              <div className="relative aspect-[3/2] w-full overflow-hidden border border-border bg-[#030359] shadow-[var(--elevation-3)]">
                 <Image
                   src="/images/announcement-org.svg"
                   alt="gCODE HRIMS organizational hierarchy and workforce directory"
                   fill
-                  className="object-cover"
+                  priority
+                  className="object-contain"
                 />
               </div>
             </Reveal>
@@ -65,8 +68,8 @@ export default function AboutPage() {
               delay={0.14}
               className="space-y-4 lg:col-span-6"
             >
-              <h2 className="text-3xl font-bold tracking-tight text-primary">
-                It&apos;s always been about people.
+              <h2 className="text-3xl font-bold tracking-tight text-[#030359] dark:text-white">
+                Built for civil service &amp; enterprise institutions.
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed">
                 gCODE Technologies created gCODE HRIMS with a clear mission: to
@@ -89,7 +92,7 @@ export default function AboutPage() {
               className="order-2 space-y-4 lg:order-1 lg:col-span-6"
             >
               <h2 className="text-3xl font-bold tracking-tight text-foreground">
-                People are the key to institutional success.
+                Accurate records power accountable teams.
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed">
                 Every public service mandate and organizational milestone
@@ -109,12 +112,12 @@ export default function AboutPage() {
               delay={0.08}
               className="order-1 lg:order-2 lg:col-span-6"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden border border-border bg-card shadow-brand-edge">
+              <div className="relative aspect-[2/1] w-full overflow-hidden border border-border bg-white shadow-brand-edge">
                 <Image
                   src="/images/hero-desktop-dashboard.png"
                   alt="gCODE HRIMS personnel records and staff profiles"
                   fill
-                  className="bg-[#f8f7fc] object-contain p-2 dark:bg-[#16082f]"
+                  className="object-contain"
                 />
               </div>
             </Reveal>
@@ -128,7 +131,7 @@ export default function AboutPage() {
             <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
               <Reveal direction="right" className="space-y-4 lg:col-span-5">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground">
-                  How we succeed matters.
+                  Engineering standards that endure.
                 </h2>
                 <p className="text-base text-muted-foreground leading-relaxed">
                   Our engineering and service values inform everything we build
@@ -139,12 +142,12 @@ export default function AboutPage() {
               </Reveal>
 
               <Reveal direction="left" delay={0.08} className="lg:col-span-7">
-                <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-card shadow-[var(--elevation-3)]">
+                <div className="relative aspect-[2/1] w-full overflow-hidden border border-border bg-white shadow-[var(--elevation-3)]">
                   <Image
                     src="/images/hero-desktop-employee-profile.png"
                     alt="gCODE HRIMS institutional command center"
                     fill
-                    className="object-cover object-top"
+                    className="object-contain"
                   />
                 </div>
               </Reveal>
@@ -153,9 +156,9 @@ export default function AboutPage() {
             <StaggerGrid className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {COMPANY_PILLARS.map((pillar) => (
                 <StaggerItem key={pillar.id} interactive>
-                  <Card className="h-full border-t-4 border-t-primary">
+                  <Card className="h-full border-t-4 border-t-[#030359] dark:border-t-[#f27c22]">
                     <CardHeader>
-                      <div className="flex size-11 items-center justify-center bg-primary/10 text-primary">
+                      <div className="flex size-11 items-center justify-center bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#fdba74]">
                         <ModuleIcon name={pillar.iconName} className="size-5" />
                       </div>
                       <CardTitle className="pt-2 text-lg">
@@ -175,7 +178,7 @@ export default function AboutPage() {
         <section id="methodology" className="bg-background py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="mx-auto max-w-2xl space-y-3 text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-primary">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">
                 Rollout Methodology
               </p>
               <h2 className="text-3xl font-bold tracking-tight text-foreground">
@@ -190,9 +193,9 @@ export default function AboutPage() {
             <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
               {IMPLEMENTATION_PHASES.map((item) => (
                 <StaggerItem key={item.phase} interactive>
-                  <Card className="h-full border-t-4 border-t-secondary">
+                  <Card className="h-full border-t-4 border-t-[#f27c22]">
                     <CardHeader>
-                      <p className="text-2xl font-bold text-primary">
+                      <p className="text-2xl font-bold text-[#d15f0c] dark:text-[#fdba74]">
                         {item.phase}
                       </p>
                       <CardTitle className="mt-1 text-lg">

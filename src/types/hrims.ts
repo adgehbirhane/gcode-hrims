@@ -32,23 +32,14 @@ export interface TopNavItem {
   columns?: MegaMenuColumn[];
 }
 
-export interface AnnouncementCard {
-  id: string;
-  badge: string;
-  title: string;
-  description: string;
-  href: string;
-  ctaLabel: string;
-  imageSrc: string;
-  imageAlt: string;
-}
-
 export interface StackSubFeature {
   id: string;
   title: string;
   description: string;
   previewBadge: string;
   previewMetric: string;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 export interface PlatformStackPillar {
@@ -143,4 +134,35 @@ export interface BlogPost {
   imageAlt: string;
   highlights: string[];
   sections: BlogArticleSection[];
+}
+
+export type LifecycleIconName =
+  | "UserPlus"
+  | "IdCard"
+  | "ScanFace"
+  | "CalendarCheck"
+  | "TrendingUp"
+  | "ArrowLeftRight"
+  | "UsersRound"
+  | "Banknote"
+  | "MessageSquareWarning"
+  | "Scale"
+  | "Wallet"
+  | "ClipboardCheck"
+  | "DoorOpen"
+  | "Archive";
+
+export interface LifecycleStage {
+  step: number;
+  id: string;
+  title: string;
+  phase:
+    | "Talent Acquisition & Setup"
+    | "Workforce Operations"
+    | "Payroll, Care & Compliance"
+    | "Exit & Closure";
+  summary: string;
+  iconName: LifecycleIconName;
+  items: string[];
+  analyticsFocus: string;
 }

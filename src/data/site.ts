@@ -4,9 +4,9 @@ import type { TopNavItem } from "@/types/hrims";
 export const SITE_CONFIG = {
   brandName: "gCODE HRIMS",
   companyName: "gCODE Technologies",
-  tagline: "Less Paperwork. More Efficiency. Better Governance!",
+  tagline: "Less Paperwork. More Efficiency. Better Governance.",
   description:
-    "From headquarters to branch, campus, and department—gCODE Multilayer HRIMS unifies recruitment, biometric & face-recognition attendance, 11 request desks, finance, and payroll across multi-tier institutions.",
+    "From headquarters to branch, campus, and department—gCODE HRIMS unifies recruitment, biometric & face-recognition attendance, employee request desks, finance, and payroll across multi-tier institutions.",
   email: "info@gcodetechnologies.com",
   salesEmail: "solutions@gcodetechnologies.com",
   phone: "+251 967 912 540",
@@ -31,13 +31,13 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
             label: "About Us",
             href: "/about",
             description:
-              "Learn about gCODE Technologies and our Multilayer HRIMS mission.",
+              "Learn about gCODE Technologies and our institutional HRIMS mission.",
           },
           {
             label: "Contact Us",
             href: "/contact",
             description:
-              "Schedule a product demo or speak directly with our engineers.",
+              "Schedule a live demonstration or speak directly with our specialists.",
           },
         ],
       },
@@ -54,23 +54,6 @@ export const TOP_NAV_ITEMS: TopNavItem[] = [
     href: "/blogs",
   },
 ];
-
-export const TRUSTED_CUSTOMERS = [
-  {
-    id: "dbu",
-    name: "Debre Birhan University",
-    category: "Public Higher Education",
-    logoSrc: "/images/customers/dbu-logo.png",
-    logoAlt: "Debre Birhan University logo",
-  },
-  {
-    id: "abukelemsis",
-    name: "North Shoa Diocese",
-    category: "Diocesan Administration",
-    logoSrc: "/images/customers/abukelemsis-logo.png",
-    logoAlt: "North Shoa Diocese logo",
-  },
-] as const;
 
 export const FOOTER_COLUMNS = [
   {

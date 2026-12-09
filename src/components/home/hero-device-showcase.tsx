@@ -153,9 +153,7 @@ export function HeroDeviceShowcase() {
         className="relative z-20 mt-4 hidden sm:mt-0 sm:block sm:absolute sm:-bottom-4 sm:left-0 sm:w-[35%] lg:w-[34%]"
       >
         <div className="relative flex items-end">
-          <div className="-mr-2 mb-3 h-28 w-4 -skew-x-12 bg-slate-900/90 shadow-md" />
-
-          <div className="w-full border-[5px] border-slate-900 bg-slate-900 shadow-[0_24px_50px_-12px_rgba(45,5,107,0.3)] dark:border-slate-800 dark:shadow-[0_24px_50px_-10px_rgba(17,1,43,0.78)]">
+          <div className="w-full border-[5px] border-slate-900 bg-slate-900 shadow-[0_24px_50px_-12px_rgba(3,3,89,0.3)] dark:border-slate-800 dark:shadow-[0_24px_50px_-10px_rgba(1,1,36,0.78)]">
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
               <Image
                 src="/images/hero-tablet-dashboard.png"
@@ -172,7 +170,7 @@ export function HeroDeviceShowcase() {
           </div>
         </div>
 
-        <div className="mt-1.5 ml-10 h-1.5 w-[55%] bg-gradient-to-r from-slate-800 via-slate-600 to-slate-900 shadow-md" />
+        <div className="mx-auto mt-1 h-1.5 w-[55%] bg-gradient-to-r from-slate-800 via-slate-600 to-slate-900 shadow-md" />
       </motion.div>
 
       {/* Right-foreground smartphone displaying Mobile Employee Profile */}

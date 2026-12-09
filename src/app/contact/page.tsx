@@ -54,36 +54,43 @@ export default function ContactPage() {
               <CardContent className="space-y-4 text-sm text-muted-foreground">
                 <a
                   href={`mailto:${SITE_CONFIG.salesEmail}`}
-                  className="flex items-center gap-3 transition-colors hover:text-primary"
+                  className="flex items-center gap-3 transition-colors hover:text-[#030359] dark:hover:text-[#fdba74]"
                 >
-                  <MailIcon className="size-4 text-primary" />
+                  <MailIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
                   <span>{SITE_CONFIG.salesEmail}</span>
                 </a>
                 <a
-                  href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
-                  className="flex items-center gap-3 transition-colors hover:text-primary"
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="flex items-center gap-3 transition-colors hover:text-[#030359] dark:hover:text-[#fdba74]"
                 >
-                  <PhoneIcon className="size-4 text-primary" />
+                  <MailIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
+                  <span>{SITE_CONFIG.email}</span>
+                </a>
+                <a
+                  href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
+                  className="flex items-center gap-3 transition-colors hover:text-[#030359] dark:hover:text-[#fdba74]"
+                >
+                  <PhoneIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
                   <span>{SITE_CONFIG.phone}</span>
                 </a>
                 <a
                   href={`tel:${SITE_CONFIG.secondaryPhone.replace(/\s+/g, "")}`}
-                  className="flex items-center gap-3 transition-colors hover:text-primary"
+                  className="flex items-center gap-3 transition-colors hover:text-[#030359] dark:hover:text-[#fdba74]"
                 >
-                  <PhoneIcon className="size-4 text-primary" />
+                  <PhoneIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
                   <span>{SITE_CONFIG.secondaryPhone}</span>
                 </a>
                 <div className="flex items-center gap-3">
-                  <MapPinIcon className="size-4 text-primary" />
+                  <MapPinIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
                   <span>{SITE_CONFIG.location}</span>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-t-4 border-t-primary">
+            <Card className="border-t-4 border-t-[#030359] dark:border-t-[#f27c22]">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <ShieldCheckIcon className="size-5 text-primary" />
+                  <ShieldCheckIcon className="size-5 text-[#030359] dark:text-[#fdba74]" />
                   What Your Demo Covers
                 </CardTitle>
               </CardHeader>
@@ -122,7 +129,10 @@ export default function ContactPage() {
         <FaqSection />
       </ScrollSectionBand>
       <ScrollSectionBand>
-        <CtaBanner />
+        <CtaBanner
+          secondaryHref="/pricing"
+          secondaryLabel="Explore Plans & Pricing"
+        />
       </ScrollSectionBand>
     </>
   );

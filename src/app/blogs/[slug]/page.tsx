@@ -69,20 +69,20 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           <Reveal immediate y={12} className="space-y-4">
             <Link
               href="/blogs"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary transition-colors hover:text-primary/80 dark:text-blue-200 dark:hover:text-white"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#030359] transition-colors hover:text-[#d15f0c] dark:text-blue-200 dark:hover:text-white"
             >
-              <ArrowLeftIcon className="size-3.5 text-secondary" />
+              <ArrowLeftIcon className="size-3.5 text-[#f27c22]" />
               <span>Back to Blogs</span>
             </Link>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Badge variant="gold">{post.category}</Badge>
               <span className="inline-flex items-center gap-1 text-xs text-muted-foreground dark:text-blue-100">
-                <CalendarIcon className="size-3.5 text-secondary" />
+                <CalendarIcon className="size-3.5 text-[#f27c22]" />
                 {post.publishedAt}
               </span>
               <span className="inline-flex items-center gap-1 text-xs text-muted-foreground dark:text-blue-100">
-                <ClockIcon className="size-3.5 text-secondary" />
+                <ClockIcon className="size-3.5 text-[#f27c22]" />
                 {post.readTime}
               </span>
             </div>
@@ -93,7 +93,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             <p className="text-base text-muted-foreground leading-relaxed dark:text-blue-100">
               {post.excerpt}
             </p>
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary/80 dark:text-blue-200">
+            <p className="text-xs font-semibold tracking-wide text-[#030359]/85 dark:text-blue-200">
               By {post.author}
             </p>
           </Reveal>
@@ -104,23 +104,25 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         <article className="bg-surface py-12 lg:py-16">
           <div className="mx-auto max-w-4xl space-y-10 px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-card shadow-[var(--elevation-3)]">
+              <div
+                className={
+                  post.imageSrc.includes("announcement-")
+                    ? "relative aspect-[3/2] w-full overflow-hidden border border-border bg-[#11012b] shadow-[var(--elevation-3)]"
+                    : "relative aspect-[4/3] w-full overflow-hidden border border-border bg-[#f7f4ff] shadow-[var(--elevation-3)] dark:bg-[#16082f]"
+                }
+              >
                 <Image
                   src={post.imageSrc}
                   alt={post.imageAlt}
                   fill
-                  className={
-                    post.imageSrc.endsWith(".png")
-                      ? "bg-[#f8f7fc] object-contain p-2 dark:bg-[#16082f]"
-                      : "object-cover"
-                  }
+                  className="object-contain p-2"
                   priority
                 />
               </div>
             </Reveal>
 
-            <Reveal className="border border-primary/20 bg-surface-container-low p-6">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-primary">
+            <Reveal className="border border-[#030359]/20 bg-surface-container-low p-6 dark:border-blue-300/20">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#030359] dark:text-[#fdba74]">
                 Key Takeaways
               </h2>
               <ul className="mt-3 space-y-2.5">
@@ -129,7 +131,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     key={point}
                     className="flex items-start gap-2.5 text-sm text-foreground"
                   >
-                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-secondary" />
+                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
                     <span>{point}</span>
                   </li>
                 ))}

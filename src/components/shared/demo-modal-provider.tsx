@@ -4,7 +4,12 @@ import { createContext, useCallback, useContext, useState } from "react";
 
 import { DemoRequestForm } from "@/components/forms/demo-request-form";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 interface DemoModalContextValue {
   openDemoModal: (interests?: string[]) => void;
@@ -42,17 +47,20 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
       {children}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-2xl">
-          <div className="mb-5 space-y-2 border-b border-border pb-4 pr-6">
-            <Badge variant="gold">gCODE HRIMS · Guided Walkthrough</Badge>
-            <DialogTitle className="text-2xl font-bold text-foreground">
-              Get Your Free Institutional Demo
+        <DialogContent className="max-w-2xl p-5 sm:p-6">
+          <div className="mb-3 space-y-1.5 border-b border-border pb-3 pr-6">
+            <Badge variant="gold">
+              <span className="normal-case">gCODE</span> HRIMS · Guided
+              Walkthrough
+            </Badge>
+            <DialogTitle className="text-xl font-bold text-foreground sm:text-2xl">
+              Request an Institutional Demo
             </DialogTitle>
-            <p className="text-sm text-muted-foreground">
+            <DialogDescription>
               See how gCODE Technologies HRIMS brings employee records,
               biometric attendance, approvals, and payroll together in one
               unified system.
-            </p>
+            </DialogDescription>
           </div>
           <DemoRequestForm compact initialInterests={interests} />
         </DialogContent>

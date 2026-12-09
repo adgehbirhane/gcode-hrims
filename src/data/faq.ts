@@ -5,7 +5,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "what-does-gcode-hrims-do",
     question: "What does gCODE HRIMS do?",
     answer:
-      "gCODE HRIMS is an end-to-end Human Resource & Finance Information Management System built by gCODE Technologies. It combines 5-tier organizational modeling, employee dossiers, 7-stage recruitment with a public careers portal, biometric attendance, 11 employee request desks, performance appraisals, CR-80 ID card printing, double-entry finance ledgers, and automated payroll.",
+      "gCODE HRIMS is an end-to-end Human Resource Information Management System engineered by gCODE Technologies. It combines 5-tier organizational modeling, employee dossiers, 7-stage recruitment with a public careers portal, biometric attendance, 11 employee request desks, performance appraisals, CR-80 ID card printing, double-entry finance ledgers, and automated payroll.",
   },
   {
     id: "does-gcode-hrims-do-payroll",
@@ -40,7 +40,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       "5-level hierarchical data scoping (Region, Zone, District, Kebele, Org Unit)",
       "Granular role-based permission gates across HR, Finance, and Admin modules",
       "Configurable 1-to-N approval workflows with immutable step tracking",
-      "System Audit Logs, BullMQ job monitoring, and built-in interactive manuals",
+      "System Audit Logs, automated job monitoring, and built-in interactive manuals",
     ],
   },
 ];

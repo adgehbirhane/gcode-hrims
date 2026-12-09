@@ -21,7 +21,7 @@ export default function NotFound() {
           Explore our platform overview, pricing plans, or schedule a live demo.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Button asChild variant="secondary" size="lg">
+          <Button asChild size="lg">
             <Link href="/">
               <ArrowLeftIcon className="size-4" />
               <span>Return Home</span>
@@ -31,11 +31,11 @@ export default function NotFound() {
             asChild
             variant="outline"
             size="lg"
-            className="border-border bg-card/85 text-foreground hover:border-primary/50 hover:bg-card dark:border-white/30 dark:bg-white/5 dark:text-white dark:hover:border-white/60 dark:hover:bg-white/10"
+            className="border-border bg-card/85 text-foreground hover:border-[#030359]/50 hover:bg-card dark:border-white/30 dark:bg-white/5 dark:text-white dark:hover:border-white/60 dark:hover:bg-white/10"
           >
             <Link href="/contact">
-              <span>Get a Free Demo</span>
-              <ArrowRightIcon className="size-4 text-secondary" />
+              <span>Request a Demo</span>
+              <ArrowRightIcon className="size-4 text-[#f27c22]" />
             </Link>
           </Button>
         </div>

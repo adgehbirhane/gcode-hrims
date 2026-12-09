@@ -7,7 +7,7 @@ interface SectionCurveProps {
 }
 
 /**
- * Sweeping organic SVG wave divider mirroring BambooHR's curved section caps.
+ * Sweeping organic SVG wave divider between page sections.
  */
 export function SectionCurve({
   className,

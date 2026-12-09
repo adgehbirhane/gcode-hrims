@@ -5,12 +5,7 @@ import { ArrowRightIcon, CheckCircle2Icon } from "lucide-react";
 import { useState } from "react";
 
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
-import {
-  EASE_ORGANIC,
-  Reveal,
-  StaggerGrid,
-  StaggerItem,
-} from "@/components/shared/motion";
+import { EASE_ORGANIC, Reveal } from "@/components/shared/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -20,14 +15,14 @@ import { cn } from "@/lib/utils";
 const HEADCOUNT_BANDS = [
   { id: "under-500", label: "Under 500 Staff" },
   { id: "500-2500", label: "500 – 2,500 Staff" },
-  { id: "2500-10000", label: "2,500 – 10,000 Staff" },
-  { id: "10000-plus", label: "10,000+ Multi-Tier" },
+  { id: "2500-5000", label: "2,500 – 5,000 Staff" },
+  { id: "5000-plus", label: "5,000+ & Multi-Tier" },
 ] as const;
 
 const ADD_ONS = [
   { id: "payroll", label: "Automated Payroll & Statutory Tax" },
   { id: "biometrics", label: "Biometric Face & Gate Attendance" },
-  { id: "id-cards", label: "Official Staff ID Card Printing" },
+  { id: "isolation", label: "Multi-Campus & Regional Isolation" },
 ] as const;
 
 export function PricingEstimator() {
@@ -51,131 +46,102 @@ export function PricingEstimator() {
     HEADCOUNT_BANDS.find((b) => b.id === headcount)?.label ??
     "500 – 2,500 Staff";
 
-  const requiresProAddOn = selectedAddOns.some(
-    (item) => item !== "Official Staff ID Card Printing",
-  );
+  const requiresEnterprise =
+    headcount === "5000-plus" ||
+    selectedAddOns.includes("Multi-Campus & Regional Isolation");
+  const requiresPro =
+    selectedAddOns.includes("Automated Payroll & Statutory Tax") ||
+    selectedAddOns.includes("Biometric Face & Gate Attendance");
 
-  const recommendedPlanId =
-    headcount === "10000-plus" || headcount === "2500-10000"
-      ? "enterprise"
-      : headcount === "under-500" && !requiresProAddOn
-        ? "core"
-        : "pro";
+  const recommendedPlanId = requiresEnterprise
+    ? "enterprise"
+    : headcount === "under-500" && !requiresPro
+      ? "core"
+      : "pro";
 
   const recommendedPlanName =
     PRICING_TIERS.find((t) => t.id === recommendedPlanId)?.name ?? "Pro";
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <Reveal className="mx-auto max-w-3xl text-center">
-        <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Plans and pricing for every organization
-        </h2>
-        <p className="mt-3 text-base text-muted-foreground">
-          Compare gCODE HRIMS editions or tailor your workforce size and hosting
-          options below.
-        </p>
-      </Reveal>
-
-      {/* BambooHR-style 3-Column Comparison Tables */}
-      <StaggerGrid className="mt-12 grid gap-6 lg:grid-cols-3">
+    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      {/* Minimal 3-Column Edition Comparison */}
+      <div className="grid gap-6 lg:grid-cols-3">
         {PRICING_TIERS.map((tier) => {
           const isMatch = tier.id === recommendedPlanId;
+          const hostingSummary =
+            tier.id === "enterprise"
+              ? "On-Premise or Sovereign Cloud"
+              : hosting === "on-premise"
+                ? "On-Premise or Managed Cloud"
+                : "Managed Cloud";
           return (
-            <StaggerItem key={tier.id} interactive>
-              <div
-                className={cn(
-                  "flex h-full flex-col border bg-card shadow-[var(--elevation-1)]",
-                  isMatch
-                    ? "border-2 border-primary shadow-brand-edge"
-                    : "border-border",
-                )}
-              >
-                {/* Plan Header Block */}
-                <div className="border-b border-border p-7 text-center">
-                  <div className="flex items-center justify-center gap-2">
-                    <h3 className="text-2xl font-bold text-foreground">
-                      {tier.name}
-                    </h3>
-                    {isMatch ? <Badge variant="gold">Best Fit</Badge> : null}
-                  </div>
-                  <p className="mt-2 text-lg font-bold text-primary">
-                    {tier.scopeLabel}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {hosting === "on-premise"
-                      ? "On-Premise or Cloud"
-                      : "Managed Cloud"}
-                  </p>
-
-                  <Button
-                    type="button"
-                    variant={isMatch ? "default" : "outline"}
-                    className="mt-5 w-full"
-                    onClick={() =>
-                      openDemoModal([`${tier.name} Plan`, headcountLabel])
-                    }
-                  >
-                    {tier.ctaLabel}
-                    <ArrowRightIcon className="size-4" />
-                  </Button>
-
-                  <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-                    {tier.tagline}
-                  </p>
+            <div
+              key={tier.id}
+              className={cn(
+                "flex h-full flex-col border bg-card shadow-[var(--elevation-1)] transition-transform duration-200 hover:-translate-y-1",
+                isMatch
+                  ? "border-2 border-[#f27c22] shadow-brand-edge"
+                  : "border-border",
+              )}
+            >
+              {/* Plan Header */}
+              <div className="border-b border-border p-6">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-2xl font-bold text-foreground">
+                    {tier.name}
+                  </h2>
+                  {isMatch ? <Badge variant="gold">Best Fit</Badge> : null}
                 </div>
+                <p className="mt-2 text-lg font-bold text-[#030359] dark:text-blue-200">
+                  {tier.scopeLabel}
+                </p>
+                <p className="mt-1 text-xs font-medium text-muted-foreground">
+                  Custom Institutional Quote · {hostingSummary}
+                </p>
 
-                {/* Includes Header */}
-                <div className="border-b border-border bg-surface-container px-7 py-3 text-xs font-bold uppercase tracking-wider text-foreground">
+                <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+                  {tier.tagline}
+                </p>
+
+                <Button
+                  type="button"
+                  variant={isMatch ? "default" : "outline"}
+                  className="mt-5 w-full"
+                  onClick={() =>
+                    openDemoModal([`${tier.name} Plan`, headcountLabel])
+                  }
+                >
+                  {tier.ctaLabel}
+                  <ArrowRightIcon className="size-4" />
+                </Button>
+              </div>
+
+              {/* Concise Key Deliverables */}
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#030359] dark:text-[#fdba74]">
                   {tier.includesHeader}
-                </div>
-
-                {/* Scannable Key Features Summary */}
-                <ul className="space-y-2 border-b border-border bg-surface-container-low/50 px-7 py-5 text-xs text-foreground">
+                </p>
+                <ul className="mt-4 space-y-2.5 text-sm text-foreground">
                   {tier.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2">
-                      <CheckCircle2Icon className="mt-0.5 size-3.5 shrink-0 text-secondary" />
+                    <li key={feat} className="flex items-start gap-2.5">
+                      <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
                       <span className="leading-snug">{feat}</span>
                     </li>
                   ))}
                 </ul>
-
-                {/* Categorized Comparison Rows */}
-                <div className="flex-1 divide-y divide-border">
-                  {tier.groups.map((group) => (
-                    <div key={group.category} className="p-7 space-y-4">
-                      <div className="flex items-center gap-2 text-sm font-bold text-primary">
-                        <CheckCircle2Icon className="size-4 shrink-0" />
-                        <span>{group.category}</span>
-                      </div>
-                      <div className="space-y-3 pl-6">
-                        {group.items.map((item) => (
-                          <div key={item.title} className="space-y-0.5 text-xs">
-                            <p className="font-bold text-foreground">
-                              {item.title}
-                            </p>
-                            <p className="text-muted-foreground leading-relaxed">
-                              {item.detail}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
-            </StaggerItem>
+            </div>
           );
         })}
-      </StaggerGrid>
+      </div>
 
-      {/* Interactive Workforce & Add-On Quote Estimator */}
-      <Reveal className="mt-14 border border-border bg-surface-container p-6 sm:p-8 shadow-[var(--elevation-1)]">
+      {/* Compact Plan Recommender */}
+      <Reveal className="mt-12 border border-border bg-surface-container p-6 shadow-[var(--elevation-1)] sm:p-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
           <div className="space-y-4 lg:col-span-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-widest text-primary">
-                Tailor Your Estimate
+              <p className="text-xs font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">
+                Plan Recommender
               </p>
               <button
                 type="button"
@@ -187,14 +153,14 @@ export function PricingEstimator() {
                     "Biometric Face & Gate Attendance",
                   ]);
                 }}
-                className="text-xs font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+                className="text-xs font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-[#030359] hover:underline dark:hover:text-[#fdba74]"
               >
                 Reset defaults
               </button>
             </div>
-            <h3 className="text-2xl font-bold text-foreground">
-              Configure workforce size, hosting &amp; add-on capabilities
-            </h3>
+            <h2 className="text-2xl font-bold text-foreground">
+              Match your workforce size, hosting &amp; modules
+            </h2>
 
             <div className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -212,8 +178,8 @@ export function PricingEstimator() {
                       className={cn(
                         "relative border px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98]",
                         isActive
-                          ? "border-primary/35 text-primary dark:border-primary/50 dark:text-white"
-                          : "border-border bg-card text-foreground hover:border-primary/40 hover:text-primary",
+                          ? "border-[#030359]/35 text-[#030359] dark:border-[#f27c22]/50 dark:text-white"
+                          : "border-border bg-card text-foreground hover:border-[#030359]/40 hover:text-[#030359] dark:hover:text-[#fdba74]",
                       )}
                     >
                       {isActive ? (
@@ -221,12 +187,12 @@ export function PricingEstimator() {
                           <motion.span
                             layoutId="pricing-headcount-bg"
                             transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                            className="absolute inset-0 bg-primary/[0.08] dark:bg-primary/20"
+                            className="absolute inset-0 bg-[#030359]/[0.08] dark:bg-blue-400/20"
                           />
                           <motion.span
                             layoutId="pricing-headcount-line"
                             transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                            className="absolute inset-x-0 bottom-0 h-[2px] bg-primary dark:bg-secondary"
+                            className="absolute inset-x-0 bottom-0 h-[2px] bg-[#f27c22]"
                           />
                         </>
                       ) : null}
@@ -242,7 +208,7 @@ export function PricingEstimator() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Hosting Environment
                 </p>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   {(
                     [
                       { id: "cloud", label: "Managed Cloud" },
@@ -259,8 +225,8 @@ export function PricingEstimator() {
                         className={cn(
                           "relative border px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98]",
                           isActive
-                            ? "border-primary/35 text-primary dark:border-primary/50 dark:text-white"
-                            : "border-border bg-card text-foreground hover:border-primary/40 hover:text-primary",
+                            ? "border-[#030359]/35 text-[#030359] dark:border-[#f27c22]/50 dark:text-white"
+                            : "border-border bg-card text-foreground hover:border-[#030359]/40 hover:text-[#030359] dark:hover:text-[#fdba74]",
                         )}
                       >
                         {isActive ? (
@@ -271,7 +237,7 @@ export function PricingEstimator() {
                                 duration: 0.25,
                                 ease: EASE_ORGANIC,
                               }}
-                              className="absolute inset-0 bg-primary/[0.08] dark:bg-primary/20"
+                              className="absolute inset-0 bg-[#030359]/[0.08] dark:bg-blue-400/20"
                             />
                             <motion.span
                               layoutId="pricing-hosting-line"
@@ -279,7 +245,7 @@ export function PricingEstimator() {
                                 duration: 0.25,
                                 ease: EASE_ORGANIC,
                               }}
-                              className="absolute inset-x-0 bottom-0 h-[2px] bg-primary dark:bg-secondary"
+                              className="absolute inset-x-0 bottom-0 h-[2px] bg-[#f27c22]"
                             />
                           </>
                         ) : null}
@@ -292,7 +258,7 @@ export function PricingEstimator() {
 
               <div className="space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Optional Add-Ons
+                  Optional Modules
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {ADD_ONS.map((addon) => {
@@ -307,8 +273,8 @@ export function PricingEstimator() {
                         className={cn(
                           "border px-3 py-1.5 text-xs font-medium transition-colors",
                           active
-                            ? "border-primary/40 border-b-2 border-b-primary bg-primary/[0.08] font-semibold text-primary dark:border-primary/50 dark:border-b-secondary dark:bg-primary/20 dark:text-white"
-                            : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground",
+                            ? "border-[#030359] border-b-2 border-b-[#f27c22] bg-[#030359]/[0.08] font-semibold text-[#030359] dark:border-[#f27c22] dark:bg-[#f27c22]/20 dark:text-white"
+                            : "border-border bg-card text-muted-foreground hover:border-[#030359]/40 hover:text-foreground",
                         )}
                       >
                         {active ? "✓ " : "+ "}
@@ -336,18 +302,18 @@ export function PricingEstimator() {
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {hosting === "on-premise"
-                    ? "On-Premise Sovereign Server Deployment"
+                    ? "On-Premise Sovereign Deployment"
                     : "High-Availability Managed Cloud"}
                 </p>
                 <p className="mt-3 text-xs font-semibold text-foreground">
-                  {selectedAddOns.length} add-on
-                  {selectedAddOns.length === 1 ? "" : "s"} included
+                  {selectedAddOns.length} module
+                  {selectedAddOns.length === 1 ? "" : "s"} selected
                 </p>
                 {selectedAddOns.length > 0 ? (
                   <ul className="mt-2 space-y-1 text-[11px] text-muted-foreground">
                     {selectedAddOns.map((addon) => (
                       <li key={addon} className="flex items-center gap-1.5">
-                        <CheckCircle2Icon className="size-3 shrink-0 text-primary" />
+                        <CheckCircle2Icon className="size-3 shrink-0 text-[#f27c22]" />
                         <span>{addon}</span>
                       </li>
                     ))}
@@ -368,7 +334,7 @@ export function PricingEstimator() {
                 ])
               }
             >
-              Get Free Price Quote
+              Request Custom Quote
               <ArrowRightIcon className="size-4" />
             </Button>
           </div>

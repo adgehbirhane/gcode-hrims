@@ -2,16 +2,12 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  AsteriskIcon,
-  CheckCircle2Icon,
-  Loader2Icon,
-  SendIcon,
-} from "lucide-react";
+import { CheckCircle2Icon, Loader2Icon, SendIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { EASE_ORGANIC } from "@/components/shared/motion";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, SelectField, Textarea } from "@/components/ui/input";
@@ -30,80 +26,95 @@ const QUICK_MODULES = [
   "CR-80 ID Cards",
 ] as const;
 
+const EMPTY_INTERESTS: string[] = [];
+
 interface DemoRequestFormProps {
   initialInterests?: string[];
   compact?: boolean;
+  mode?: "demo" | "quote";
 }
 
 export function DemoRequestForm({
-  initialInterests = [],
+  initialInterests = EMPTY_INTERESTS,
   compact = false,
+  mode = "demo",
 }: DemoRequestFormProps) {
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const [pickedModules, setPickedModules] =
     useState<string[]>(initialInterests);
 
-  const defaultNotes =
-    initialInterests.length > 0
-      ? `Interested in: ${initialInterests.join(", ")}`
-      : "";
+  const interestsKey = initialInterests.join("\0");
+  const isQuoteMode = mode === "quote";
 
   const {
     register,
     handleSubmit,
     reset,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<DemoRequestInput>({
     resolver: zodResolver(demoRequestSchema),
     defaultValues: {
+      phone: "",
       sectorType: "civil-service",
       employeeScale: "500-2500",
       deploymentPreference: "on-premise",
-      notes: defaultNotes,
+      notes: "",
     },
   });
 
   useEffect(() => {
-    if (initialInterests.length > 0) {
-      setPickedModules(initialInterests);
-      setValue("notes", `Interested in: ${initialInterests.join(", ")}`);
-    }
-  }, [initialInterests, setValue]);
+    setPickedModules(interestsKey ? interestsKey.split("\0") : EMPTY_INTERESTS);
+  }, [interestsKey]);
 
   function toggleQuickModule(label: string) {
-    setPickedModules((prev) => {
-      const next = prev.includes(label)
+    setPickedModules((prev) =>
+      prev.includes(label)
         ? prev.filter((item) => item !== label)
-        : [...prev, label];
-      setValue(
-        "notes",
-        next.length > 0 ? `Interested in: ${next.join(", ")}` : "",
-      );
-      return next;
-    });
+        : [...prev, label],
+    );
   }
 
   async function onSubmit(data: DemoRequestInput) {
     setServerError(null);
     try {
+      const payloadBody: DemoRequestInput = {
+        ...data,
+        interestedModules: pickedModules.length > 0 ? pickedModules : undefined,
+      };
       const res = await fetch("/api/demo-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(payloadBody),
       });
 
       if (!res.ok) {
-        setServerError(
-          "Unable to submit your request right now. Please try again.",
-        );
+        let message =
+          "Unable to submit your request right now. Please review your details and try again.";
+        try {
+          const errPayload = (await res.json()) as {
+            error?: string;
+            issues?: Record<string, string[] | undefined>;
+          };
+          const firstIssue = errPayload.issues
+            ? Object.values(errPayload.issues).flat().find(Boolean)
+            : undefined;
+          if (firstIssue) {
+            message = firstIssue;
+          } else if (errPayload.error) {
+            message = errPayload.error;
+          }
+        } catch {
+          // Keep fallback error message if response body is not JSON.
+        }
+        setServerError(message);
         return;
       }
 
       const payload = (await res.json()) as { referenceId: string };
       setSubmittedRef(payload.referenceId);
       reset();
+      setPickedModules(initialInterests);
     } catch {
       setServerError(
         "Network error while submitting your request. Please check your connection and try again.",
@@ -127,7 +138,9 @@ export function DemoRequestForm({
                 <CheckCircle2Icon className="size-7" />
               </div>
               <h2 className="text-2xl font-bold text-foreground">
-                Demo Request Received
+                {isQuoteMode
+                  ? "Quote Request Received"
+                  : "Demo Request Received"}
               </h2>
               <p className="text-sm text-muted-foreground">
                 Reference ID:{" "}
@@ -158,32 +171,51 @@ export function DemoRequestForm({
           <Card className={compact ? "border-0 shadow-none" : undefined}>
             {!compact ? (
               <CardHeader>
-                <CardTitle>Get Your Free HRIMS Demo</CardTitle>
+                <CardTitle>
+                  {isQuoteMode
+                    ? "Request a Custom Quote"
+                    : "Schedule Your HRIMS Demo"}
+                </CardTitle>
               </CardHeader>
             ) : null}
             <CardContent className={compact ? "p-0" : undefined}>
               <form
                 onSubmit={handleSubmit(onSubmit)}
-                className="space-y-4"
+                className={compact ? "space-y-3" : "space-y-4"}
                 noValidate
               >
+                {compact && pickedModules.length > 0 ? (
+                  <div className="space-y-1.5 border border-border bg-surface-container-low p-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Selected Scope
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {pickedModules.map((item) => (
+                        <Badge key={item} variant="gold">
+                          {item}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
                     <label
                       htmlFor="fullName"
                       className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                     >
-                      <AsteriskIcon
-                        aria-hidden="true"
-                        strokeWidth={2.5}
-                        className="size-3.5 shrink-0 text-destructive"
-                      />
-                      Full Name
+                      <span>Full Name</span>
+                      <span aria-hidden="true" className="text-destructive">
+                        *
+                      </span>
                     </label>
                     <Input
                       id="fullName"
+                      required
+                      aria-required="true"
                       autoComplete="name"
-                      placeholder="Abebe Bikila"
+                      placeholder="e.g., Selamawit Tadesse"
                       aria-invalid={Boolean(errors.fullName)}
                       {...register("fullName")}
                     />
@@ -199,18 +231,19 @@ export function DemoRequestForm({
                       htmlFor="workEmail"
                       className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                     >
-                      <AsteriskIcon
-                        aria-hidden="true"
-                        strokeWidth={2.5}
-                        className="size-3.5 shrink-0 text-destructive"
-                      />
-                      Work Email
+                      <span>Work Email</span>
+                      <span aria-hidden="true" className="text-destructive">
+                        *
+                      </span>
                     </label>
                     <Input
                       id="workEmail"
                       type="email"
+                      inputMode="email"
+                      required
+                      aria-required="true"
                       autoComplete="email"
-                      placeholder="name@institution.gov.et"
+                      placeholder="you@institution.gov.et"
                       aria-invalid={Boolean(errors.workEmail)}
                       {...register("workEmail")}
                     />
@@ -222,33 +255,63 @@ export function DemoRequestForm({
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="organizationName"
-                    className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
-                  >
-                    <AsteriskIcon
-                      aria-hidden="true"
-                      strokeWidth={2.5}
-                      className="size-3.5 shrink-0 text-destructive"
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="organizationName"
+                      className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                    >
+                      <span>Institution / Organization</span>
+                      <span aria-hidden="true" className="text-destructive">
+                        *
+                      </span>
+                    </label>
+                    <Input
+                      id="organizationName"
+                      required
+                      aria-required="true"
+                      autoComplete="organization"
+                      placeholder="e.g., Ministry of Finance"
+                      aria-invalid={Boolean(errors.organizationName)}
+                      {...register("organizationName")}
                     />
-                    Institution / Organization Name
-                  </label>
-                  <Input
-                    id="organizationName"
-                    autoComplete="organization"
-                    placeholder="Ministry / University / Regional Bureau"
-                    aria-invalid={Boolean(errors.organizationName)}
-                    {...register("organizationName")}
-                  />
-                  {errors.organizationName ? (
-                    <p className="text-xs text-destructive">
-                      {errors.organizationName.message}
-                    </p>
-                  ) : null}
+                    {errors.organizationName ? (
+                      <p className="text-xs text-destructive">
+                        {errors.organizationName.message}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="phone"
+                      className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                    >
+                      Phone Number (Optional)
+                    </label>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      placeholder="+251 911 234 567"
+                      aria-invalid={Boolean(errors.phone)}
+                      {...register("phone")}
+                    />
+                    {errors.phone ? (
+                      <p className="text-xs text-destructive">
+                        {errors.phone.message}
+                      </p>
+                    ) : null}
+                  </div>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-3">
+                <div
+                  className={cn(
+                    "grid gap-3",
+                    compact ? "sm:grid-cols-2" : "sm:grid-cols-3",
+                  )}
+                >
                   <div className="space-y-1.5">
                     <label
                       htmlFor="sectorType"
@@ -284,12 +347,14 @@ export function DemoRequestForm({
                     >
                       <option value="under-500">Under 500</option>
                       <option value="500-2500">500 – 2,500</option>
-                      <option value="2500-10000">2,500 – 10,000</option>
-                      <option value="10000-plus">10,000+</option>
+                      <option value="2500-5000">2,500 – 5,000</option>
+                      <option value="5000-plus">5,000+ Multi-Tier</option>
                     </SelectField>
                   </div>
 
-                  <div className="space-y-1.5">
+                  <div
+                    className={cn("space-y-1.5", compact && "sm:col-span-2")}
+                  >
                     <label
                       htmlFor="deploymentPreference"
                       className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
@@ -302,7 +367,7 @@ export function DemoRequestForm({
                     >
                       <option value="on-premise">On-Premise Server</option>
                       <option value="private-cloud">Private Cloud</option>
-                      <option value="managed-saas">Managed SaaS</option>
+                      <option value="managed-saas">Managed Cloud</option>
                     </SelectField>
                   </div>
                 </div>
@@ -310,7 +375,7 @@ export function DemoRequestForm({
                 {!compact ? (
                   <div className="space-y-2">
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Quick-Select Focus Areas
+                      Focus Areas (Optional)
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {QUICK_MODULES.map((mod) => {
@@ -325,7 +390,7 @@ export function DemoRequestForm({
                             className={cn(
                               "border px-2.5 py-1 text-xs font-medium transition-colors",
                               active
-                                ? "border-primary/40 border-b-2 border-b-primary bg-primary/[0.08] font-semibold text-primary dark:border-primary/50 dark:border-b-secondary dark:bg-primary/20 dark:text-white"
+                                ? "border-primary bg-primary/12 font-semibold text-primary dark:border-secondary dark:bg-secondary/20 dark:text-white"
                                 : "border-border bg-surface-container-low text-muted-foreground hover:border-primary/40 hover:text-foreground",
                             )}
                           >
@@ -343,11 +408,11 @@ export function DemoRequestForm({
                     htmlFor="notes"
                     className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                   >
-                    Priority Modules or Notes
+                    Additional Notes (Optional)
                   </label>
                   <Textarea
                     id="notes"
-                    placeholder="Tell us about your organization's priorities, workforce size, or rollout timeline..."
+                    placeholder="Share your organization's priorities, branch count, or preferred rollout timeline..."
                     aria-invalid={Boolean(errors.notes)}
                     {...register("notes")}
                   />
@@ -381,7 +446,7 @@ export function DemoRequestForm({
                   ) : (
                     <>
                       <SendIcon className="size-4" />
-                      Get My Free Demo
+                      {isQuoteMode ? "Request Custom Quote" : "Request a Demo"}
                     </>
                   )}
                 </Button>

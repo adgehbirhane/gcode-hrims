@@ -6,6 +6,7 @@ import {
   CalendarIcon,
   ClockIcon,
   SearchIcon,
+  XIcon,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,7 +34,9 @@ export function BlogsExplorer() {
     return (
       post.title.toLowerCase().includes(normalizedQuery) ||
       post.excerpt.toLowerCase().includes(normalizedQuery) ||
-      post.category.toLowerCase().includes(normalizedQuery)
+      post.category.toLowerCase().includes(normalizedQuery) ||
+      post.author.toLowerCase().includes(normalizedQuery) ||
+      post.highlights.some((h) => h.toLowerCase().includes(normalizedQuery))
     );
   });
 
@@ -54,8 +57,8 @@ export function BlogsExplorer() {
                   className={cn(
                     "relative border px-3.5 py-1.5 text-xs font-semibold transition-colors active:scale-[0.98]",
                     isActive
-                      ? "border-primary/35 text-primary dark:border-primary/50 dark:text-white"
-                      : "border-border bg-card text-foreground/80 hover:border-primary/40 hover:bg-surface-container-low hover:text-primary",
+                      ? "border-[#030359]/35 text-[#030359] dark:border-[#f27c22]/50 dark:text-white"
+                      : "border-border bg-card text-foreground/80 hover:border-[#030359]/40 hover:bg-surface-container-low hover:text-[#030359] dark:hover:text-[#fdba74]",
                   )}
                 >
                   {isActive ? (
@@ -63,12 +66,12 @@ export function BlogsExplorer() {
                       <motion.span
                         layoutId="blogs-category-bg"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-0 bg-primary/[0.08] dark:bg-primary/20"
+                        className="absolute inset-0 bg-[#030359]/[0.08] dark:bg-blue-400/20"
                       />
                       <motion.span
                         layoutId="blogs-category-line"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-x-0 bottom-0 h-[2px] bg-primary dark:bg-secondary"
+                        className="absolute inset-x-0 bottom-0 h-[2px] bg-[#f27c22]"
                       />
                     </>
                   ) : null}
@@ -84,13 +87,26 @@ export function BlogsExplorer() {
                 className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground"
               />
               <Input
-                type="search"
+                id="blog-search"
+                name="q"
+                type="text"
+                role="searchbox"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search articles..."
                 aria-label="Search blog articles"
-                className="h-9 pl-8 text-xs"
+                className="h-9 pr-8 pl-8 text-xs"
               />
+              {query ? (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => setQuery("")}
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <XIcon className="size-3.5" />
+                </button>
+              ) : null}
             </div>
             <p className="text-xs font-medium text-muted-foreground">
               Showing {filteredPosts.length}{" "}
@@ -138,18 +154,20 @@ export function BlogsExplorer() {
                       className="group block h-full"
                     >
                       <Card className="grid overflow-hidden border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-[var(--elevation-3)] lg:grid-cols-12">
-                        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-[#11012b] lg:col-span-7 lg:aspect-auto lg:min-h-[320px] lg:border-r lg:border-b-0">
+                        <div
+                          className={cn(
+                            "relative aspect-[4/3] w-full overflow-hidden border-b border-border lg:col-span-7 lg:aspect-auto lg:min-h-[320px] lg:border-r lg:border-b-0",
+                            post.imageSrc.includes("announcement-")
+                              ? "bg-[#11012b]"
+                              : "bg-[#f7f4ff] dark:bg-[#16082f]",
+                          )}
+                        >
                           <Image
                             src={post.imageSrc}
                             alt={post.imageAlt}
                             fill
                             priority
-                            className={cn(
-                              "transition-transform duration-500 group-hover:scale-[1.03]",
-                              post.imageSrc.endsWith(".png")
-                                ? "bg-[#f8f7fc] object-contain p-2 dark:bg-[#16082f]"
-                                : "object-cover",
-                            )}
+                            className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.02]"
                           />
                         </div>
                         <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
@@ -195,34 +213,44 @@ export function BlogsExplorer() {
                     className="group block h-full"
                   >
                     <Card className="flex h-full flex-col overflow-hidden border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-[var(--elevation-3)]">
-                      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-surface-container-low">
+                      <div
+                        className={cn(
+                          "relative aspect-[4/3] w-full overflow-hidden border-b border-border",
+                          post.imageSrc.includes("announcement-")
+                            ? "bg-[#11012b]"
+                            : "bg-[#f7f4ff] dark:bg-[#16082f]",
+                        )}
+                      >
                         <Image
                           src={post.imageSrc}
                           alt={post.imageAlt}
                           fill
-                          className={cn(
-                            "transition-transform duration-500 group-hover:scale-[1.03]",
-                            post.imageSrc.endsWith(".png")
-                              ? "bg-[#f8f7fc] object-contain p-1.5 dark:bg-[#16082f]"
-                              : "object-cover",
-                          )}
+                          priority={idx === 0}
+                          className="object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.02]"
                         />
                       </div>
                       <CardHeader className="space-y-2.5 pb-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <Badge variant="gold">{post.category}</Badge>
+                          <div className="flex items-center gap-1.5">
+                            {idx === 0 &&
+                            selectedCategory === "All" &&
+                            normalizedQuery.length === 0 ? (
+                              <Badge variant="solid">Featured</Badge>
+                            ) : null}
+                            <Badge variant="gold">{post.category}</Badge>
+                          </div>
                           <span className="inline-flex items-center gap-3 text-[11px] font-medium text-muted-foreground">
                             <span className="inline-flex items-center gap-1">
-                              <CalendarIcon className="size-3 text-primary" />
+                              <CalendarIcon className="size-3 text-[#030359] dark:text-blue-200" />
                               {post.publishedAt}
                             </span>
                             <span className="inline-flex items-center gap-1">
-                              <ClockIcon className="size-3 text-secondary" />
+                              <ClockIcon className="size-3 text-[#f27c22]" />
                               {post.readTime}
                             </span>
                           </span>
                         </div>
-                        <CardTitle className="text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
+                        <CardTitle className="text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-[#030359] dark:group-hover:text-[#fdba74]">
                           {post.title}
                         </CardTitle>
                       </CardHeader>
@@ -230,11 +258,11 @@ export function BlogsExplorer() {
                         <p className="text-sm text-muted-foreground leading-relaxed">
                           {post.excerpt}
                         </p>
-                        <div className="flex items-center justify-between border-t border-border pt-3 text-xs font-semibold text-primary">
+                        <div className="flex items-center justify-between border-t border-border pt-3 text-xs font-semibold text-[#030359] dark:text-blue-200">
                           <span>{post.author}</span>
                           <span className="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-0.5">
                             <span>Read Article</span>
-                            <ArrowRightIcon className="size-3.5 text-secondary" />
+                            <ArrowRightIcon className="size-3.5 text-[#f27c22]" />
                           </span>
                         </div>
                       </CardContent>

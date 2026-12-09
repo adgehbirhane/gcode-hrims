@@ -58,11 +58,12 @@ export function BrandMark({
         <div className="flex flex-col leading-none">
           <span
             className={cn(
-              "text-xs font-semibold tracking-widest uppercase transition-colors duration-200",
+              "text-xs font-semibold tracking-widest transition-colors duration-200",
               inverted ? "text-white" : "text-foreground",
             )}
           >
-            gCODE <span className="text-secondary">HRIMS</span>
+            gCODE{" "}
+            <span className="text-[#d15f0c] dark:text-[#f27c22]">HRIMS</span>
           </span>
           <span
             className={cn(
@@ -70,7 +71,7 @@ export function BrandMark({
               inverted ? "text-blue-200" : "text-muted-foreground",
             )}
           >
-            Human Resource Information System
+            Human Resource Information Management System
           </span>
         </div>
       ) : null}

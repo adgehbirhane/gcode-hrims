@@ -118,17 +118,15 @@ function StackingPillarCard({
   const activeSub =
     pillar.subFeatures.find((item) => item.id === activeSubId) ??
     pillar.subFeatures[0];
+  const previewImageSrc = activeSub.imageSrc ?? pillar.imageSrc;
+  const previewImageAlt = activeSub.imageAlt ?? pillar.imageAlt;
 
   const stackStyle = {
     zIndex: index + 1,
   } as CSSProperties;
 
   return (
-    <div
-      ref={cardRef}
-      style={stackStyle}
-      className="lg:sticky lg:top-[5.25rem]"
-    >
+    <div ref={cardRef} style={stackStyle} className="lg:sticky lg:top-[5rem]">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -138,21 +136,21 @@ function StackingPillarCard({
         className={cn(
           "origin-top border border-t-2 bg-card transition-shadow duration-300",
           highlighted
-            ? "border-secondary border-t-secondary ring-2 ring-secondary/40 shadow-[var(--elevation-5)]"
-            : "border-border border-t-primary/70 shadow-[0_18px_45px_-18px_rgba(17,1,43,0.22)] dark:shadow-[0_18px_45px_-18px_rgba(0,0,0,0.65)]",
+            ? "border-[#f27c22] border-t-[#f27c22] ring-2 ring-[#f27c22]/40 shadow-[var(--elevation-5)]"
+            : "border-border border-t-[#030359]/75 shadow-[0_18px_45px_-18px_rgba(3,3,89,0.22)] dark:border-t-[#f27c22]/70 dark:shadow-[0_18px_45px_-18px_rgba(0,0,0,0.65)]",
         )}
       >
-        <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-9">
-          <div className="space-y-5 lg:col-span-5">
+        <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-12 lg:items-center lg:p-7">
+          <div className="space-y-3.5 lg:col-span-5">
             <div className="flex items-center gap-3">
-              <div className="flex size-11 shrink-0 items-center justify-center bg-primary text-primary-foreground">
+              <div className="flex size-10 shrink-0 items-center justify-center bg-[#030359] text-white dark:bg-[#f27c22] dark:text-[#030359]">
                 <ModuleIcon name={pillar.iconName} className="size-5" />
               </div>
               <div>
-                <span className="block text-[10px] font-bold uppercase tracking-widest text-primary">
+                <span className="block text-[10px] font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">
                   Pillar 0{index + 1}
                 </span>
-                <h3 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                <h3 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                   {pillar.title}
                 </h3>
               </div>
@@ -173,9 +171,9 @@ function StackingPillarCard({
                     aria-selected={active}
                     onClick={() => setActiveSubId(sub.id)}
                     className={cn(
-                      "relative flex items-center justify-between gap-2 border border-transparent py-1.5 pr-3 pl-3.5 text-left text-base font-bold transition-colors active:scale-[0.99]",
+                      "relative flex items-center justify-between gap-2 border border-transparent py-1.5 pr-3 pl-3.5 text-left text-sm font-bold transition-colors active:scale-[0.99] sm:text-base",
                       active
-                        ? "text-primary dark:text-white"
+                        ? "text-[#030359] dark:text-white"
                         : "text-foreground/75 hover:bg-surface-container-low hover:text-foreground",
                     )}
                   >
@@ -184,12 +182,12 @@ function StackingPillarCard({
                         <motion.span
                           layoutId={`pillar-tab-bg-${pillar.id}`}
                           transition={{ duration: 0.22, ease: EASE_ORGANIC }}
-                          className="absolute inset-0 bg-primary/[0.08] dark:bg-primary/20"
+                          className="absolute inset-0 bg-[#030359]/[0.08] dark:bg-blue-400/18"
                         />
                         <motion.span
                           layoutId={`pillar-tab-line-${pillar.id}`}
                           transition={{ duration: 0.22, ease: EASE_ORGANIC }}
-                          className="absolute inset-y-0 left-0 w-[3px] bg-primary dark:bg-secondary"
+                          className="absolute inset-y-0 left-0 w-[3px] bg-[#f27c22]"
                         />
                       </>
                     ) : null}
@@ -198,7 +196,9 @@ function StackingPillarCard({
                       aria-hidden="true"
                       className={cn(
                         "relative z-10 font-mono text-[11px]",
-                        active ? "text-secondary" : "text-muted-foreground/60",
+                        active
+                          ? "text-[#b44b00] dark:text-[#fdba74]"
+                          : "text-muted-foreground/60",
                       )}
                     >
                       0{subIdx + 1}
@@ -208,7 +208,7 @@ function StackingPillarCard({
               })}
             </div>
 
-            <p className="text-sm text-muted-foreground leading-relaxed sm:text-base">
+            <p className="text-sm text-muted-foreground leading-relaxed">
               {pillar.summary}
             </p>
 
@@ -219,11 +219,11 @@ function StackingPillarCard({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16, ease: EASE_ORGANIC }}
-                className="border border-border bg-surface-container-low p-4"
+                className="border border-border bg-surface-container-low p-3.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <Badge variant="gold">{activeSub.previewBadge}</Badge>
-                  <span className="text-xs font-bold text-primary">
+                  <span className="text-xs font-bold text-[#030359] dark:text-blue-200">
                     {activeSub.previewMetric}
                   </span>
                 </div>
@@ -235,11 +235,11 @@ function StackingPillarCard({
 
             <Button
               type="button"
-              variant="outline"
+              size="sm"
               onClick={() => openDemoModal([pillar.title, activeSub.title])}
             >
-              Get a Demo
-              <ArrowRightIcon className="size-4 text-primary" />
+              Request a Demo
+              <ArrowRightIcon className="size-4" />
             </Button>
           </div>
 
@@ -256,30 +256,33 @@ function StackingPillarCard({
                       className={cn(
                         "h-1.5 transition-all",
                         sub.id === activeSub.id
-                          ? "w-5 bg-secondary"
+                          ? "w-5 bg-[#f27c22]"
                           : "w-1.5 bg-border",
                       )}
                     />
                   ))}
                 </div>
               </div>
-              <div className="relative aspect-[4/3] w-full overflow-hidden">
+              <div
+                className={cn(
+                  "relative aspect-[16/10] w-full overflow-hidden",
+                  previewImageSrc.includes("announcement-")
+                    ? "bg-[#030359]"
+                    : "bg-white dark:bg-[#090920]",
+                )}
+              >
                 <Image
-                  src={pillar.imageSrc}
-                  alt={pillar.imageAlt}
+                  src={previewImageSrc}
+                  alt={previewImageAlt}
                   fill
-                  className={
-                    pillar.imageSrc.endsWith(".png")
-                      ? "bg-[#f8f7fc] object-contain p-2 dark:bg-[#16082f]"
-                      : "bg-[#f7f4ff] object-cover"
-                  }
+                  className="object-contain p-2"
                 />
               </div>
-              <div className="flex items-center justify-between gap-3 border-t border-border bg-card px-4 py-2.5 text-xs">
+              <div className="flex items-center justify-between gap-3 border-t border-border bg-card px-4 py-2 text-xs">
                 <span className="font-semibold text-foreground">
                   {activeSub.title}
                 </span>
-                <span className="font-semibold text-primary">
+                <span className="font-semibold text-[#030359] dark:text-blue-200">
                   {activeSub.previewBadge}
                 </span>
               </div>
@@ -297,10 +300,10 @@ export function PlatformStackSection() {
   );
 
   return (
-    <section id="platform" className="bg-surface-container py-16 lg:py-24">
+    <section id="platform" className="bg-surface-container py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-3xl space-y-2 text-center">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">
             Complete Institutional Suite
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -313,7 +316,7 @@ export function PlatformStackSection() {
           </p>
         </Reveal>
 
-        <Reveal delay={0.05} className="mt-8">
+        <Reveal delay={0.05} className="mt-7">
           <nav
             aria-label="Platform pillars quick navigation"
             className="flex flex-wrap items-center justify-center gap-2"
@@ -329,9 +332,9 @@ export function PlatformStackSection() {
                     }),
                   );
                 }}
-                className="inline-flex items-center gap-2 border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                className="inline-flex items-center gap-2 border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:border-[#f27c22]/60 hover:text-[#030359] dark:hover:text-[#fdba74]"
               >
-                <span className="font-mono text-[11px] font-bold text-secondary">
+                <span className="font-mono text-[11px] font-bold text-[#b44b00] dark:text-[#fdba74]">
                   0{index + 1}
                 </span>
                 <span>{pillar.title}</span>
@@ -340,15 +343,15 @@ export function PlatformStackSection() {
           </nav>
         </Reveal>
 
-        <div className="relative mt-10 pb-6 lg:pb-14">
+        <div className="relative mt-8 pb-2">
           {PLATFORM_MODULES.map((pillar, index) => (
             <Fragment key={pillar.id}>
               <span
                 id={pillar.id}
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none block h-0 scroll-mt-[5.25rem]",
-                  index > 0 && "mt-10 lg:mt-16",
+                  "pointer-events-none block h-0 scroll-mt-[5rem]",
+                  index > 0 && "mt-8 lg:mt-10",
                 )}
               />
               <StackingPillarCard

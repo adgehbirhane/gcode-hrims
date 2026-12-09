@@ -66,15 +66,24 @@ export function HeroSection() {
             style={{ y: leftColumnY }}
             className="space-y-5 lg:col-span-5"
           >
-            <Reveal immediate delay={0.04} y={14}>
-              <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl lg:leading-[1.12] text-balance dark:text-white">
-                gCODE <span className="text-secondary">HRIMS</span>
+            <Reveal immediate delay={0.04} y={14} className="space-y-3">
+              <p className="inline-flex items-center gap-2 border border-[#030359]/20 bg-[#030359]/8 px-3 py-1 text-xs font-bold tracking-widest text-[#030359] dark:border-blue-300/25 dark:bg-white/10 dark:text-blue-100">
+                <span>gCODE</span>
+                <span className="text-[#b44b00] dark:text-[#fdba74]">
+                  HRIMS
+                </span>
+              </p>
+              <h1 className="text-4xl font-bold tracking-tight text-[#030359] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12] text-balance dark:text-white">
+                Unified Workforce, Attendance &amp;{" "}
+                <span className="text-[#d15f0c] dark:text-[#f27c22]">
+                  Payroll
+                </span>
               </h1>
             </Reveal>
 
             <Reveal immediate delay={0.1} y={12}>
-              <p className="max-w-md text-base text-muted-foreground leading-relaxed sm:text-lg dark:text-purple-100/90">
-                From headquarters to branch and campus—manage people,
+              <p className="max-w-md text-base text-muted-foreground leading-relaxed sm:text-lg dark:text-blue-100/90">
+                From headquarters to branch and campus—manage people, biometric
                 attendance, approvals, and payroll in one clear system.
               </p>
             </Reveal>
@@ -83,41 +92,40 @@ export function HeroSection() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Button
                   type="button"
-                  variant="secondary"
                   size="lg"
                   onClick={() => openDemoModal()}
                   className="font-bold"
                 >
-                  Get a Free Demo
+                  Request a Demo
                   <ArrowRightIcon className="size-4" />
                 </Button>
                 <Button
                   asChild
                   variant="outline"
                   size="lg"
-                  className="border-border bg-card/85 text-foreground hover:border-primary/50 hover:bg-card dark:border-white/25 dark:bg-white/5 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/10"
+                  className="border-border bg-card/85 text-foreground hover:border-[#030359]/50 hover:bg-card dark:border-white/25 dark:bg-white/5 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/10"
                 >
                   <Link href="/#platform">
                     Explore Platform
-                    <ArrowDownIcon className="size-4 text-secondary" />
+                    <ArrowDownIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
                   </Link>
                 </Button>
               </div>
             </Reveal>
 
             <Reveal immediate delay={0.2} y={8}>
-              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/80 pt-4 text-xs font-medium text-muted-foreground dark:border-white/15 dark:text-purple-100/85">
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/80 pt-4 text-xs font-medium text-muted-foreground dark:border-white/15 dark:text-blue-100/85">
                 <li className="inline-flex items-center gap-1.5">
-                  <CheckCircle2Icon className="size-3.5 text-secondary" />
-                  <span>5-Tier Org Isolation</span>
+                  <CheckCircle2Icon className="size-3.5 text-[#d15f0c] dark:text-[#f27c22]" />
+                  <span>Built for Ethiopian Civil Service</span>
                 </li>
                 <li className="inline-flex items-center gap-1.5">
-                  <CheckCircle2Icon className="size-3.5 text-secondary" />
-                  <span>4 Locales · Dual Calendar</span>
+                  <CheckCircle2Icon className="size-3.5 text-[#d15f0c] dark:text-[#f27c22]" />
+                  <span>Multi-Campus &amp; Multi-Branch</span>
                 </li>
                 <li className="inline-flex items-center gap-1.5">
-                  <CheckCircle2Icon className="size-3.5 text-secondary" />
-                  <span>On-Premise or Cloud</span>
+                  <CheckCircle2Icon className="size-3.5 text-[#d15f0c] dark:text-[#f27c22]" />
+                  <span>Desktop, Tablet &amp; Mobile</span>
                 </li>
               </ul>
             </Reveal>
@@ -137,12 +145,12 @@ export function HeroSection() {
       </div>
 
       <Link
-        href="/#highlights"
-        aria-label="Scroll to platform highlights"
-        className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 border border-border bg-card/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-foreground/80 backdrop-blur-sm transition-colors hover:border-primary/50 hover:text-primary dark:border-white/15 dark:bg-white/5 dark:text-purple-100/80 dark:hover:border-white/35 dark:hover:text-white lg:inline-flex"
+        href="/#lifecycle-workflow"
+        aria-label="Scroll to employee lifecycle workflow"
+        className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 border border-border bg-card/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-foreground/80 backdrop-blur-sm transition-colors hover:border-[#030359]/50 hover:text-[#030359] dark:border-white/15 dark:bg-white/5 dark:text-blue-100/80 dark:hover:border-white/35 dark:hover:text-white lg:inline-flex"
       >
         <span>Scroll to explore</span>
-        <ArrowDownIcon className="size-3 text-secondary" />
+        <ArrowDownIcon className="size-3 text-[#f27c22]" />
       </Link>
     </section>
   );

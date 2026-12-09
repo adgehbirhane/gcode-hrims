@@ -25,6 +25,7 @@ export function SiteHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isWide, setIsWide] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const openedByHoverRef = useRef(false);
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -32,6 +33,7 @@ export function SiteHeader() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 60);
+      setOpenMenuId(null);
     };
     const handleResize = () => {
       setIsWide(window.innerWidth >= 1440);
@@ -54,8 +56,19 @@ export function SiteHeader() {
     }
   }, []);
 
-  function handleMenuOpen(id: string | null) {
+  function handleMenuHover(id: string | null) {
     cancelPendingClose();
+    openedByHoverRef.current = id !== null;
+    setOpenMenuId(id);
+  }
+
+  function handleMenuClick(id: string) {
+    cancelPendingClose();
+    if (openMenuId === id && !openedByHoverRef.current) {
+      setOpenMenuId(null);
+      return;
+    }
+    openedByHoverRef.current = false;
     setOpenMenuId(id);
   }
 
@@ -142,12 +155,12 @@ export function SiteHeader() {
                 <Link
                   key={item.id}
                   href={item.href}
-                  onMouseEnter={() => handleMenuOpen(null)}
+                  onMouseEnter={() => handleMenuHover(null)}
                   className={cn(
                     "relative shrink-0 whitespace-nowrap rounded-[6px] px-4 py-1.5 text-sm font-medium transition-colors duration-200",
                     isActive
-                      ? "font-semibold text-primary dark:text-white"
-                      : "text-foreground/80 hover:bg-surface-container-high/80 hover:text-primary dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white",
+                      ? "font-semibold text-[#030359] dark:text-white"
+                      : "text-foreground/80 hover:bg-surface-container-high/80 hover:text-[#030359] dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white",
                   )}
                 >
                   {isActive ? (
@@ -155,12 +168,12 @@ export function SiteHeader() {
                       <motion.span
                         layoutId="header-nav-active-bg"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-0 rounded-[6px] bg-primary/[0.08] dark:bg-primary/20"
+                        className="absolute inset-0 rounded-[6px] bg-[#030359]/[0.08] dark:bg-blue-400/20"
                       />
                       <motion.span
                         layoutId="header-nav-active-line"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-x-2.5 bottom-0 h-[2px] bg-primary dark:bg-secondary"
+                        className="absolute inset-x-2.5 bottom-0 h-[2px] bg-[#f27c22]"
                       />
                     </>
                   ) : null}
@@ -181,15 +194,15 @@ export function SiteHeader() {
                   type="button"
                   aria-haspopup="menu"
                   aria-expanded={isOpen}
-                  onMouseEnter={() => handleMenuOpen(item.id)}
-                  onClick={() => handleMenuOpen(isOpen ? null : item.id)}
+                  onMouseEnter={() => handleMenuHover(item.id)}
+                  onClick={() => handleMenuClick(item.id)}
                   className={cn(
                     "relative inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[6px] px-4 py-1.5 text-sm font-medium transition-colors duration-200",
                     isGroupActive
-                      ? "font-semibold text-primary dark:text-white"
+                      ? "font-semibold text-[#030359] dark:text-white"
                       : isOpen
-                        ? "bg-surface-container-high/80 text-primary dark:bg-white/10 dark:text-white"
-                        : "text-foreground/80 hover:bg-surface-container-high/80 hover:text-primary dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white",
+                        ? "bg-surface-container-high/80 text-[#030359] dark:bg-white/10 dark:text-white"
+                        : "text-foreground/80 hover:bg-surface-container-high/80 hover:text-[#030359] dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white",
                   )}
                 >
                   {isGroupActive ? (
@@ -197,12 +210,12 @@ export function SiteHeader() {
                       <motion.span
                         layoutId="header-nav-active-bg"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-0 rounded-[6px] bg-primary/[0.08] dark:bg-primary/20"
+                        className="absolute inset-0 rounded-[6px] bg-[#030359]/[0.08] dark:bg-blue-400/20"
                       />
                       <motion.span
                         layoutId="header-nav-active-line"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-x-2.5 bottom-0 h-[2px] bg-primary dark:bg-secondary"
+                        className="absolute inset-x-2.5 bottom-0 h-[2px] bg-[#f27c22]"
                       />
                     </>
                   ) : null}
@@ -213,7 +226,7 @@ export function SiteHeader() {
                       isOpen &&
                         (isGroupActive
                           ? "rotate-180 text-current"
-                          : "rotate-180 text-primary dark:text-secondary"),
+                          : "rotate-180 text-[#f27c22]"),
                     )}
                   />
                 </button>
@@ -243,18 +256,18 @@ export function SiteHeader() {
                                   href={link.href}
                                   onClick={() => setOpenMenuId(null)}
                                   className={cn(
-                                    "group flex items-start justify-between gap-3 border-l-2 px-3 py-2.5 transition-colors hover:border-l-primary hover:bg-surface-container-low",
+                                    "group flex items-start justify-between gap-3 border-l-2 px-3 py-2.5 transition-colors hover:border-l-[#f27c22] hover:bg-surface-container-low",
                                     isSubActive
-                                      ? "border-l-primary bg-surface-container-low"
+                                      ? "border-l-[#f27c22] bg-surface-container-low"
                                       : "border-transparent",
                                   )}
                                 >
                                   <div className="flex items-start gap-2.5">
-                                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center bg-primary/10 text-primary">
+                                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#fdba74]">
                                       <Icon className="size-3.5" />
                                     </span>
                                     <div>
-                                      <span className="block text-sm font-semibold text-foreground group-hover:text-primary">
+                                      <span className="block text-sm font-semibold text-foreground group-hover:text-[#030359] dark:group-hover:text-[#fdba74]">
                                         {link.label}
                                       </span>
                                       {link.description ? (
@@ -264,7 +277,7 @@ export function SiteHeader() {
                                       ) : null}
                                     </div>
                                   </div>
-                                  <ArrowRightIcon className="mt-1 size-3.5 shrink-0 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-primary group-hover:opacity-100" />
+                                  <ArrowRightIcon className="mt-1 size-3.5 shrink-0 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-[#f27c22] group-hover:opacity-100" />
                                 </Link>
                               </li>
                             );

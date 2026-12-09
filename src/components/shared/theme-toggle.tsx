@@ -32,13 +32,13 @@ export function ThemeToggle({ inverted = false }: { inverted?: boolean }) {
           : "border-border/60 bg-transparent hover:bg-surface-container-high",
       )}
     >
-      {isDark ? (
-        <SunIcon className="size-4 text-secondary" />
-      ) : (
-        <MoonIcon
-          className={cn("size-4", inverted ? "text-white" : "text-primary")}
-        />
-      )}
+      <SunIcon className="hidden size-4 text-[#f27c22] dark:block" />
+      <MoonIcon
+        className={cn(
+          "size-4 dark:hidden",
+          inverted ? "text-white" : "text-[#030359]",
+        )}
+      />
     </Button>
   );
 }

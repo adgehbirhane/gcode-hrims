@@ -18,12 +18,12 @@ export function RoiImpactSection() {
     <section id="roi" className="bg-background py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-3xl space-y-2 text-center">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">
             Measurable Institutional Impact
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Institutions save hundreds of hours and{" "}
-            <span className="underline decoration-secondary decoration-4 underline-offset-8">
+            <span className="border-b-4 border-[#f27c22] pb-0.5">
               eliminate manual HR bottlenecks
             </span>
           </h2>
@@ -34,7 +34,7 @@ export function RoiImpactSection() {
             <StaggerItem key={item.id} interactive>
               <div className="flex h-full flex-col items-center justify-between p-8 text-center transition-colors hover:bg-surface-container-low/60">
                 <div className="space-y-4">
-                  <div className="mx-auto flex size-12 items-center justify-center bg-primary/10 text-primary">
+                  <div className="mx-auto flex size-12 items-center justify-center bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#fdba74]">
                     <ModuleIcon name={item.iconName} className="size-6" />
                   </div>
                   <h3 className="text-xl font-bold tracking-tight text-foreground">
@@ -61,7 +61,7 @@ export function RoiImpactSection() {
             size="lg"
             onClick={() => openDemoModal(["Operational Value & ROI"])}
           >
-            Get a Demo
+            Request a Demo
             <ArrowRightIcon className="size-4" />
           </Button>
           <Button asChild variant="outline" size="lg">

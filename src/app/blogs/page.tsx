@@ -15,7 +15,7 @@ export default function BlogsPage() {
   return (
     <>
       <PageBanner
-        eyebrow="gCODE HRIMS · Blogs"
+        eyebrow="Engineering & Product Insights"
         title="Insights & Engineering Updates"
         description="Practical engineering notes on 5-tier workforce governance, biometric attendance sync, 4-language dual-calendar localization, and double-entry payroll in gCODE HRIMS."
       />

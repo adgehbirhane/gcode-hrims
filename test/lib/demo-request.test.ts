@@ -7,10 +7,12 @@ describe("demoRequestSchema", () => {
     const result = demoRequestSchema.safeParse({
       fullName: "Abebe Kebede",
       workEmail: "abebe@civilservice.gov.et",
+      phone: "+251 911 234 567",
       organizationName: "Federal Civil Service Commission",
       sectorType: "civil-service",
-      employeeScale: "2500-10000",
+      employeeScale: "2500-5000",
       deploymentPreference: "on-premise",
+      interestedModules: ["Payroll & Finance"],
       notes: "Interested in Payroll & Biometrics.",
     });
 

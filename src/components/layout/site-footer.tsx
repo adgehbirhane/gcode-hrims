@@ -19,27 +19,27 @@ export function SiteFooter() {
             <address className="not-italic space-y-2 text-xs text-muted-foreground">
               <a
                 href={`mailto:${SITE_CONFIG.salesEmail}`}
-                className="flex items-center gap-2 transition-colors hover:text-primary"
+                className="flex items-center gap-2 transition-colors hover:text-[#030359] dark:hover:text-[#fdba74]"
               >
-                <MailIcon className="size-3.5 shrink-0 text-primary" />
+                <MailIcon className="size-3.5 shrink-0 text-[#d15f0c] dark:text-[#f27c22]" />
                 <span>{SITE_CONFIG.salesEmail}</span>
               </a>
               <a
                 href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
-                className="flex items-center gap-2 transition-colors hover:text-primary"
+                className="flex items-center gap-2 transition-colors hover:text-[#030359] dark:hover:text-[#fdba74]"
               >
-                <PhoneIcon className="size-3.5 shrink-0 text-primary" />
+                <PhoneIcon className="size-3.5 shrink-0 text-[#d15f0c] dark:text-[#f27c22]" />
                 <span>{SITE_CONFIG.phone}</span>
               </a>
               <a
                 href={`tel:${SITE_CONFIG.secondaryPhone.replace(/\s+/g, "")}`}
-                className="flex items-center gap-2 transition-colors hover:text-primary"
+                className="flex items-center gap-2 transition-colors hover:text-[#030359] dark:hover:text-[#fdba74]"
               >
-                <PhoneIcon className="size-3.5 shrink-0 text-primary" />
+                <PhoneIcon className="size-3.5 shrink-0 text-[#d15f0c] dark:text-[#f27c22]" />
                 <span>{SITE_CONFIG.secondaryPhone}</span>
               </a>
               <div className="flex items-center gap-2">
-                <MapPinIcon className="size-3.5 shrink-0 text-primary" />
+                <MapPinIcon className="size-3.5 shrink-0 text-[#d15f0c] dark:text-[#f27c22]" />
                 <span>{SITE_CONFIG.location}</span>
               </div>
             </address>
@@ -55,7 +55,7 @@ export function SiteFooter() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                      className="text-sm text-muted-foreground transition-colors hover:text-[#030359] dark:hover:text-[#fdba74]"
                     >
                       {link.label}
                     </Link>

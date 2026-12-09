@@ -89,7 +89,7 @@ export function Reveal({
   if (immediate) {
     return (
       <motion.div
-        initial={{ opacity: 0, ...offset }}
+        initial={{ opacity: 1, y: 0 }}
         animate={{ opacity: 1, x: 0, y: 0 }}
         transition={{ duration, delay, ease: EASE_ORGANIC }}
         className={className}

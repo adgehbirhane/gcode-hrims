@@ -29,15 +29,15 @@
   <!-- KPI Row -->
   <rect x="68" y="114" width="208" height="72" rx="10" fill="#faf8ff" stroke="#e5def9"/>
   <text x="86" y="140" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#6b5c8c">ACTIVE REQUEST DESKS</text>
-  <text x="86" y="170" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#2d056b">11 Unified Desks</text>
+  <text x="86" y="168" font-family="system-ui, sans-serif" font-size="19" font-weight="800" fill="#030359">11 Unified Desks</text>
 
   <rect x="296" y="114" width="208" height="72" rx="10" fill="#faf8ff" stroke="#e5def9"/>
-  <text x="314" y="140" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#6b5c8c">APPROVAL SLA RATE</text>
-  <text x="314" y="170" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#2d056b">1-to-N Chain</text>
+  <text x="314" y="140" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#6b5c8c">APPROVAL ROUTING</text>
+  <text x="314" y="168" font-family="system-ui, sans-serif" font-size="19" font-weight="800" fill="#030359">1-to-N Chain</text>
 
   <rect x="524" y="114" width="208" height="72" rx="10" fill="#fff7f0" stroke="#ffd8bc"/>
   <text x="542" y="140" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#9a3e00">PENDING ACTIONS</text>
-  <text x="542" y="170" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#ff6e03">Auto-Synced</text>
+  <text x="542" y="168" font-family="system-ui, sans-serif" font-size="19" font-weight="800" fill="#f27c22">Auto-Synced</text>
 
   <!-- Approval Queue Table -->
   <rect x="68" y="206" width="664" height="218" rx="10" fill="#ffffff" stroke="#e5def9"/>
