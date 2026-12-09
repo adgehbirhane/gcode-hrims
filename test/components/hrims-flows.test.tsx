@@ -186,10 +186,32 @@ describe("HRIMS product website interactive flows", () => {
     expect(await screen.findByText("Showing 2 articles")).toBeInTheDocument();
 
     expect(
-      screen.getByRole("link", { name: "Schedule a Demo" }),
+      screen.getByRole("link", { name: "Pricing Plans" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "About gCODE Technologies" }),
+      screen.getByRole("link", { name: "Contact Us" }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText("solutions@gcodetechnologies.com"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", {
+        name: "Join gCODE Technologies on Telegram",
+      }),
+    ).toHaveAttribute("href", "https://t.me/gcodetechnologies");
+    expect(
+      screen.getByRole("link", {
+        name: "Follow gCODE Technologies on LinkedIn",
+      }),
+    ).toHaveAttribute(
+      "href",
+      "https://et.linkedin.com/company/gcode-technologies-2024",
+    );
+    expect(
+      screen.queryByText(/On-Premise & Cloud · EN/i),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Human Resource Information Management System"),
+    ).not.toBeInTheDocument();
   });
 });

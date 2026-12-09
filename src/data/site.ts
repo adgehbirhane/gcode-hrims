@@ -11,6 +11,8 @@ export const SITE_CONFIG = {
   phone: "+251 967 912 540",
   secondaryPhone: "+251 922 941 367",
   location: "Addis Ababa, Ethiopia",
+  telegramUrl: "https://t.me/gcodetechnologies",
+  linkedinUrl: "https://et.linkedin.com/company/gcode-technologies-2024",
 } as const;
 
 export const TOP_NAV_ITEMS: TopNavItem[] = [
@@ -58,43 +60,19 @@ export const FOOTER_COLUMNS = [
   {
     title: "Platform",
     links: [
-      { label: "Overview", href: "/" },
       { label: "Employee Lifecycle", href: "/#lifecycle-workflow" },
       { label: "Platform Capabilities", href: "/#capabilities" },
       { label: "Onboarding Path", href: "/#methodology" },
-    ],
-  },
-  {
-    title: "Plans & Support",
-    links: [
-      { label: "Pricing & Plans", href: "/pricing" },
-      { label: "Frequently Asked Questions", href: "/#faq" },
-      { label: "Schedule a Demo", href: "/contact" },
-    ],
-  },
-  {
-    title: "Insights",
-    links: [
-      { label: "All Articles", href: "/blogs" },
-      {
-        label: "Workforce Productivity",
-        href: "/blogs/how-hrims-improves-organizational-productivity",
-      },
-      {
-        label: "Live Branch Monitoring",
-        href: "/blogs/centralized-live-monitoring-for-dispersed-teams",
-      },
-      {
-        label: "Dual Calendar Localization",
-        href: "/blogs/dual-calendar-and-localization-in-hrims",
-      },
+      { label: "Pricing Plans", href: "/pricing" },
+      { label: "Blog & Insights", href: "/blogs" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About gCODE Technologies", href: "/about" },
+      { label: "About Us", href: "/about" },
       { label: "Our Principles", href: "/about#principles" },
+      { label: "Frequently Asked Questions", href: "/#faq" },
       { label: "Contact Us", href: "/contact" },
     ],
   },
