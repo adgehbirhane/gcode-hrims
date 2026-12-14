@@ -6,10 +6,13 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { BackToTop } from "@/components/shared/back-to-top";
 import { DemoModalProvider } from "@/components/shared/demo-modal-provider";
+import { JsonLd } from "@/components/shared/json-ld";
 import { MotionProvider } from "@/components/shared/motion";
+import { ThemeColorSync } from "@/components/shared/theme-color";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
+import { OG_IMAGE } from "@/lib/metadata";
 
 import "./globals.css";
 
@@ -24,10 +27,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f5ff" },
-    { media: "(prefers-color-scheme: dark)", color: "#020236" },
-  ],
+  themeColor: "#ffffff",
 };
 
 export const metadata: Metadata = {
@@ -57,14 +57,37 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.brandName,
     title: `${SITE_CONFIG.brandName}: ${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
-    images: [{ url: "/logo.png", alt: SITE_CONFIG.brandName }],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.brandName}: ${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
-    images: ["/logo.png"],
+    images: [OG_IMAGE.url],
   },
+};
+
+const SITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_CONFIG.companyName,
+      url: SITE_CONFIG.companyUrl,
+      logo: `${SITE_URL}/logo.png`,
+      email: SITE_CONFIG.email,
+      telephone: SITE_CONFIG.phone,
+      sameAs: [SITE_CONFIG.linkedinUrl, SITE_CONFIG.telegramUrl],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_CONFIG.brandName,
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -75,7 +98,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={roboto.variable} suppressHydrationWarning>
       <body className="min-h-dvh flex flex-col antialiased">
+        <JsonLd data={SITE_SCHEMA} />
         <ThemeProvider>
+          <ThemeColorSync />
           <MotionProvider>
             <DemoModalProvider>
               <a

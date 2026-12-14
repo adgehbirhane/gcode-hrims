@@ -23,35 +23,30 @@ export function BrandMark({
       )}
     >
       <div className="relative flex shrink-0 items-center transition-transform duration-200 group-hover:scale-[1.02]">
-        {inverted ? (
-          <Image
-            src="/logo-light.png"
-            alt="gCODE HRMS"
-            width={136}
-            height={68}
-            className="h-9 w-auto object-contain sm:h-10"
-            priority
-          />
-        ) : (
-          <>
-            <Image
-              src="/logo.png"
-              alt="gCODE HRMS"
-              width={136}
-              height={68}
-              className="h-9 w-auto object-contain dark:hidden sm:h-10"
-              priority
-            />
-            <Image
-              src="/logo-light.png"
-              alt="gCODE HRMS"
-              width={136}
-              height={68}
-              className="hidden h-9 w-auto object-contain dark:block sm:h-10"
-              priority
-            />
-          </>
-        )}
+        {/* Both logos stay mounted so the swap can cross-fade */}
+        <Image
+          src="/logo.png"
+          alt="gCODE HRMS"
+          width={136}
+          height={68}
+          className={cn(
+            "h-9 w-auto object-contain transition-opacity duration-300 sm:h-10",
+            inverted ? "opacity-0" : "dark:opacity-0",
+          )}
+          priority
+        />
+        <Image
+          src="/logo-light.png"
+          alt=""
+          aria-hidden="true"
+          width={136}
+          height={68}
+          className={cn(
+            "absolute inset-0 h-9 w-auto object-contain transition-opacity duration-300 sm:h-10",
+            inverted ? "opacity-100" : "opacity-0 dark:opacity-100",
+          )}
+          priority
+        />
       </div>
 
       {showTagline ? (
@@ -63,20 +58,14 @@ export function BrandMark({
             )}
           >
             gCODE{" "}
-            <span
-              className={
-                inverted
-                  ? "text-[#f27c22]"
-                  : "text-[#d15f0c] dark:text-[#f27c22]"
-              }
-            >
+            <span className={inverted ? "text-[#f27c22]" : "text-[#f27c22]"}>
               HRMS
             </span>
           </span>
           <span
             className={cn(
               "mt-1 text-[10px] font-medium tracking-wider uppercase transition-colors duration-200",
-              inverted ? "text-blue-200" : "text-muted-foreground",
+              inverted ? "text-white/75" : "text-muted-foreground",
             )}
           >
             Human Resource Information Management System

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll } from "framer-motion";
 import {
   ArrowRightIcon,
   Building2Icon,
@@ -26,29 +26,24 @@ export function SiteHeader() {
   const pathname = usePathname() ?? "";
   const { openDemoModal } = useDemoModal();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isWide, setIsWide] = useState(false);
+  const { scrollYProgress } = useScroll();
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const openedByHoverRef = useRef(false);
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  // Every page opens on a navy hero, so the header starts in its on-navy style.
+  const onHero = !isScrolled;
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 60);
+      setIsScrolled(window.scrollY > 8);
       setOpenMenuId(null);
     };
-    const handleResize = () => {
-      setIsWide(window.innerWidth >= 1440);
-    };
-
     handleScroll();
-    handleResize();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleResize, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
@@ -113,33 +108,23 @@ export function SiteHeader() {
   }, [cancelPendingClose]);
 
   return (
-    <header ref={headerRef} className="hrms-header-wrapper">
+    <header
+      ref={headerRef}
+      className={cn("hrms-header-wrapper", isScrolled && "is-scrolled")}
+    >
+      {/* Solid surface that fades in over the navy once the page scrolls */}
       <motion.div
-        layout
+        aria-hidden="true"
         initial={false}
-        animate={{
-          maxWidth: isScrolled ? (isWide ? 1120 : 980) : 1280,
-          paddingLeft: isScrolled ? 18 : 0,
-          paddingRight: isScrolled ? 12 : 0,
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 180,
-          damping: 28,
-        }}
-        className={cn(
-          "hrms-header-bar w-full",
-          isScrolled && "is-scrolled shadow-xs sm:shadow-sm",
-        )}
-      >
+        animate={{ opacity: isScrolled ? 1 : 0 }}
+        transition={{ duration: 0.35, ease: EASE_ORGANIC }}
+        className="hrms-header-surface"
+      />
+
+      <div className="hrms-header-bar">
         {/* Left: Brand Logo */}
         <div className="relative z-20 shrink-0">
-          <BrandMark
-            className={cn(
-              "origin-left transition-transform duration-300",
-              isScrolled ? "scale-90 sm:scale-95" : "scale-100",
-            )}
-          />
+          <BrandMark inverted={onHero} />
         </div>
 
         {/* Center: Clean Inline Navigation */}
@@ -164,6 +149,10 @@ export function SiteHeader() {
                     isActive
                       ? "font-semibold text-[#030359] dark:text-white"
                       : "text-foreground/80 hover:bg-surface-container-high/80 hover:text-[#030359] dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white",
+                    onHero &&
+                      (isActive
+                        ? "text-white"
+                        : "text-white/85 hover:bg-white/10 hover:text-white"),
                   )}
                 >
                   {isActive ? (
@@ -171,7 +160,12 @@ export function SiteHeader() {
                       <motion.span
                         layoutId="header-nav-active-bg"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-0 rounded-[6px] bg-[#030359]/[0.08] dark:bg-blue-400/20"
+                        className={cn(
+                          "absolute inset-0 rounded-[6px]",
+                          onHero
+                            ? "bg-white/10"
+                            : "bg-[#030359]/[0.08] dark:bg-white/10",
+                        )}
                       />
                       <motion.span
                         layoutId="header-nav-active-line"
@@ -206,6 +200,12 @@ export function SiteHeader() {
                       : isOpen
                         ? "bg-surface-container-high/80 text-[#030359] dark:bg-white/10 dark:text-white"
                         : "text-foreground/80 hover:bg-surface-container-high/80 hover:text-[#030359] dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white",
+                    onHero &&
+                      (isGroupActive
+                        ? "text-white"
+                        : isOpen
+                          ? "bg-white/10 text-white"
+                          : "text-white/85 hover:bg-white/10 hover:text-white"),
                   )}
                 >
                   {isGroupActive ? (
@@ -213,7 +213,12 @@ export function SiteHeader() {
                       <motion.span
                         layoutId="header-nav-active-bg"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-0 rounded-[6px] bg-[#030359]/[0.08] dark:bg-blue-400/20"
+                        className={cn(
+                          "absolute inset-0 rounded-[6px]",
+                          onHero
+                            ? "bg-white/10"
+                            : "bg-[#030359]/[0.08] dark:bg-white/10",
+                        )}
                       />
                       <motion.span
                         layoutId="header-nav-active-line"
@@ -259,18 +264,18 @@ export function SiteHeader() {
                                   href={link.href}
                                   onClick={() => setOpenMenuId(null)}
                                   className={cn(
-                                    "group flex items-start justify-between gap-3 border-l-2 px-3 py-2.5 transition-colors hover:border-l-[#f27c22] hover:bg-surface-container-low",
+                                    "group flex items-start justify-between gap-3 rounded-[6px] border-l-2 px-3 py-2.5 transition-colors hover:border-l-[#f27c22] hover:bg-surface-container-low",
                                     isSubActive
                                       ? "border-l-[#f27c22] bg-surface-container-low"
                                       : "border-transparent",
                                   )}
                                 >
                                   <div className="flex items-start gap-2.5">
-                                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#fdba74]">
+                                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-[6px] bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#f27c22]">
                                       <Icon className="size-3.5" />
                                     </span>
                                     <div>
-                                      <span className="block text-sm font-semibold text-foreground group-hover:text-[#030359] dark:group-hover:text-[#fdba74]">
+                                      <span className="block text-sm font-semibold text-foreground group-hover:text-[#030359] dark:group-hover:text-[#f27c22]">
                                         {link.label}
                                       </span>
                                       {link.description ? (
@@ -306,10 +311,15 @@ export function SiteHeader() {
             <span>Request a Demo</span>
             <ArrowRightIcon aria-hidden="true" className="size-3.5" />
           </Button>
-          <ThemeToggle />
-          <MobileNav />
+          <ThemeToggle inverted={onHero} />
+          <MobileNav inverted={onHero} />
         </div>
-      </motion.div>
+      </div>
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: scrollYProgress }}
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-[#f27c22]"
+      />
     </header>
   );
 }

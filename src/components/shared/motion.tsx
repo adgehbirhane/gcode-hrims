@@ -9,7 +9,9 @@ export const EASE_ORGANIC = [0.22, 1, 0.36, 1] as const;
 
 export const VIEWPORT_ONCE = {
   once: true,
-  amount: 0.14,
+  // "some" so blocks taller than the screen still appear
+  amount: "some",
+  margin: "0px 0px -60px 0px",
 } as const;
 
 const STAGGER_CONTAINER_VARIANTS: Variants = {
@@ -82,7 +84,7 @@ export function Reveal({
   if (immediate) {
     return (
       <motion.div
-        initial={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, ...offset }}
         animate={{ opacity: 1, x: 0, y: 0 }}
         transition={{ duration, delay, ease: EASE_ORGANIC }}
         className={className}

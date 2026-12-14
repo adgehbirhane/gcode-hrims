@@ -111,10 +111,6 @@ describe("HRMS product website interactive flows", () => {
     expect(
       screen.getByRole("button", { name: /Request a Demo/i }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "Compare Editions Side by Side" }),
-    ).toBeInTheDocument();
-
     fireEvent.click(
       screen.getByRole("button", { name: "2,500 – 5,000 Staff" }),
     );
@@ -128,7 +124,7 @@ describe("HRMS product website interactive flows", () => {
     ).toBeInTheDocument();
   });
 
-  it("steps through the 14-stage employee lifecycle workflow from Recruitment to Exit", async () => {
+  it("lists all 12 employee lifecycle stages as cards from Recruitment to Exit", () => {
     render(
       <DemoModalProvider>
         <LifecycleWorkflowSection />
@@ -136,55 +132,18 @@ describe("HRMS product website interactive flows", () => {
     );
 
     expect(
+      screen.getByRole("heading", { name: "Employee Lifecycle" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("article")).toHaveLength(12);
+    expect(
+      screen.getByRole("heading", { name: "Recruitment Management" }),
+    ).toBeInTheDocument();
+    expect(
       screen.getByRole("heading", {
-        name: "Employee Lifecycle",
+        name: "Retirement & Termination",
       }),
     ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", { name: /See Stage in Demo/i }),
-    ).not.toBeInTheDocument();
-    expect(screen.getAllByText("Workforce Planning").length).toBeGreaterThan(0);
-
-    fireEvent.click(
-      screen.getByRole("button", { name: "Next lifecycle stage" }),
-    );
-    expect(
-      await screen.findByText("Job & Position Management"),
-    ).toBeInTheDocument();
-
-    fireEvent.click(
-      screen.getByRole("tab", {
-        name: "Stage 8: Loan Management",
-      }),
-    );
-    expect(await screen.findByText("Loan Application")).toBeInTheDocument();
-
-    fireEvent.click(
-      screen.getByRole("tab", {
-        name: "Stage 9: Complaint Management",
-      }),
-    );
-    expect(await screen.findByText("Complaint Submission")).toBeInTheDocument();
-
-    fireEvent.click(
-      screen.getByRole("tab", {
-        name: "Stage 10: Discipline Management",
-      }),
-    );
-    expect(await screen.findByText("Incident Logging")).toBeInTheDocument();
-
-    fireEvent.click(
-      screen.getByRole("tab", {
-        name: "Stage 14: Retirement / Termination Complete",
-      }),
-    );
-    expect(await screen.findByText("Benefits Settlement")).toBeInTheDocument();
-
-    fireEvent.keyDown(window, { key: "ArrowLeft" });
-    expect(await screen.findByText("Final Settlement")).toBeInTheDocument();
-
-    fireEvent.keyDown(window, { key: "ArrowRight" });
-    expect(await screen.findByText("Benefits Settlement")).toBeInTheDocument();
+    expect(screen.getByText("Benefits Settlement")).toBeInTheDocument();
   });
 
   it("renders all 7 blogs with editorial cover images, filters categories, and renders the footer", async () => {

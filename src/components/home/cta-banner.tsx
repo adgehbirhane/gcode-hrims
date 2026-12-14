@@ -5,37 +5,33 @@ import Link from "next/link";
 
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { Reveal } from "@/components/shared/motion";
-import { SectionCurve } from "@/components/shared/section-curve";
 import { Button } from "@/components/ui/button";
 
 interface CtaBannerProps {
-  topFillClassName?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
 }
 
 export function CtaBanner({
-  topFillClassName = "fill-surface-container",
   secondaryHref = "/contact",
   secondaryLabel = "Contact Sales Team",
 }: CtaBannerProps) {
   const { openDemoModal } = useDemoModal();
 
   return (
-    <section className="bg-[#030359] text-white dark:bg-[#020236]">
-      <SectionCurve fillClassName={topFillClassName} flip />
-
-      <Reveal className="mx-auto flex max-w-4xl flex-col items-center px-4 py-14 text-center sm:px-6 lg:px-8 lg:py-20">
-        <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Ready to modernize your institution&apos;s HR &amp; payroll?
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm text-blue-100 leading-relaxed sm:text-base">
-          Schedule a live walkthrough with gCODE Technologies to see your
-          organizational hierarchy, biometric attendance, request desks, and
-          payroll in action.
-        </p>
-
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+    <section className="bg-surface px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <Reveal className="mx-auto flex max-w-7xl flex-col gap-8 rounded-2xl bg-[#030359] p-8 text-white sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+        <div className="max-w-2xl">
+          <h2 className="text-2xl font-bold tracking-tight text-balance text-white sm:text-4xl">
+            Ready to modernize your institution&apos;s HR &amp; payroll?
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-white/75">
+            Schedule a live walkthrough with gCODE Technologies to see your
+            organizational hierarchy, biometric attendance, request desks, and
+            payroll in action.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap gap-3">
           <Button type="button" size="lg" onClick={() => openDemoModal()}>
             Request a Demo
             <ArrowRightIcon className="size-4" />
@@ -44,7 +40,7 @@ export function CtaBanner({
             asChild
             variant="outline"
             size="lg"
-            className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10 hover:text-white"
+            className="border-white/30 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#030359] dark:hover:bg-white dark:hover:text-[#030359]"
           >
             <Link href={secondaryHref}>{secondaryLabel}</Link>
           </Button>

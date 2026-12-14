@@ -16,12 +16,14 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 import { SITE_CONFIG } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact & Live Demo",
   description:
     "Contact gCODE Technologies to schedule a tailored gCODE HRMS demonstration for your institution.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -43,7 +45,7 @@ export default function ContactPage() {
             <Card>
               <CardHeader className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="text-lg">
+                  <CardTitle as="h2" className="text-lg">
                     gCODE Technologies Desk
                   </CardTitle>
                   <Badge variant="gold">
@@ -54,34 +56,34 @@ export default function ContactPage() {
               <CardContent className="space-y-4 text-sm text-muted-foreground">
                 <a
                   href={`mailto:${SITE_CONFIG.salesEmail}`}
-                  className="flex items-center gap-3 transition-colors hover:text-[#030359] dark:hover:text-[#fdba74]"
+                  className="flex items-center gap-3 transition-colors hover:text-[#030359] dark:hover:text-[#f27c22]"
                 >
-                  <MailIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
+                  <MailIcon className="size-4 text-[#f27c22]" />
                   <span>{SITE_CONFIG.salesEmail}</span>
                 </a>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="flex items-center gap-3 transition-colors hover:text-[#030359] dark:hover:text-[#fdba74]"
+                  className="flex items-center gap-3 transition-colors hover:text-[#030359] dark:hover:text-[#f27c22]"
                 >
-                  <MailIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
+                  <MailIcon className="size-4 text-[#f27c22]" />
                   <span>{SITE_CONFIG.email}</span>
                 </a>
                 <a
                   href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
-                  className="flex items-center gap-3 transition-colors hover:text-[#030359] dark:hover:text-[#fdba74]"
+                  className="flex items-center gap-3 transition-colors hover:text-[#030359] dark:hover:text-[#f27c22]"
                 >
-                  <PhoneIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
+                  <PhoneIcon className="size-4 text-[#f27c22]" />
                   <span>{SITE_CONFIG.phone}</span>
                 </a>
                 <a
                   href={`tel:${SITE_CONFIG.secondaryPhone.replace(/\s+/g, "")}`}
-                  className="flex items-center gap-3 transition-colors hover:text-[#030359] dark:hover:text-[#fdba74]"
+                  className="flex items-center gap-3 transition-colors hover:text-[#030359] dark:hover:text-[#f27c22]"
                 >
-                  <PhoneIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
+                  <PhoneIcon className="size-4 text-[#f27c22]" />
                   <span>{SITE_CONFIG.secondaryPhone}</span>
                 </a>
                 <div className="flex items-center gap-3">
-                  <MapPinIcon className="size-4 text-[#d15f0c] dark:text-[#f27c22]" />
+                  <MapPinIcon className="size-4 text-[#f27c22]" />
                   <span>{SITE_CONFIG.location}</span>
                 </div>
               </CardContent>
@@ -89,8 +91,8 @@ export default function ContactPage() {
 
             <Card className="border-t-4 border-t-[#030359] dark:border-t-[#f27c22]">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-lg">
-                  <ShieldCheckIcon className="size-5 text-[#030359] dark:text-[#fdba74]" />
+                <CardTitle as="h2" className="flex items-center gap-2 text-lg">
+                  <ShieldCheckIcon className="size-5 text-[#030359] dark:text-[#f27c22]" />
                   What Your Demo Covers
                 </CardTitle>
               </CardHeader>

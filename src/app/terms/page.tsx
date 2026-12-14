@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CtaBanner } from "@/components/home/cta-banner";
-import { ScrollSectionBand } from "@/components/shared/motion";
+import { Reveal, ScrollSectionBand } from "@/components/shared/motion";
 import { PageBanner } from "@/components/shared/page-banner";
 import { SITE_CONFIG } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
   description:
     "Website terms of use and institutional licensing overview for gCODE HRMS by gCODE Technologies.",
-};
+  path: "/terms",
+});
 
 const TERMS_SECTIONS = [
   {
@@ -56,7 +58,7 @@ export default function TermsPage() {
           </p>
 
           {TERMS_SECTIONS.map((section) => (
-            <div
+            <Reveal
               key={section.heading}
               className="space-y-3 border-b border-border pb-6 last:border-b-0"
             >
@@ -71,21 +73,21 @@ export default function TermsPage() {
                   {text}
                 </p>
               ))}
-            </div>
+            </Reveal>
           ))}
 
           <div className="pt-2 text-sm text-muted-foreground">
             See also our{" "}
             <Link
               href="/privacy"
-              className="font-semibold text-[#030359] hover:underline dark:text-[#fdba74]"
+              className="font-semibold text-[#030359] hover:underline dark:text-[#f27c22]"
             >
               Privacy Policy
             </Link>{" "}
             and{" "}
             <Link
               href="/security"
-              className="font-semibold text-[#030359] hover:underline dark:text-[#fdba74]"
+              className="font-semibold text-[#030359] hover:underline dark:text-[#f27c22]"
             >
               Security Architecture
             </Link>
@@ -95,7 +97,7 @@ export default function TermsPage() {
       </section>
 
       <ScrollSectionBand>
-        <CtaBanner topFillClassName="fill-surface" />
+        <CtaBanner />
       </ScrollSectionBand>
     </>
   );

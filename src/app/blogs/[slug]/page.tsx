@@ -10,8 +10,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ReadingProgress } from "@/components/blogs/reading-progress";
 import { CtaBanner } from "@/components/home/cta-banner";
+import { JsonLd } from "@/components/shared/json-ld";
 import {
   Reveal,
   ScrollSectionBand,
@@ -22,7 +22,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 import { BLOG_POSTS } from "@/data/blogs";
-import { SITE_CONFIG } from "@/data/site";
+import { SITE_CONFIG, SITE_URL } from "@/data/site";
+import { toIsoDate } from "@/lib/utils";
 
 interface BlogDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -54,6 +55,7 @@ export async function generateMetadata({
       description: post.excerpt,
       siteName: SITE_CONFIG.brandName,
       authors: [post.author],
+      publishedTime: toIsoDate(post.publishedAt),
       images: [
         {
           url: post.coverImage,
@@ -82,43 +84,74 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     (item) => item.slug !== post.slug,
   ).slice(0, 2);
 
+  const articleUrl = `${SITE_URL}/blogs/${post.slug}`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.excerpt,
+        image: `${SITE_URL}${post.coverImage}`,
+        datePublished: toIsoDate(post.publishedAt),
+        articleSection: post.category,
+        mainEntityOfPage: articleUrl,
+        author: { "@type": "Organization", name: post.author },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { name: "Home", item: SITE_URL },
+          { name: "Blogs", item: `${SITE_URL}/blogs` },
+          { name: post.title, item: articleUrl },
+        ].map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          ...crumb,
+        })),
+      },
+    ],
+  };
+
   return (
     <>
-      <ReadingProgress />
-      <section className="relative overflow-hidden bg-institutional-hero pt-28 pb-14 text-foreground transition-colors duration-300 dark:text-white sm:pt-32 lg:pt-36 lg:pb-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-75 dark:opacity-45"
-        />
+      <JsonLd data={articleSchema} />
+      <section className="relative overflow-hidden bg-institutional-hero pt-28 pb-14 text-white sm:pt-32 lg:pt-36 lg:pb-20">
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal immediate y={12} className="space-y-4">
             <Link
               href="/blogs"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#030359] transition-colors hover:text-[#d15f0c] dark:text-blue-200 dark:hover:text-white"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white/85 transition-colors hover:text-[#f27c22]"
             >
               <ArrowLeftIcon className="size-3.5 text-[#f27c22]" />
               <span>Back to Blogs</span>
             </Link>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Badge variant="gold">{post.category}</Badge>
-              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground dark:text-blue-100">
+              <Badge
+                variant="gold"
+                className="border-[#f27c22] bg-[#f27c22] text-[#030359] dark:bg-[#f27c22] dark:text-[#030359]"
+              >
+                {post.category}
+              </Badge>
+              <span className="inline-flex items-center gap-1 text-xs text-white/85">
                 <CalendarIcon className="size-3.5 text-[#f27c22]" />
                 {post.publishedAt}
               </span>
-              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground dark:text-blue-100">
+              <span className="inline-flex items-center gap-1 text-xs text-white/85">
                 <ClockIcon className="size-3.5 text-[#f27c22]" />
                 {post.readTime}
               </span>
             </div>
 
-            <h1 className="text-3xl font-bold tracking-tight text-foreground dark:text-white sm:text-4xl lg:leading-tight">
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:leading-tight">
               {post.title}
             </h1>
-            <p className="text-base text-muted-foreground leading-relaxed dark:text-blue-100">
+            <p className="text-base text-white/85 leading-relaxed">
               {post.excerpt}
             </p>
-            <p className="text-xs font-semibold tracking-wide text-[#030359]/85 dark:text-blue-200">
+            <p className="text-xs font-semibold tracking-wide text-white/85">
               By {post.author}
             </p>
           </Reveal>
@@ -129,7 +162,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         <article className="bg-surface py-12 lg:py-16">
           <div className="mx-auto max-w-4xl space-y-10 px-4 sm:px-6 lg:px-8">
             <Reveal immediate>
-              <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-surface-container shadow-[var(--elevation-2)]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border bg-surface-container shadow-[var(--elevation-2)]">
                 <Image
                   src={post.coverImage}
                   alt={post.coverAlt}
@@ -141,8 +174,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
               </div>
             </Reveal>
 
-            <Reveal className="border border-[#030359]/20 bg-surface-container-low p-6 dark:border-blue-300/20">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-[#030359] dark:text-[#fdba74]">
+            <Reveal className="rounded-xl border border-[#030359]/20 bg-surface-container-low p-6 dark:border-blue-300/20">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#030359] dark:text-[#f27c22]">
                 Key Takeaways
               </h2>
               <ul className="mt-3 space-y-2.5">
@@ -200,15 +233,15 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     <StaggerItem key={related.slug} interactive>
                       <Link
                         href={`/blogs/${related.slug}`}
-                        className="group flex h-full flex-col justify-between border border-border bg-card p-5 transition-colors hover:border-[#030359]/45 dark:hover:border-[#f27c22]/50"
+                        className="group flex h-full flex-col justify-between rounded-xl border border-border bg-card p-5 transition-colors hover:border-[#030359]/45 dark:hover:border-[#f27c22]/50"
                       >
                         <div className="space-y-2">
                           <Badge variant="gold">{related.category}</Badge>
-                          <h3 className="text-base font-bold leading-snug text-foreground group-hover:text-[#030359] dark:group-hover:text-[#fdba74]">
+                          <h3 className="text-base font-bold leading-snug text-foreground group-hover:text-[#030359] dark:group-hover:text-[#f27c22]">
                             {related.title}
                           </h3>
                         </div>
-                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#030359] dark:text-blue-200">
+                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#030359] dark:text-white">
                           <span>Read Article</span>
                           <ArrowRightIcon className="size-3.5 text-[#f27c22] transition-transform group-hover:translate-x-0.5" />
                         </span>
@@ -223,7 +256,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       </ScrollSectionBand>
 
       <ScrollSectionBand>
-        <CtaBanner topFillClassName="fill-surface" />
+        <CtaBanner />
       </ScrollSectionBand>
     </>
   );

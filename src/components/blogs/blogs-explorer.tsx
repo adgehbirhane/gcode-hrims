@@ -55,10 +55,10 @@ export function BlogsExplorer() {
                   aria-pressed={isActive}
                   onClick={() => setSelectedCategory(category)}
                   className={cn(
-                    "relative border px-3.5 py-1.5 text-xs font-semibold transition-colors active:scale-[0.98]",
+                    "relative overflow-hidden rounded-full border px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98]",
                     isActive
                       ? "border-[#030359]/35 text-[#030359] dark:border-[#f27c22]/50 dark:text-white"
-                      : "border-border bg-card text-foreground/80 hover:border-[#030359]/40 hover:bg-surface-container-low hover:text-[#030359] dark:hover:text-[#fdba74]",
+                      : "border-border bg-card text-foreground/80 hover:border-[#030359]/40 hover:bg-surface-container-low hover:text-[#030359] dark:hover:text-[#f27c22]",
                   )}
                 >
                   {isActive ? (
@@ -66,7 +66,7 @@ export function BlogsExplorer() {
                       <motion.span
                         layoutId="blogs-category-bg"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-0 bg-[#030359]/[0.08] dark:bg-blue-400/20"
+                        className="absolute inset-0 bg-[#030359]/[0.08] dark:bg-white/10"
                       />
                       <motion.span
                         layoutId="blogs-category-line"
@@ -117,7 +117,7 @@ export function BlogsExplorer() {
 
         {/* Clean Editorial Card Grid */}
         {filteredPosts.length === 0 ? (
-          <div className="mt-10 border border-border bg-card p-10 text-center">
+          <div className="mt-10 rounded-xl border border-border bg-card p-10 text-center">
             <p className="text-base font-bold text-foreground">
               No matching articles found
             </p>
@@ -138,7 +138,7 @@ export function BlogsExplorer() {
             </Button>
           </div>
         ) : (
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredPosts.map((post, idx) => (
               <Reveal key={post.slug} delay={idx * 0.05}>
                 <Link
@@ -167,7 +167,7 @@ export function BlogsExplorer() {
                         </div>
                         <span className="inline-flex items-center gap-3 text-[11px] font-medium text-muted-foreground">
                           <span className="inline-flex items-center gap-1">
-                            <CalendarIcon className="size-3 text-[#030359] dark:text-blue-200" />
+                            <CalendarIcon className="size-3 text-[#030359] dark:text-white" />
                             {post.publishedAt}
                           </span>
                           <span className="inline-flex items-center gap-1">
@@ -176,7 +176,10 @@ export function BlogsExplorer() {
                           </span>
                         </span>
                       </div>
-                      <CardTitle className="text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-[#030359] dark:group-hover:text-[#fdba74]">
+                      <CardTitle
+                        as="h2"
+                        className="text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-[#030359] dark:group-hover:text-[#f27c22]"
+                      >
                         {post.title}
                       </CardTitle>
                     </CardHeader>
@@ -184,7 +187,7 @@ export function BlogsExplorer() {
                       <p className="text-sm text-muted-foreground leading-relaxed">
                         {post.excerpt}
                       </p>
-                      <div className="flex items-center justify-between border-t border-border pt-4 text-xs font-semibold text-[#030359] dark:text-blue-200">
+                      <div className="flex items-center justify-between border-t border-border pt-4 text-xs font-semibold text-[#030359] dark:text-white">
                         <span>{post.author}</span>
                         <span className="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-0.5">
                           <span>Read Article</span>

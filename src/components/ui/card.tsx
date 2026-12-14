@@ -9,7 +9,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-none border border-border bg-card text-card-foreground shadow-[var(--elevation-1)] transition-all duration-200 hover:shadow-[var(--elevation-2)]",
+        "rounded-xl border border-border bg-card text-card-foreground shadow-[var(--elevation-1)] transition-all duration-200 hover:shadow-[var(--elevation-2)]",
         className,
       )}
       {...props}
@@ -28,10 +28,11 @@ export function CardHeader({
 
 export function CardTitle({
   className,
+  as: Heading = "h3",
   ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
+}: React.HTMLAttributes<HTMLHeadingElement> & { as?: "h2" | "h3" }) {
   return (
-    <h3
+    <Heading
       className={cn("text-lg font-bold leading-snug tracking-tight", className)}
       {...props}
     />

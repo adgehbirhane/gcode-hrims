@@ -80,7 +80,7 @@ export function HeroDeviceShowcase() {
           d="M-30 345C110 295 190 405 335 355C480 305 530 150 720 185"
           stroke="currentColor"
           strokeWidth="1"
-          className="text-[#030359]/45 dark:text-blue-200"
+          className="text-[#030359]/45 dark:text-white"
           initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 0.75 }}
           transition={{ duration: 1.6, delay: 0.15, ease: EASE_ORGANIC }}
@@ -89,7 +89,7 @@ export function HeroDeviceShowcase() {
           d="M-20 380C140 330 230 430 380 370C530 310 560 180 730 220"
           stroke="currentColor"
           strokeWidth="0.9"
-          className="text-[#030359]/30 dark:text-blue-300"
+          className="text-[#030359]/30 dark:text-white/60"
           initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 0.55 }}
           transition={{ duration: 1.8, delay: 0.25, ease: EASE_ORGANIC }}
@@ -116,18 +116,15 @@ export function HeroDeviceShowcase() {
               src="/images/hero-desktop-dashboard.png"
               alt="gCODE HRMS unified human resource, attendance, and payroll dashboard"
               fill
+              sizes="(max-width: 1024px) 80vw, 640px"
               priority
               className="object-cover object-top"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.08]"
             />
           </div>
         </div>
 
         {/* Aluminum Laptop Lower Deck Lip */}
-        <div className="mx-auto h-3 w-[104%] -ml-[2%] border-t border-slate-500/40 bg-gradient-to-b from-slate-300 via-slate-400 to-slate-500 shadow-lg dark:from-slate-600 dark:via-slate-700 dark:to-slate-800">
+        <div className="mx-auto h-3 w-[104%] -ml-[2%] border-t border-slate-500/40 bg-slate-400 shadow-lg dark:from-slate-600 dark:via-slate-700 dark:to-slate-800">
           <div className="mx-auto h-1.5 w-16 bg-slate-500/70" />
         </div>
       </motion.div>
@@ -159,18 +156,15 @@ export function HeroDeviceShowcase() {
                 src="/images/hero-tablet-dashboard.png"
                 alt="gCODE HRMS tablet dashboard workspace view"
                 fill
+                sizes="(max-width: 1024px) 45vw, 280px"
                 priority
                 className="object-cover object-top"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.08]"
               />
             </div>
           </div>
         </div>
 
-        <div className="mx-auto mt-1 h-1.5 w-[55%] bg-gradient-to-r from-slate-800 via-slate-600 to-slate-900 shadow-md" />
+        <div className="mx-auto mt-1 h-1.5 w-[55%] bg-slate-700 shadow-md" />
       </motion.div>
 
       {/* Right-foreground smartphone displaying Mobile Employee Profile */}
@@ -205,12 +199,9 @@ export function HeroDeviceShowcase() {
               src="/images/hero-mobile-employee-profile.png"
               alt="gCODE HRMS mobile employee profile view"
               fill
+              sizes="(max-width: 1024px) 25vw, 160px"
               priority
               className="object-cover object-top"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.08]"
             />
           </div>
         </motion.div>

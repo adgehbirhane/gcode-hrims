@@ -15,7 +15,7 @@ export function AccordionItem({
   return (
     <AccordionPrimitive.Item
       className={cn(
-        "overflow-hidden rounded-none border border-border bg-card transition-all data-[state=open]:border-primary/45 data-[state=open]:shadow-[var(--elevation-2)]",
+        "overflow-hidden rounded-xl border border-border bg-card transition-all data-[state=open]:border-primary/45 data-[state=open]:shadow-[var(--elevation-2)]",
         className,
       )}
       {...props}

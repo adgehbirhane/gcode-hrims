@@ -60,7 +60,7 @@ export function BackToTop() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.2, ease: EASE_ORGANIC }}
-          className="group fixed right-5 bottom-5 z-40 flex size-13 items-center justify-center overflow-hidden rounded-full border border-border bg-card/95 text-[#030359] shadow-[var(--elevation-3)] backdrop-blur-md transition-[border-color,box-shadow,transform] duration-200 hover:scale-105 hover:border-[#f27c22] hover:shadow-[var(--elevation-4)] dark:text-[#fdba74]"
+          className="group fixed right-5 bottom-5 z-40 flex size-13 items-center justify-center overflow-hidden rounded-full border border-border bg-card/95 text-[#030359] shadow-[var(--elevation-3)] backdrop-blur-md transition-[border-color,box-shadow,transform] duration-200 hover:scale-105 hover:border-[#f27c22] hover:shadow-[var(--elevation-4)] dark:text-[#f27c22]"
         >
           <svg
             viewBox="0 0 48 48"
@@ -98,7 +98,7 @@ export function BackToTop() {
           </svg>
 
           <span className="relative z-10 flex flex-col items-center justify-center leading-none">
-            <ArrowUpIcon className="size-3.5 text-[#030359] transition-transform duration-200 group-hover:-translate-y-0.5 dark:text-[#fdba74]" />
+            <ArrowUpIcon className="size-3.5 text-[#030359] transition-transform duration-200 group-hover:-translate-y-0.5 dark:text-[#f27c22]" />
             <span className="mt-0.5 text-[10px] font-bold tabular-nums text-foreground">
               {percent}%
             </span>

@@ -22,23 +22,6 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
   },
   {
     step: 2,
-    id: "employee-management",
-    title: "Employee Management",
-    phase: "Talent Acquisition & Setup",
-    summary:
-      "Establish a single verified staff dossier linking personal records, job grade, documents, and organizational placement.",
-    iconName: "IdCard",
-    items: [
-      "Employee Profile",
-      "Personal Information",
-      "Job & Position Management",
-      "Documents Management",
-      "Organizational Assignment",
-    ],
-    analyticsFocus: "Workforce Analytics",
-  },
-  {
-    step: 3,
     id: "attendance-management",
     title: "Attendance Management",
     phase: "Workforce Operations",
@@ -55,7 +38,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     analyticsFocus: "Attendance Reports",
   },
   {
-    step: 4,
+    step: 3,
     id: "leave-management",
     title: "Leave Management",
     phase: "Workforce Operations",
@@ -72,7 +55,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     analyticsFocus: "Leave Balance Reports",
   },
   {
-    step: 5,
+    step: 4,
     id: "performance-management",
     title: "Performance Management",
     phase: "Workforce Operations",
@@ -89,7 +72,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     analyticsFocus: "Performance Reports",
   },
   {
-    step: 6,
+    step: 5,
     id: "transfer-management",
     title: "Transfer Management",
     phase: "Workforce Operations",
@@ -105,7 +88,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     analyticsFocus: "Mobility Reports",
   },
   {
-    step: 7,
+    step: 6,
     id: "delegation-management",
     title: "Delegation Management",
     phase: "Workforce Operations",
@@ -121,7 +104,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     analyticsFocus: "Acting Coverage Logs",
   },
   {
-    step: 8,
+    step: 7,
     id: "loan-management",
     title: "Loan Management",
     phase: "Payroll, Care & Compliance",
@@ -130,6 +113,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     iconName: "Banknote",
     items: [
       "Loan Application",
+      "Advance Payment",
       "Policy Eligibility Check",
       "Approval Routing",
       "Repayment Schedule",
@@ -138,7 +122,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     analyticsFocus: "Loan Recovery Reports",
   },
   {
-    step: 9,
+    step: 8,
     id: "complaint-management",
     title: "Complaint Management",
     phase: "Payroll, Care & Compliance",
@@ -155,7 +139,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     analyticsFocus: "Case Resolution Metrics",
   },
   {
-    step: 10,
+    step: 9,
     id: "discipline-management",
     title: "Discipline Management",
     phase: "Payroll, Care & Compliance",
@@ -172,7 +156,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     analyticsFocus: "Disciplinary Audit",
   },
   {
-    step: 11,
+    step: 10,
     id: "payroll-management",
     title: "Payroll Management",
     phase: "Payroll, Care & Compliance",
@@ -190,7 +174,7 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     analyticsFocus: "Payroll Reports",
   },
   {
-    step: 12,
+    step: 11,
     id: "clearance-management",
     title: "Clearance Management",
     phase: "Exit & Closure",
@@ -206,12 +190,12 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
     analyticsFocus: "Clearance Tracker",
   },
   {
-    step: 13,
+    step: 12,
     id: "termination-management",
-    title: "Termination Management",
+    title: "Retirement & Termination",
     phase: "Exit & Closure",
     summary:
-      "Manage voluntary resignations, retirements, formal terminations, exit interviews, and final financial settlements.",
+      "Manage resignations, retirements, and terminations through exit interviews, final settlement, record archiving, and post-employment support.",
     iconName: "DoorOpen",
     items: [
       "Resignation Management",
@@ -219,23 +203,10 @@ export const LIFECYCLE_STAGES: LifecycleStage[] = [
       "Termination Process",
       "Exit Interview",
       "Final Settlement",
-    ],
-    analyticsFocus: "Turnover Reports",
-  },
-  {
-    step: 14,
-    id: "retirement-complete",
-    title: "Retirement / Termination Complete",
-    phase: "Exit & Closure",
-    summary:
-      "Close active records cleanly, disburse final benefits, archive compliant dossiers, and support post-employment requests.",
-    iconName: "Archive",
-    items: [
-      "Record Closure",
       "Benefits Settlement",
-      "Archive Records",
+      "Record Closure & Archive",
       "Post-Employment Support",
     ],
-    analyticsFocus: "Archived Records",
+    analyticsFocus: "Turnover Reports",
   },
 ];

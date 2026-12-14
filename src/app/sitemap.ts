@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { BLOG_POSTS } from "@/data/blogs";
 import { SITE_URL } from "@/data/site";
+import { toIsoDate } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-09T00:00:00.000Z");
@@ -30,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
     url: `${SITE_URL}/blogs/${post.slug}`,
-    lastModified,
+    lastModified: new Date(toIsoDate(post.publishedAt)),
     changeFrequency: "monthly",
     priority: 0.7,
   }));

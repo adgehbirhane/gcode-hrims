@@ -73,17 +73,17 @@
   --text-2xs--line-height: 1rem;
 
   /*
-   * Sharp rectangular shape scale (0rem across all sizes).
-   * `rounded-full` remains circular for theme toggles, dots, and avatars.
+   * Rounded shape scale derived from --radius: controls use `rounded-lg`, cards
+   * `rounded-xl`, large panels `rounded-2xl`; `rounded-full` is for pills and dots.
    */
-  --radius-xs: 0rem;
+  --radius-xs: 0.25rem;
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.25);
   --radius-2xl: calc(var(--radius) * 1.5);
   --radius-3xl: calc(var(--radius) * 1.75);
-  --radius-4xl: 0rem;
+  --radius-4xl: 2rem;
 
   /* Material elevation levels → `shadow-elevation-1` … `shadow-elevation-5`. */
   --shadow-elevation-1: var(--elevation-1);
@@ -295,7 +295,7 @@
   --chart-4: var(--color-orange-600);
   --chart-5: var(--color-orange-300);
 
-  --radius: 0rem;
+  --radius: 0.75rem;
   --shadow-2xs: 0px 1px 2px 0px hsl(240 20% 50% / 0.04);
   --shadow-xs: 0px 1px 3px 0px hsl(240 20% 50% / 0.06);
   --tracking-normal: 0em;
@@ -400,13 +400,13 @@
   }
 
   ::selection {
-    background-color: rgba(116, 36, 235, 0.2);
-    color: inherit;
+    background-color: #f27c22;
+    color: #030359;
   }
 
   .dark ::selection {
-    background-color: rgba(255, 110, 3, 0.3);
-    color: #ffffff;
+    background-color: #f27c22;
+    color: #030359;
   }
 
   input,
@@ -462,173 +462,52 @@
   }
 }
 
+/* Solid brand navy backdrop for the hero and page banners. */
 .bg-institutional-hero {
-  background-color: #f4f5ff;
-  background-image:
-    radial-gradient(
-      ellipse 66% 54% at 74% 58%,
-      rgba(242, 124, 34, 0.12) 0%,
-      transparent 64%
-    ),
-    radial-gradient(
-      ellipse 92% 72% at 34% 48%,
-      rgba(3, 3, 89, 0.1) 0%,
-      rgba(221, 225, 255, 0.45) 48%,
-      rgba(246, 247, 255, 1) 88%
-    );
+  background-color: #030359;
 }
 
-.dark .bg-institutional-hero {
-  background-color: #020236;
-  background-image:
-    radial-gradient(
-      ellipse 68% 55% at 72% 58%,
-      rgba(242, 124, 34, 0.16) 0%,
-      transparent 64%
-    ),
-    radial-gradient(
-      ellipse 95% 72% at 38% 52%,
-      rgba(59, 73, 223, 0.34) 0%,
-      rgba(3, 3, 89, 0.88) 48%,
-      rgba(1, 1, 36, 1) 88%
-    );
-}
-
-.bg-institutional-spotlight {
-  background: linear-gradient(135deg, #010124 0%, #020236 52%, #030359 100%);
-}
-
-.shadow-brand-edge {
-  box-shadow: 0 5px 0 0 #f27c22;
-}
-
-.bg-blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgba(3, 3, 89, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(3, 3, 89, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.dark .bg-blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgba(188, 196, 255, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(188, 196, 255, 0.14) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* Floating spring dock header on scroll */
+/* Full-width site header: navy to match the hero, solid surface once scrolled. */
 .hrms-header-wrapper {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
+  inset: 0 0 auto;
   z-index: 50;
-  width: min(100% - 24px, 1280px);
-  padding: 8px 0 0;
+  background: #030359;
+}
+
+.hrms-header-surface {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 10px 28px -18px rgba(3, 3, 89, 0.4);
 }
 
-@media (min-width: 640px) {
-  .hrms-header-wrapper {
-    width: min(100% - 32px, 1280px);
-    padding: 10px 0 0;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hrms-header-wrapper {
-    width: min(100% - 48px, 1280px);
-    padding: 12px 0 0;
-  }
-}
-
-@media (min-width: 1560px) {
-  .hrms-header-wrapper {
-    width: min(100% - 64px, 1280px);
-  }
+.dark .hrms-header-surface {
+  background: var(--background);
 }
 
 .hrms-header-bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  max-width: 80rem;
+  height: 68px;
   margin: 0 auto;
-  border-radius: 10px;
-  position: relative;
-  border: 1px solid transparent;
-  background: transparent;
-  pointer-events: auto;
-  height: 56px;
-  transition:
-    background-color 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease,
-    backdrop-filter 0.35s ease,
-    -webkit-backdrop-filter 0.35s ease;
+  padding-inline: 1rem;
 }
 
 @media (min-width: 640px) {
   .hrms-header-bar {
-    height: 64px;
+    height: 76px;
+    padding-inline: 1.5rem;
   }
 }
 
-.hrms-header-bar.is-scrolled {
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(48px) saturate(200%);
-  -webkit-backdrop-filter: blur(48px) saturate(200%);
-  border-color: rgba(208, 184, 255, 0.45);
-  box-shadow:
-    0 12px 36px -4px rgba(17, 1, 43, 0.12),
-    0 4px 12px -2px rgba(17, 1, 43, 0.05),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-.dark .hrms-header-bar.is-scrolled {
-  background: rgba(17, 1, 43, 0.97);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow:
-    0 12px 36px -4px rgba(0, 0, 0, 0.45),
-    0 4px 12px -2px rgba(0, 0, 0, 0.25),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.hrms-header-bar:before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(48px) saturate(200%);
-  -webkit-backdrop-filter: blur(48px) saturate(200%);
-  border: 1px solid rgba(208, 184, 255, 0.45);
-  box-shadow:
-    0 12px 36px -4px rgba(17, 1, 43, 0.12),
-    0 4px 12px -2px rgba(17, 1, 43, 0.05),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.35s ease-in-out,
-    visibility 0s 0.35s;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.dark .hrms-header-bar:before {
-  background: rgba(17, 1, 43, 0.97);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow:
-    0 12px 36px -4px rgba(0, 0, 0, 0.45),
-    0 4px 12px -2px rgba(0, 0, 0, 0.25),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.hrms-header-bar.is-scrolled:before {
-  opacity: 1;
-  visibility: visible;
-  transition:
-    opacity 0.35s ease-in-out,
-    visibility 0s;
+@media (min-width: 1024px) {
+  .hrms-header-bar {
+    padding-inline: 2rem;
+  }
 }

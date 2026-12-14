@@ -4,11 +4,11 @@ import {
   FileCheckIcon,
   LockIcon,
   ServerIcon,
-  ShieldCheckIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
 
 import { CtaBanner } from "@/components/home/cta-banner";
+import { Eyebrow } from "@/components/shared/eyebrow";
 import {
   Reveal,
   ScrollSectionBand,
@@ -16,13 +16,16 @@ import {
   StaggerItem,
 } from "@/components/shared/motion";
 import { PageBanner } from "@/components/shared/page-banner";
+import { SectionHeader } from "@/components/shared/section-header";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Security & Data Sovereignty",
   description:
     "Explore how gCODE HRMS protects civil service and enterprise workforce data through on-premise sovereignty, jurisdictional isolation, RBAC, and complete audit logging.",
-};
+  path: "/security",
+});
 
 const SECURITY_CONTROLS = [
   {
@@ -69,14 +72,11 @@ export default function SecurityPage() {
 
       <section className="bg-surface py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="mx-auto max-w-2xl space-y-3 text-center">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#030359] dark:text-[#fdba74]">
-              Core Architecture
-            </p>
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Governance Built Into Every Layer
-            </h2>
-          </Reveal>
+          <SectionHeader
+            eyebrow="Core Architecture"
+            title="Governance Built Into Every Layer"
+            description="Four controls that keep workforce data scoped, traceable, and under your institution's ownership."
+          />
 
           <StaggerGrid className="mt-12 grid gap-6 sm:grid-cols-2">
             {SECURITY_CONTROLS.map((control) => {
@@ -85,7 +85,7 @@ export default function SecurityPage() {
                 <StaggerItem key={control.title} interactive>
                   <Card className="flex h-full flex-col justify-between p-7 transition-colors hover:border-[#030359]/45 dark:hover:border-[#f27c22]/50">
                     <div className="space-y-3.5">
-                      <div className="flex size-11 items-center justify-center bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#fdba74]">
+                      <div className="flex size-11 items-center justify-center rounded-lg bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#f27c22]">
                         <Icon className="size-5" />
                       </div>
                       <CardTitle>{control.title}</CardTitle>
@@ -97,13 +97,10 @@ export default function SecurityPage() {
             })}
           </StaggerGrid>
 
-          <Reveal className="mt-12 border border-border bg-card p-7 shadow-[var(--elevation-1)] sm:p-9">
+          <Reveal className="mt-12 rounded-2xl border border-border bg-card p-7 shadow-[var(--elevation-1)] sm:p-9">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-xl space-y-2">
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#d15f0c] dark:text-[#fdba74]">
-                  <ShieldCheckIcon className="size-4" />
-                  <span>IT &amp; Audit Readiness</span>
-                </div>
+                <Eyebrow>IT &amp; Audit Readiness</Eyebrow>
                 <h3 className="text-2xl font-bold tracking-tight text-foreground">
                   Prepared for Public-Sector Security Reviews
                 </h3>
@@ -117,7 +114,7 @@ export default function SecurityPage() {
                 {PROCUREMENT_GUARANTEES.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 border border-border/80 bg-surface-container-low p-3 text-xs font-medium text-foreground"
+                    className="flex items-start gap-2.5 rounded-lg border border-border/80 bg-surface-container-low p-3 text-xs font-medium text-foreground"
                   >
                     <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
                     <span>{item}</span>
@@ -130,7 +127,7 @@ export default function SecurityPage() {
       </section>
 
       <ScrollSectionBand>
-        <CtaBanner topFillClassName="fill-surface" />
+        <CtaBanner />
       </ScrollSectionBand>
     </>
   );

@@ -83,7 +83,7 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                     className={cn(
                       "py-3 text-sm font-semibold transition-colors hover:text-primary",
                       isActive
-                        ? "border-l-2 border-primary bg-primary/[0.07] pl-3 font-bold text-primary dark:border-secondary dark:bg-primary/20 dark:text-white"
+                        ? "border-l-2 border-primary bg-primary/[0.07] pl-3 font-bold text-[#030359] dark:bg-primary/20 dark:text-white"
                         : "text-foreground",
                     )}
                   >
@@ -115,7 +115,7 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                       {item.columns.map((col) => (
                         <div key={col.heading} className="space-y-1">
                           {col.heading !== item.label ? (
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-primary dark:text-blue-300">
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#030359] dark:text-[#f27c22]">
                               {col.heading}
                             </p>
                           ) : null}
@@ -132,7 +132,7 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                                     className={cn(
                                       "block py-1 text-xs transition-colors hover:text-primary",
                                       isSubActive
-                                        ? "border-l-2 border-primary bg-primary/[0.07] pl-2 font-semibold text-primary dark:border-secondary dark:text-white"
+                                        ? "border-l-2 border-primary bg-primary/[0.07] pl-2 font-semibold text-[#030359] dark:text-white"
                                         : "text-muted-foreground",
                                     )}
                                   >
