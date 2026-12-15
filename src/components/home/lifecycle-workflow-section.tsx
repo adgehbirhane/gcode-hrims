@@ -25,6 +25,7 @@ import { SectionHeader } from "@/components/shared/section-header";
 import { Button } from "@/components/ui/button";
 
 import { LIFECYCLE_STAGES } from "@/data/lifecycle";
+import { useT } from "@/i18n/client";
 import type { LifecycleIconName } from "@/types/hrims";
 
 const LIFECYCLE_ICON_MAP: Record<LifecycleIconName, LucideIcon> = {
@@ -45,25 +46,31 @@ const LIFECYCLE_ICON_MAP: Record<LifecycleIconName, LucideIcon> = {
 };
 
 export function LifecycleWorkflowSection() {
+  const { t } = useT("home");
   const { openDemoModal } = useDemoModal();
 
   return (
     <section
       id="lifecycle-workflow"
-      aria-label="Employee Lifecycle Workflow from Recruitment to Exit"
+      aria-label={t("lifecycle.ariaLabel")}
       className="bg-surface py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="From hire to retire"
-          title="Employee Lifecycle"
-          description={`${LIFECYCLE_STAGES.length} connected stages on one employee record, so nothing is re-entered between recruitment and exit.`}
+          eyebrow={t("lifecycle.eyebrow")}
+          title={t("lifecycle.title")}
+          description={t("lifecycle.description", {
+            count: LIFECYCLE_STAGES.length,
+          })}
         />
 
         {/* Sharp-cornered cards with an even gutter */}
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {LIFECYCLE_STAGES.map((stage) => {
             const Icon = LIFECYCLE_ICON_MAP[stage.iconName];
+            const items = t(`lifecycle.stages.${stage.id}.items`, {
+              returnObjects: true,
+            }) as string[];
             return (
               <Reveal
                 key={stage.id}
@@ -80,7 +87,7 @@ export function LifecycleWorkflowSection() {
                       <Icon aria-hidden="true" className="size-4.5" />
                     </span>
                     <h3 className="flex-1 text-base font-bold leading-snug tracking-tight text-[#030359] dark:text-white">
-                      {stage.title}
+                      {t(`lifecycle.stages.${stage.id}.title`)}
                     </h3>
                     <span
                       aria-hidden="true"
@@ -90,18 +97,20 @@ export function LifecycleWorkflowSection() {
                     </span>
                   </div>
                   <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground lg:min-h-16">
-                    {stage.summary}
+                    {t(`lifecycle.stages.${stage.id}.summary`)}
                   </p>
                   <ul className="mt-4 grid flex-1 grid-cols-2 content-start gap-x-4 gap-y-1.5 border-t border-border pt-4 text-xs leading-snug text-foreground">
-                    {stage.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 size-1 shrink-0 bg-[#f27c22]"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
+                    {(Array.isArray(items) ? items : stage.items).map(
+                      (item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="mt-1.5 size-1 shrink-0 bg-[#f27c22]"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ),
+                    )}
                   </ul>
                 </article>
               </Reveal>
@@ -111,14 +120,16 @@ export function LifecycleWorkflowSection() {
 
         <Reveal className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 sm:flex-row sm:items-center">
           <p className="text-lg font-semibold text-foreground">
-            See every stage running with your own approval rules.
+            {t("lifecycle.footerPrompt")}
           </p>
           <Button
             type="button"
             size="lg"
-            onClick={() => openDemoModal(["Full Platform Walkthrough"])}
+            onClick={() =>
+              openDemoModal([t("capabilities.walkthroughInterest")])
+            }
           >
-            Request a Demo
+            {t("lifecycle.ctaLabel")}
             <ArrowRightIcon aria-hidden="true" className="size-4" />
           </Button>
         </Reveal>

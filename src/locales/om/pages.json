@@ -1,0 +1,356 @@
+{
+  "about": {
+    "meta": {
+      "title": "Waa'ee Keenya",
+      "description": "gCODE Technologies dhaabbata teeknooloojii, gorsaa fi barumsaa Dabra Birhaan fi Finfinnee, Itoophiyaa keessatti argamu—teeknooloojii, barnootaa fi industirii walitti hidhudha."
+    },
+    "banner": {
+      "eyebrow": "Waa'ee <brand>gCODE</brand> Technologies",
+      "title": "Ogummaa irratti kan ijaarame, kaayyoodhaan kan hogganamu",
+      "description": "Dhaabbilee Itoophiyaa fi naannichaa keessatti argamaniif qaawwa mul'ataa fi raawwii gidduu jiru cufuuf dhaabbata teeknooloojii, gorsaa fi barumsaa hundeeffamnedha."
+    },
+    "facts": {
+      "location": "Teessoon keenya <strong>Dabra Birhaan</strong> fi <strong>Finfinnee</strong>, Itoophiyaa",
+      "founded": "Dhaabbata teeknooloojii galmaa'e kan <strong>Amajjii 2024</strong> hundeeffame",
+      "sectors": "Dhaabbilee mootummaa, dhaabbilee dhuunfaa, waajjiraalee uummataa fi dameewwan misoomaa tajaajila",
+      "services": "Injiinariingii sooftiweerii, walitti hidhamiinsa sirnaa, gorsa IT fi sagantaalee ijaarsa dandeettii"
+    },
+    "story": {
+      "eyebrow": "Seenaa Keenya · “Daandii boruutti geessu qajeelchuu”",
+      "title": "Teeknooloojii, barnoota olaanaa fi industirii walitti fiduu.",
+      "p1": "Amajjii 2024 Dabra Birhaan, Itoophiyaatti kan galmaa'e gCODE Technologies misooma sooftiweerii, ce'umsa dijiitaalaa fi gorsa kalaqa irratti hundaa'e irratti xiyyeeffata—sirnoota sooftiweerii qabatamaa, sagantaalee ijaarsa ogummaa fi qajeelfama fooyya'iinsa adeemsaa dhaabbilee uummataa, dhuunfaa fi misoomaaf dhiyeessa.",
+      "p2": "Qaawwa dijiitaalaa cufuu fi furmaata teeknooloojiin deeggarame biyyattii keessatti babal'isuuf kutannoodhaan gareewwan injiinariingii fi gorsaa keenya ergama hojii walxaxaa gara adeemsa dijiitaalaa amanamaatti jijjiiruuf dhaabbilee waliin dhiyeenyaan hojjetu."
+    },
+    "principles": {
+      "eyebrow": "Qajeeltoowwan Keenya",
+      "title": "Akkaataa nuti hojjennuu fi ijaarru",
+      "description": "Sadarkaan injiinariingii fi tajaajila keenyaa sakatta'iinsa jalqabaa irraa hanga deeggarsa itti fufiinsa qabuutti hirmaannaa dhaabbataa hunda qajeelcha.",
+      "pillars": {
+        "engineering": {
+          "title": "Injiinariingii Dhaabbilee",
+          "description": "Sooftiweerii bulchiinsa damee uummataa dhugaa, itti fufiinsa yeroo dheeraa fi itti gaafatamummaa mirkanaa'aa irratti hundaa'ee bocna."
+        },
+        "local-context": {
+          "title": "Itoophiyaatti, Itoophiyaaf kan Ijaarame",
+          "description": "Gareewwan keenya seera biyyaalessaa, afaanotaa fi kalaandarii kabajuuf dhaabbilee biyya keessaa waliin kallattiin hojjetu."
+        },
+        "delivery": {
+          "title": "Abbummaa Jalqabaa hanga Xumuraa",
+          "description": "Sakatta'iinsaa fi qulqulleessa galmee duraanii irraa hanga tamsaasaatti ogeeyyiin keenya boqonnaa hojirra oolmaa hundumaaf itti gaafatamummaa fudhatu."
+        },
+        "partnership": {
+          "title": "Deeggarsa Biyya Keessaa Addaa",
+          "description": "Hojii jalqabsiisuu qabatamaa, leenjii hojjettootaa fi deeggarsa injiinariingii biyya keessaa saffisaa hojiin erga jalqabamee boodas itti fufu."
+        }
+      }
+    }
+  },
+  "pricing": {
+    "meta": {
+      "title": "Karoorawwanii fi Gatii",
+      "description": "Gosawwan gCODE HRMS Core, Pro fi Enterprise Sovereign sakatta'aa—akkasumas tilmaama gatii dhaabbataa addaa gaafadhaa."
+    },
+    "banner": {
+      "eyebrow": "Karooraa fi Hayyama",
+      "title": "Karooraa fi Hayyama Dhaabbata Hundumaaf Ijaarame",
+      "description": "Hayyama tilmaamamu kan lakkoofsa hojjettoota hojiirra jiran, mooduloota filataman fi naannoo keessummeessituu filattan—kilaawudii ykn sarvara dhaabbataa—irratti hundaa'u."
+    },
+    "estimator": {
+      "bestFitBadge": "Kan Irra Caalaa Walsimu",
+      "quotePrefix": "Tilmaama Gatii Dhaabbataa Addaa",
+      "hostingSovereign": "Sarvara Dhaabbataa ykn Kilaawudii Birmaduu",
+      "hostingHybrid": "Sarvara Dhaabbataa ykn Kilaawudii To'atamu",
+      "hostingCloud": "Kilaawudii To'atamu",
+      "planSuffix": "Karoora {{name}}",
+      "recommenderEyebrow": "Gorsaa Karooraa",
+      "resetDefaults": "Durtiitti deebisi",
+      "recommenderTitle": "Baay'ina hojjettootaa, keessummeessituu fi mooduloota walitti fidaa",
+      "headcountLabel": "Baay'ina Hojjettootaa",
+      "hostingLabel": "Naannoo Keessummeessituu",
+      "optionalModulesLabel": "Mooduloota Filannoo",
+      "recommendedBadge": "Kan Gorfamu: {{name}}",
+      "hostingSummaryOnPrem": "Tamsaasa Birmaduu Sarvara Dhaabbataa (On-Premise)",
+      "hostingSummaryCloud": "Kilaawudii To'atamu Amanamummaa Ol'aanaa Qabu",
+      "selectedModules_one": "Mooduliin {{count}} filatameera",
+      "selectedModules_other": "Mooduloonni {{count}} filatamaniiru",
+      "requestCustomQuote": "Tilmaama Gatii Addaa Gaafadhaa",
+      "hostingTagOnPrem": "Sarvara Dhaabbataa",
+      "hostingTagCloud": "Kilaawudii To'atamu",
+      "headcountBands": {
+        "under-500": "Hojjettoota 500 Gadi",
+        "500-2500": "Hojjettoota 500 – 2,500",
+        "2500-5000": "Hojjettoota 2,500 – 5,000",
+        "5000-plus": "5,000+ fi Sadarkaa Hedduu"
+      },
+      "hostingOptions": {
+        "cloud": "Kilaawudii To'atamu",
+        "on-premise": "Sarvara Dhaabbataa Birmaduu"
+      },
+      "addOns": {
+        "payroll": "Kaffaltii Mindaa Ofumaan fi Gibira Seeraa",
+        "biometrics": "Hordoffii Sa'aatii Fuulaa fi Karraa Baayoomeetrikii",
+        "isolation": "Qoqqoodinsa Daataa Kaampasii Hedduu fi Naannoo"
+      }
+    },
+    "tiers": {
+      "core": {
+        "name": "Core",
+        "scopeLabel": "Hanga Hojjettoota 500",
+        "tagline": "Dhaabbata keessan gara fuulduraatti tarkaanfachiisuuf ofumaan-hojjechiisuu HR bu'uuraa fi galmee hojjettootaa.",
+        "includesHeader": "Karoorichi Kan Hammate:",
+        "ctaLabel": "Gatii Gaafadhaa",
+        "features": [
+          "Galmeewwan hojjettootaa wiirtuu fi hordoffii yeroo yaalii",
+          "Caasaa dhaabbataa sadarkaa hedduu fi giddugala baasii",
+          "Minjaala tajaajila ofiin-ofii hojjettootaa fi tartiiba mirkaneessaa",
+          "Mana maxxansa waraqaa eenyummaa hojjetaa seera qabeessa",
+          "Afaanota 4 (EN / AM / OM / TI) fi kalaandarii lama",
+          "Qajeelfama fayyadamaa wal-qunnamsiisaa keessatti argamu"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "scopeLabel": "Hojjettoota 500 – 5,000",
+        "tagline": "Tuuta guutuu humna namaa, qacarrii, hordoffii baayoomeetrikii fi kaffaltii mindaa.",
+        "includesHeader": "Waan Core keessa jiru hunda, dabalataan:",
+        "ctaLabel": "Gatii Gaafadhaa",
+        "features": [
+          "Poortaalii gita hojii uummataa fi adeemsa qacarrii gahumsaa",
+          "Qabxii qormaataa, af-gaaffii koree fi qulqulleessa",
+          "Kaffaltii mindaa ofumaan fi shallaggii kaffaltii duubatti deebi'uu",
+          "Galmeewwan herregaa, vaawucharii fi gabaasota seeraa",
+          "Madaallii raawwii hojii ulaagaa irratti hundaa'e",
+          "Hordoffii sa'aatii meeshaa baayoomeetrikii fi adda baafannaa fuulaa"
+        ]
+      },
+      "enterprise": {
+        "name": "Enterprise Sovereign",
+        "scopeLabel": "5,000+ fi Sadarkaa Hedduu",
+        "tagline": "Tamsaasa birmaduu guutuu ministeerota biyyaalessaa, yuunivarsiitiiwwanii fi caasaa naannoof.",
+        "includesHeader": "Waan Pro keessa jiru hunda, dabalataan:",
+        "ctaLabel": "Gatii Gaafadhaa",
+        "features": [
+          "Kutaawwan hojii, kaampasiiwwanii fi waajjiraalee naannoo daangaa malee",
+          "Giddugala daataa dhaabbataa ykn kilaawudii birmaduu keessa kaa'uu",
+          "Qoqqoodinsa daataa naannoo, zoonii fi kaampasii cimaa",
+          "Ce'umsa faayinaansii fi daataa duraanii addaa",
+          "Garee hojirra oolmaa addaa fi wabii tajaajilaa 24/7 (SLA)"
+        ]
+      }
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Nu Quunnamaa fi Agarsiisa Kallattii",
+      "description": "Dhaabbata keessaniif agarsiisa gCODE HRMS qindaa'e qabachuuf gCODE Technologies quunnamaa."
+    },
+    "banner": {
+      "eyebrow": "Agarsiisa Kallattii",
+      "title": "Agarsiisa gCODE HRMS Dhaabbata Keessaniif Qophaa'e Qabadhaa",
+      "description": "gCODE HRMS galmeewwan hojjettootaa, hordoffii baayoomeetrikii, mirkaneessaa fi kaffaltii mindaa dhaabbata keessaniif akkamitti akka salphisu ilaaluuf ogeeyyii gCODE Technologies waliin wal argaa."
+    },
+    "deskCard": {
+      "title": "Minjaala Tajaajilaa gCODE Technologies",
+      "slaBadge": "Deebii Guyyaa Hojii 1 Keessatti"
+    },
+    "demoCovers": {
+      "title": "Waan Agarsiisni Keessan Hammatu",
+      "bullets": [
+        "Daawwannaa kallattii caasaa dhaabbataa fi galmee hojjettootaa",
+        "Adeemsa hayyamaa, jijjiirraa fi mirkaneessaa sadarkaa hedduu waraqaa malee",
+        "Walitti hidhamiinsa baayoomeetrikii, maxxansa waraqaa eenyummaa fi mindaa ofumaan",
+        "Filannoowwan tamsaasa kilaawudii ykn sarvara dhaabbataa fi sagantaa hojirra oolmaa"
+      ]
+    },
+    "ctaSecondary": "Karooraa fi Gatii Sakatta'aa",
+    "form": {
+      "titleDemo": "Agarsiisa HRMS Keessan Qabadhaa",
+      "titleQuote": "Tilmaama Gatii Addaa Gaafadhaa",
+      "receivedDemo": "Gaaffiin Agarsiisaa Fudhatameera",
+      "receivedQuote": "Gaaffiin Tilmaama Gatii Fudhatameera",
+      "referenceLabel": "Lakkoofsa Eenyummeessaa:",
+      "receivedFollowUp": "Ogeessi furmaataa gCODE Technologies guyyaa hojii tokko keessatti isin quunnama.",
+      "submitAnother": "Gaaffii Biraa Ergaa",
+      "selectedScope": "Daangaa Filatame",
+      "honeypotLabel": "Marsariitii Dhaabbataa",
+      "fullNameLabel": "Maqaa Guutuu",
+      "fullNamePlaceholder": "Fkn, Salaamaawit Taaddasaa",
+      "workEmailLabel": "Iimeelii Hojii",
+      "workEmailPlaceholder": "isin@dhaabbata.gov.et",
+      "organizationLabel": "Dhaabbata / Waajjira",
+      "organizationPlaceholder": "Fkn, Ministeera Maallaqaa",
+      "phoneLabel": "Lakkoofsa Bilbilaa (Filannoo)",
+      "phonePlaceholder": "+251 911 234 567",
+      "sectorLabel": "Gosa Damee",
+      "sectorOptions": {
+        "civil-service": "Tajaajila Siiviilii / Ministeera",
+        "university": "Yuunivarsiitii Uummataa",
+        "regional-bureau": "Biiroo Naannoo / Zoonii",
+        "public-enterprise": "Dhaabbata Misoomaa Uummataa",
+        "other": "Dhaabbata Biraa"
+      },
+      "scaleLabel": "Baay'ina Hojjettootaa",
+      "scaleOptions": {
+        "under-500": "500 Gadi",
+        "500-2500": "500 – 2,500",
+        "2500-5000": "2,500 – 5,000",
+        "5000-plus": "5,000+ Sadarkaa Hedduu"
+      },
+      "deploymentLabel": "Tamsaasa",
+      "deploymentOptions": {
+        "on-premise": "Sarvara Dhaabbataa (On-Premise)",
+        "private-cloud": "Kilaawudii Dhuunfaa",
+        "managed-saas": "Kilaawudii To'atamu"
+      },
+      "focusAreasLabel": "Dameewwan Xiyyeeffannoo (Filannoo)",
+      "quickModules": [
+        "Hojjetaa fi Caasaa",
+        "Poortaalii Qacarrii",
+        "Hordoffii Baayoomeetrikii",
+        "Mindaa fi Faayinaansii",
+        "Tajaajila Ofiin-Ofii fi Mirkaneessaa",
+        "Kaardii Eenyummaa CR-80"
+      ],
+      "notesLabel": "Yaada Dabalataa (Filannoo)",
+      "notesPlaceholder": "Dursa dhaabbata keessanii, baay'ina damee ykn yeroo hojirra oolmaa barbaaddan nuuf qoodaa...",
+      "submitting": "Gaaffiin Ergamuu Irra Jira...",
+      "submitDemo": "Agarsiisa Gaafadhaa",
+      "submitQuote": "Tilmaama Gatii Addaa Gaafadhaa",
+      "fallbackError": "Yeroo ammaa gaaffii keessan erguu hin dandeenye. Maaloo odeeffannoo keessan mirkaneessaa irra deebi'aa yaalaa.",
+      "networkError": "Yeroo gaaffii keessan ergu dogoggorri neetworkii uumameera. Maaloo qunnamtii keessan mirkaneessaa irra deebi'aa yaalaa.",
+      "validation": {
+        "fullNameMin": "Maaloo maqaa guutuu keessan galchaa (yoo xiqqaate qubee 2).",
+        "workEmailInvalid": "Maaloo teessoo iimeelii dhaabbataa ykn hojii sirrii ta'e galchaa.",
+        "phoneMax": "Lakkoofsi bilbilaa arfiiwwan 30 ykn isaa gadi ta'uu qaba.",
+        "phoneInvalid": "Maaloo lakkoofsa bilbilaa sirrii ta'e galchaa.",
+        "organizationMin": "Maaloo maqaa ministeeraa, yuunivarsiitii ykn dhaabbata keessanii galchaa.",
+        "notesMax": "Yaadni dabalataa arfiiwwan 1,000 caaluu hin qabu."
+      }
+    }
+  },
+  "security": {
+    "meta": {
+      "title": "Nageenya fi Birmadummaa Daataa",
+      "description": "gCODE HRMS birmadummaa sarvara dhaabbataa, qoqqoodinsa daangaa aangoo, to'annoo gahee (RBAC) fi galmee odiitii guutuun daataa tajaajila siiviilii fi dhaabbataa akkamitti akka eegu baraa."
+    },
+    "banner": {
+      "eyebrow": "Nageenya fi Birmadummaa",
+      "title": "Amantaa Dhaabbilee fi Abbummaa Daataaf Kan Qophaa'e",
+      "description": "Koomishiniiwwan tajaajila siiviilii, ministeerota, yuunivarsiitiiwwanii fi dhaabbilee damee hedduu qaban kanneen bulchiinsa cimaa fi birmadummaa daataa guutuu barbaadaniif bu'uura irraa kan ijaarame."
+    },
+    "header": {
+      "eyebrow": "Arkiteekcharii Ijoo",
+      "title": "Bulchiinsa Sadarkaa Hunda Keessatti Ijaarame",
+      "description": "To'annoowwan afur kanneen daataan hojjettootaa daangeffamee, hordofamaa fi abbummaa dhaabbata keessanii jalatti akka turu taasisan."
+    },
+    "controls": [
+      {
+        "title": "To'annoo Sarvara Dhaabbataa fi Kilaawudii Birmaduu",
+        "description": "Galmeewwan hojjettootaa, moodeelota baayoomeetrikii fi galmeewwan mindaa daangaa aangoo keessanii akka hin baane gCODE HRMS giddugala daataa dhaabbata keessanii ykn kilaawudii birmaduu keessatti dhaabaa."
+      },
+      {
+        "title": "Qoqqoodinsa Daangaa Aangoo Sadarkaa Hedduu",
+        "description": "Ogeeyyiin naannoo galmeewwan hayyamameef qofa akka bulchan daangaa Naannoo, Zoonii, Aanaa, Kaampasii fi Kutaa Hojii cimaa ta'e hojiirra oolchaa."
+      },
+      {
+        "title": "Hayyama Gahee Irratti Hundaa'ee fi Karra Mirkaneessaa",
+        "description": "Hayyamni bal'aan adeemsa hojii hunda keessatti bulchiinsa HR, to'annoo hojii, mirkaneessaa faayinaansii fi hordoffii hoggansaa addaan baasa."
+      },
+      {
+        "title": "Hordoffii Odiitii Hin Jijjiiramne",
+        "description": "Fooyya'iinsi galmee, mirkaneessi hayyamaa, murtoon naamusaa fi sirreeffamni mindaa hunduu qophii sakatta'iinsaaf fayyadamaa raawwate, yeroo fi sababa isaa galmeessa."
+      }
+    ],
+    "readiness": {
+      "eyebrow": "Qophii IT fi Odiitii",
+      "title": "Sakatta'iinsa Nageenyaa Damee Uummataaf Qophaa'aa",
+      "description": "Gareen injiinariingii keenya hojii jalqabuu dura arkiteekcharii neetworkii, imaammata seensaa fi karoora kuusaa of-eeggannoo (backup) mirkaneessuuf ogeeyyii IT fi odiitii keessoo keessan waliin ni hojjeta.",
+      "guarantees": [
+        "Poortaalota marsariitii irratti daddabarsa icciitawaa (TLS) fi jabina seeshinii/heederii cimaa",
+        "Sagantaa kuusaa of-eeggannoo ofumaan fi adeemsa deebisuu dhaabbataa mirkanaa'e",
+        "Daataa hojjettootaa fi mindaa baasuu qindaa'aa fi hidhaa dhiyeessaa tokko irraa bilisa ta'uu",
+        "Meeshaalee hordoffii sa'aatii baayoomeetrikii fi neetworkii naannoof sirreeffama nageenyaa addaa"
+      ]
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Imaammata Mateenyaa",
+      "description": "gCODE Technologies marsariitii gCODE HRMS irratti odeeffannoo gaaffii dhaabbilee akkamitti akka sassaabu, itti fayyadamuu fi eegu."
+    },
+    "banner": {
+      "eyebrow": "Amantaa fi Seera",
+      "title": "Imaammata Mateenyaa",
+      "description": "gCODE Technologies gaaffilee marsariitii akkamitti akka qabuu fi birmadummaa daataa dhaabbilee akkamitti akka kabaju waadaawwan ifa ta'an."
+    },
+    "lastUpdated": "Yeroo Dhumaa Kan Fooyya'e: Muddee 2026 · {{company}}",
+    "sections": [
+      {
+        "heading": "1. Odeeffannoo Marsariitii Kana Irratti Sassaabnu",
+        "paragraphs": [
+          "Karaa unka keenyaatiin agarsiisa kallattii, tilmaama gatii dhaabbataa ykn ibsa teeknikaa yeroo gaafattan, odeeffannoo qunnamtii fi dhaabbataa isin kennuuf filattan—kanneen akka maqaa keessanii, teessoo iimeelii hojii, lakkoofsa bilbilaa, maqaa dhaabbataa, baay'ina hojjettootaa fi filannoo tamsaasaa—ni sassaabna.",
+          "Odeeffannoo qunnamtii dhaabbilee qaama sadaffaatti hin gurgurru, hin kireessinu ykn hin jijjiirru."
+        ]
+      },
+      {
+        "heading": "2. Odeeffannoon Gaaffii Akkamitti Itti Fayyadamama",
+        "paragraphs": [
+          "Odeeffannoon karaa unka qunnamtii fi agarsiisa keenyaa dhihaate ogeeyyii furmaataa gCODE Technologies qofaan agarsiisa oomishaa qophaa'e qopheessuuf, ulaagaalee hojirra oolmaa qorachuu fi dhaabbata keessan waliin qunnamuuf oola."
+        ]
+      },
+      {
+        "heading": "3. Abbummaa Daataa Waltajjii HRMS Dhaabbataa",
+        "paragraphs": [
+          "Dhaabbanni tokko gCODE HRMS hojiirra yeroo oolchu—sarvara dhaabbataa ykn kilaawudii too'atamu irratti—galmeewwan hojjettootaa, ragaaleen hordoffii baayoomeetrikii, seenaan hayyamaa fi galmeewwan mindaa hunduu abbummaa fi bulchiinsa addaa dhaabbata maamilichaa jalatti hafu."
+        ]
+      },
+      {
+        "heading": "4. Tursiisuu fi Quunnamtii",
+        "paragraphs": [
+          "Galmeewwan gaaffii marsariitii kanaan dhihaatan fooyyessuu, sirreessuu ykn haquu gaafachuuf garee keenya {{email}} ykn {{salesEmail}} irratti quunnamaa."
+        ]
+      }
+    ],
+    "footerLink": "<security>Arkiteekcharii Nageenyaa fi Birmadummaa Daataa</security> ykn <terms>Haalota Tajaajilaa</terms> keenya ilaalaa."
+  },
+  "terms": {
+    "meta": {
+      "title": "Haalota Tajaajilaa",
+      "description": "Haalota itti fayyadama marsariitii fi ibsa waliigalaa hayyama dhaabbataa gCODE HRMS kan gCODE Technologies."
+    },
+    "banner": {
+      "eyebrow": "Amantaa fi Seera",
+      "title": "Haalota Tajaajilaa",
+      "description": "Haalota itti fayyadama marsariitii oomisha gCODE HRMS fi tajaajila madaallii dhaabbataa bulchan."
+    },
+    "lastUpdated": "Yeroo Dhumaa Kan Fooyya'e: Muddee 2026 · {{company}}",
+    "sections": [
+      {
+        "heading": "1. Daangaa fi Kaayyoo Marsariitii",
+        "paragraphs": [
+          "Marsariitiin kun gCODE HRMS kan gCODE Technologiestiin hojjetameef odeeffannoo oomishaa, ibsa arkiteekcharii, sadarkaalee gatii fi sagantaa agarsiisaa dhiyeessa.",
+          "Odeeffannoon marsariitii kana irratti dhiyaate madaallii dhaabbataaf kan qophaa'e yoo ta'u waliigaltee hayyama sooftiweerii ykn sadarkaa tajaajilaa mallattaa'e bakka hin bu'u."
+        ]
+      },
+      {
+        "heading": "2. Hayyama Dhaabbataa fi Tamsaasa",
+        "paragraphs": [
+          "Tamsaasni hojii gCODE HRMS—gosawwan Core, Pro fi Enterprise Sovereign dabalatee—waliigaltee tajaajilaa, hayyamaa fi deeggarsaa barreeffamaa addaa gCODE Technologies fi dhaabbata maamilaa gidduutti mallattaa'uun bula."
+        ]
+      },
+      {
+        "heading": "3. Qabeenya Sammuu (Intellectual Property)",
+        "paragraphs": [
+          "Mallattooleen daldalaa gCODE HRMS, ibsi arkiteekcharii sooftiweerii, barreeffamoonnii fi meeshaaleen mul'ataa marsariitii kana irratti maxxanfaman hunduu yoo haala biraatiin ibsame malee qabeenya sammuu gCODE Technologies ta'anii itti fufu."
+        ]
+      },
+      {
+        "heading": "4. Odeeffannoo Quunnamtii",
+        "paragraphs": [
+          "Gaaffilee haalota kanaa ykn waliigalteewwan bittaa dhaabbataa ilaallatan gara {{salesEmail}} ykn {{email}}tti erguun ni danda'ama."
+        ]
+      }
+    ],
+    "footerLink": "Akkasumas <privacy>Imaammata Mateenyaa</privacy> fi <security>Arkiteekcharii Nageenyaa</security> keenya ilaalaa."
+  }
+}

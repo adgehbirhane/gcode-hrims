@@ -1,0 +1,99 @@
+{
+  "site": {
+    "brandName": "gCODE HRMS",
+    "companyName": "gCODE Technologies",
+    "tagline": "Hojii Waraqaa Xiqqaataa. Gahumsa Ol'aanaa. Bulchiinsa Fooyya'aa.",
+    "description": "Waajjira muummee irraa hanga damee, kaampasii fi kutaa hojiitti—gCODE HRMS qacarrii, hordoffii sa'aatii baayoomeetrikii fi adda baafannaa fuulaa, tajaajila gaaffii hojjettootaa, faayinaansii fi kaffaltii mindaa dhaabbilee sadarkaa hedduu qaban keessatti walitti fida.",
+    "location": "Finfinnee fi Dabra Birhaan, Itoophiyaa",
+    "subtitle": "Sirna Bulchiinsa Odeeffannoo Qabeenya Namaa",
+    "keywords": [
+      "gCODE HRMS",
+      "gCODE Technologies",
+      "Bulchiinsa Qabeenya Namaa Tajaajila Siiviilii",
+      "HRMS Dhaabbilee Itoophiyaa",
+      "Hordoffii Baayoomeetrikii fi Mindaa",
+      "Sirna HR Kalaandarii Lamaa",
+      "Bulchiinsa HR Sadarkaa Hedduu"
+    ]
+  },
+  "a11y": {
+    "skipToContent": "Gara qabiyyee ijoo darbi",
+    "mainNav": "Qajeelfama Ijoo",
+    "mobileNav": "Qajeelfama Moobaayilaa",
+    "openMenu": "Baafata qajeelfamaa bani",
+    "mobileMenuDescription": "Baafata qajeelfama marsariitii gCODE HRMS.",
+    "toggleTheme": "Halluu fuulaa jijjiiri",
+    "backToTopLabel": "Gara gubbaatti deebi'i (%{{percent}} dubbifame)",
+    "backToTopTitle": "Gara gubbaatti deebi'i · %{{percent}}",
+    "languageSwitcher": "Afaan jijjiiri",
+    "currentLanguage": "Afaan ammaa: {{language}}"
+  },
+  "nav": {
+    "home": "Fuula Duraa",
+    "company": "Dhaabbata",
+    "aboutUs": "Waa'ee Keenya",
+    "aboutDescription": "Waa'ee gCODE Technologies fi ergama HRMS dhaabbilee keenyaa baraa.",
+    "contactUs": "Nu Quunnamaa",
+    "contactDescription": "Agarsiisa kallattii qabadhaa ykn ogeeyyii keenya waliin kallattiin haasa'aa.",
+    "pricing": "Gatii fi Karoora",
+    "blogs": "Biloogii",
+    "requestDemo": "Agarsiisa Gaafadhaa"
+  },
+  "footer": {
+    "description": "Bulchiinsa qabeenya namaa dhaabbilee, hordoffii sa'aatii baayoomeetrikii, tajaajila ofiin-ofii hojjettootaa fi kaffaltii mindaa seera qabeessa hojii dameewwan hedduu salphisuuf ijaarame.",
+    "platformTitle": "Waltajjii",
+    "companyTitle": "Dhaabbata",
+    "contactTitle": "Nu Quunnamaa",
+    "links": {
+      "lifecycle": "Marsaa Hojii Hojjetaa",
+      "capabilities": "Dandeettiiwwan Waltajjii",
+      "methodology": "Adeemsa Hojirra Oolmaa",
+      "pricing": "Karoorawwan Gatii",
+      "blogs": "Biloogii fi Hubannoo",
+      "security": "Nageenya fi Birmadummaa Daataa",
+      "about": "Waa'ee Keenya",
+      "principles": "Qajeeltoowwan Keenya",
+      "faq": "Gaaffilee Yeroo Hedduu Gaafataman",
+      "contact": "Nu Quunnamaa",
+      "privacy": "Imaammata Mateenyaa",
+      "terms": "Haalota Tajaajilaa"
+    },
+    "connect": {
+      "email": "gCODE Technologies iimeelii ergaa",
+      "whatsapp": "WhatsApp irratti gCODE Technologies quunnamaa",
+      "telegram": "Telegram irratti gCODE Technologies hordofaa",
+      "linkedin": "LinkedIn irratti gCODE Technologies hordofaa"
+    },
+    "copyright": "© {{year}} <company>{{company}}</company>. Mirgi hundi seeraan eegamaa dha."
+  },
+  "ctaBanner": {
+    "title": "Bulchiinsa qabeenya namaa fi mindaa dhaabbata keessanii ammayyeessuuf qophiidhaa?",
+    "description": "Caasaa dhaabbata keessanii, hordoffii baayoomeetrikii, minjaala gaaffii fi kaffaltii mindaa hojiirra oolee arguuf gCODE Technologies waliin agarsiisa kallattii qabadhaa.",
+    "primaryCta": "Agarsiisa Gaafadhaa",
+    "secondaryCta": "Garee Gurgurtaa Quunnamaa"
+  },
+  "demoModal": {
+    "badge": "gCODE HRMS · Agarsiisa Ogeessaa",
+    "title": "Agarsiisa Dhaabbilee Gaafadhaa",
+    "description": "gCODE Technologies HRMS galmeewwan hojjettootaa, hordoffii baayoomeetrikii, hayyama mirkaneessaa fi kaffaltii mindaa akkamitti sirna tokko keessatti akka walitti fidu ilaalaa."
+  },
+  "language": {
+    "label": "Afaan",
+    "select": "Afaan Filadhaa"
+  },
+  "notFound": {
+    "metaTitle": "Fuulli Hin Argamne",
+    "eyebrow": "Dogoggora 404",
+    "title": "Fuulli Hin Argamne",
+    "description": "Fuulli gCODE HRMS isin barbaaddan hin jiru ykn jijjiirameera. Ibsa waltajjii, karoorawwan gatii keenya ilaalaa ykn agarsiisa kallattii qabadhaa.",
+    "returnHome": "Gara Fuula Duraatti Deebi'i",
+    "requestDemo": "Agarsiisa Gaafadhaa"
+  },
+  "error": {
+    "eyebrow": "Dogoggora Hin Eegamne",
+    "title": "Yeroo fuula kana fe'u rakkoon uumameera",
+    "description": "Maaloo fuula kana irra deebi'ii yaali ykn gCODE HRMS ilaaluu itti fufuuf gara fuula duraatti deebi'i.",
+    "tryAgain": "Irra Deebi'ii Yaali",
+    "returnHome": "Gara Fuula Duraatti Deebi'i"
+  }
+}

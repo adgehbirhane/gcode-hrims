@@ -10,6 +10,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useT } from "@/i18n/client";
 
 interface DemoModalContextValue {
   openDemoModal: (interests?: string[]) => void;
@@ -30,6 +31,7 @@ export function useDemoModal() {
 }
 
 export function DemoModalProvider({ children }: { children: React.ReactNode }) {
+  const { t } = useT("common");
   const [open, setOpen] = useState(false);
   const [interests, setInterests] = useState<string[]>([]);
 
@@ -50,16 +52,12 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
         <DialogContent className="max-w-2xl p-5 sm:p-6">
           <div className="mb-3 space-y-1.5 border-b border-border pb-3 pr-6">
             <Badge variant="gold">
-              <span className="normal-case">gCODE</span> HRMS · Guided
-              Walkthrough
+              <span className="normal-case">{t("demoModal.badge")}</span>
             </Badge>
             <DialogTitle className="text-xl font-bold text-foreground sm:text-2xl">
-              Request an Institutional Demo
+              {t("demoModal.title")}
             </DialogTitle>
-            <DialogDescription>
-              See how gCODE Technologies HRMS brings employee records, biometric
-              attendance, approvals, and payroll together in one unified system.
-            </DialogDescription>
+            <DialogDescription>{t("demoModal.description")}</DialogDescription>
           </div>
           <DemoRequestForm compact initialInterests={interests} />
         </DialogContent>

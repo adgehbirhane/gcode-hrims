@@ -29,12 +29,18 @@ importers:
       framer-motion:
         specifier: latest
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      i18next:
+        specifier: ^27.2.13
+        version: 27.2.13(typescript@7.0.2)
       lucide-react:
         specifier: latest
         version: 1.87.0(@types/react@19.3.3)(react@19.3.1)
       next:
         specifier: latest
         version: 16.5.0(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next-i18next:
+        specifier: ^16.5.3
+        version: 16.5.3(@types/react@19.3.3)(i18next@27.2.13(typescript@7.0.2))(next@16.5.0(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-i18next@18.0.3(@types/react@19.3.3)(i18next@27.2.13(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2))(react@19.3.1)
       next-themes:
         specifier: latest
         version: 0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -47,6 +53,9 @@ importers:
       react-hook-form:
         specifier: latest
         version: 7.92.0(@types/react@19.3.3)(react@19.3.1)
+      react-i18next:
+        specifier: ^18.0.3
+        version: 18.0.3(@types/react@19.3.3)(i18next@27.2.13(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
       tailwind-merge:
         specifier: latest
         version: 3.7.3
@@ -990,6 +999,11 @@ packages:
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
+  '@types/hoist-non-react-statics@3.3.7':
+    resolution: {integrity: sha512-PQTyIulDkIDro8P+IHbKCsw7U2xxBYflVzW/FgWdCAePD9xGSidgA76/GeJ6lBKoblyhf9pBY763gbrN+1dI8g==}
+    peerDependencies:
+      '@types/react': '*'
+
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
@@ -1285,9 +1299,27 @@ packages:
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
+  hoist-non-react-statics@3.3.2:
+    resolution: {integrity: sha512-/gGivxi8JPKWNm/W0jSmzcMPpfpPLc3dY/6GxhX2hQ9iGj3aDfklV4ET7NjKpSinLpJ5vafa9iiGIEZg10SfBw==}
+
   html-encoding-sniffer@7.0.0:
     resolution: {integrity: sha512-UikN5yr7xsCDAq87Or5or0PAlD3HJJOKVzM05az588WnpDJ4Ux7a2A53Qi6gofGg2/EtvF/H4hCi/TXfCW4Y6w==}
     engines: {node: ^22.13.0 || >=24.0.0}
+
+  html-parse-stringify@4.0.1:
+    resolution: {integrity: sha512-0zHsZJrK7S3K2aucXWL6ycoYJ/iNtIcFHC/nYQgFklPtrv5LpJctIiSCroWZWeuoXvuyFdzp6KzjJQ+OT5MfFw==}
+
+  i18next-resources-to-backend@1.3.1:
+    resolution: {integrity: sha512-ocVgGegvLm/r7+mM7b04bMxJPo4ZM6qIDotAScWT5vAGuQrD6L2H2zTUTwNdTQZxM8tOw+DO/yEWfg8GLegoQQ==}
+
+  i18next@27.2.13:
+    resolution: {integrity: sha512-0B1hvWlkZiKAv42gbpafbzV/q6UIUv4p4ZuQgUOjNa66DvZRVzizA47gXTzA+dgJaUDAnX0YF2oUpC1P0QwSgw==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      typescript: ^5 || ^6 || ^7
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   indent-string@4.0.0:
     resolution: {integrity: sha512-EdDDZu4A2OyIK7Lr/2zG+w5jmbuk1DVBnEwREQvBzspBJkCEbRa8GxU1lghYcaGJCnRWibjDXlq779X1/y5xwg==}
@@ -1432,6 +1464,25 @@ packages:
     cpu: [x64, arm64]
     os: [win32]
 
+  next-i18next@16.5.3:
+    resolution: {integrity: sha512-yzOEWCmtCF4HRJUGEizuNW4MhINxoahatglXi6W4OtjjP3ZXicUAn0zfZ/Xwckc6+VvPPi7mx7JPWkOeYgAFWg==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@types/react': '*'
+      i18next: '>= 23.7.13'
+      i18next-icu: '>= 2.0.0'
+      i18next-mf2: '>= 1.0.0'
+      next: '>= 14.1.0'
+      react: '>= 18.0.0'
+      react-i18next: '>= 14.0.0'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      i18next-icu:
+        optional: true
+      i18next-mf2:
+        optional: true
+
   next-themes@0.4.6:
     resolution: {integrity: sha512-pZvgD5L0IEvX5/9GWyHMf3m8BKiVQwsCMHfoFosXtXBMnaS0ZnIJ9ST4b4NqLVKDEm8QBxoNNGNaBv2JNF6XNA==}
     peerDependencies:
@@ -1506,6 +1557,23 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
+
+  react-i18next@18.0.3:
+    resolution: {integrity: sha512-S84rtVuaKuiRtoCOspbGEaDlFjka+KvK/A5YCOr4LQ41XF3iJOrJ5rqQTD/jJHFVUf6X1i4ZMN5PGGgpz8NN6g==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@types/react': '*'
+      i18next: '>= 27.0.1'
+      react: '>= 18.0.0'
+      typescript: ^5 || ^6 || ^7
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      typescript:
+        optional: true
+
+  react-is@16.13.1:
+    resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
 
   react-is@17.0.2:
     resolution: {integrity: sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==}
@@ -2421,6 +2489,11 @@ snapshots:
 
   '@types/estree@1.0.11': {}
 
+  '@types/hoist-non-react-statics@3.3.7(@types/react@19.3.3)':
+    dependencies:
+      '@types/react': 19.3.3
+      hoist-non-react-statics: 3.3.2
+
   '@types/node@26.6.11':
     dependencies:
       undici-types: 8.9.0
@@ -2605,11 +2678,25 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
+  hoist-non-react-statics@3.3.2:
+    dependencies:
+      react-is: 16.13.1
+
   html-encoding-sniffer@7.0.0:
     dependencies:
       '@exodus/bytes': 1.16.0
     transitivePeerDependencies:
       - '@noble/hashes'
+
+  html-parse-stringify@4.0.1: {}
+
+  i18next-resources-to-backend@1.3.1:
+    dependencies:
+      '@babel/runtime': 7.29.17
+
+  i18next@27.2.13(typescript@7.0.2):
+    optionalDependencies:
+      typescript: 7.0.2
 
   indent-string@4.0.0: {}
 
@@ -2727,6 +2814,18 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
+  next-i18next@16.5.3(@types/react@19.3.3)(i18next@27.2.13(typescript@7.0.2))(next@16.5.0(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-i18next@18.0.3(@types/react@19.3.3)(i18next@27.2.13(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2))(react@19.3.1):
+    dependencies:
+      '@types/hoist-non-react-statics': 3.3.7(@types/react@19.3.3)
+      hoist-non-react-statics: 3.3.2
+      i18next: 27.2.13(typescript@7.0.2)
+      i18next-resources-to-backend: 1.3.1
+      next: 16.5.0(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-i18next: 18.0.3(@types/react@19.3.3)(i18next@27.2.13(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+    optionalDependencies:
+      '@types/react': 19.3.3
+
   next-themes@0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       react: 19.3.1
@@ -2803,6 +2902,17 @@ snapshots:
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
+
+  react-i18next@18.0.3(@types/react@19.3.3)(i18next@27.2.13(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2):
+    dependencies:
+      html-parse-stringify: 4.0.1
+      i18next: 27.2.13(typescript@7.0.2)
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.3
+      typescript: 7.0.2
+
+  react-is@16.13.1: {}
 
   react-is@17.0.2: {}
 

@@ -1,0 +1,99 @@
+{
+  "site": {
+    "brandName": "gCODE HRMS",
+    "companyName": "gCODE Technologies",
+    "tagline": "ዝወሓደ ወረቐት። ዝለዓለ ብቕዓት። ዝሐሸ ምምሕዳር።",
+    "description": "ካብ ዋና ቤት ጽሕፈት ክሳብ ጨንፈር፣ ካምፓስን ክፍሊ ስራሕን—gCODE HRMS ምምልማል፣ ባዮሜትሪክን መለለዪ ገጽን ምቁጽጻር ሰዓት ስራሕ፣ መስመር ሕቶ ሰራሕተኛታት፣ ፋይናንስን ክፍሊት ደመወዝን ኣብ ብዙሕ-ብርኪ ትካላት ብሓደ ስርዓት የወሃህድ።",
+    "location": "ኣዲስ ኣበባን ደብረ ብርሃንን፣ ኢትዮጵያ",
+    "subtitle": "ስርዓት ምምሕዳር ሓበሬታ ሓይሊ ሰብ",
+    "keywords": [
+      "gCODE HRMS",
+      "gCODE Technologies",
+      "ምምሕዳር ሓይሊ ሰብ ሲቪል ሰርቪስ",
+      "ትካላዊ HRMS ኢትዮጵያ",
+      "ባዮሜትሪክ ሰዓት ስራሕን ደመወዝን",
+      "ድርብ ዓውደ-ኣዋርሕ ስርዓት HR",
+      "ብዙሕ-ብርኪ ምምሕዳር HR"
+    ]
+  },
+  "a11y": {
+    "skipToContent": "ናብ ዋና ትሕዝቶ ሕለፍ",
+    "mainNav": "ዋና ኣንፈት",
+    "mobileNav": "ናይ ሞባይል ኣንፈት",
+    "openMenu": "ዝርዝር ኣንፈት ክፈት",
+    "mobileMenuDescription": "ናይ gCODE HRMS መርበብ ሓበሬታ ዝርዝር ኣንፈት።",
+    "toggleTheme": "ሕብሪ ገጽ ቀይር",
+    "backToTopLabel": "ናብ ላዕሊ ተመለስ ({{percent}}% ተነቢቡ)",
+    "backToTopTitle": "ናብ ላዕሊ ተመለስ · {{percent}}%",
+    "languageSwitcher": "ቋንቋ ቀይር",
+    "currentLanguage": "ህሉው ቋንቋ፦ {{language}}"
+  },
+  "nav": {
+    "home": "መበገሲ",
+    "company": "ትካል",
+    "aboutUs": "ብዛዕባና",
+    "aboutDescription": "ብዛዕባ gCODE Technologies ከምኡውን ትካላዊ ተልእኾ HRMSና ፍለጡ።",
+    "contactUs": "ርኸቡና",
+    "contactDescription": "ቀጥታዊ መርኣዪ ቆጸራ ሓዙ ወይ ምስ ክኢላታትና ብቀጥታ ተዘራረቡ።",
+    "pricing": "ዋጋን መደባትን",
+    "blogs": "ብሎግ",
+    "requestDemo": "መርኣዪ ሕተቱ"
+  },
+  "footer": {
+    "description": "ስራሕቲ ብዙሕ-ጨንፈር ትካላት ንምቅልጣፍ ዝተሃንጸ ትካላዊ ምምሕዳር ሓይሊ ሰብ፣ ባዮሜትሪክ ምቁጽጻር ሰዓት ስራሕ፣ ርእሰ-ኣገልግሎት ሰራሕተኛታትን ሕጋዊ ክፍሊት ደመወዝን።",
+    "platformTitle": "መድረኽ",
+    "companyTitle": "ትካል",
+    "contactTitle": "ርኸቡና",
+    "links": {
+      "lifecycle": "ዑደት ስራሕ ሰራሕተኛ",
+      "capabilities": "ዓቕምታት መድረኽ",
+      "methodology": "መስርሕ ምትእትታው",
+      "pricing": "መደባት ዋጋ",
+      "blogs": "ብሎግን ግንዛበታትን",
+      "security": "ድሕንነትን ልኡላውነት ዳታን",
+      "about": "ብዛዕባና",
+      "principles": "መትከላትና",
+      "faq": "ተደጋጋሚ ሕቶታት",
+      "contact": "ርኸቡና",
+      "privacy": "ፖሊሲ ብሕትውና",
+      "terms": "ውዕል ኣገልግሎት"
+    },
+    "connect": {
+      "email": "ናብ gCODE Technologies ኢመይል ስደዱ",
+      "whatsapp": "ብ WhatsApp ን gCODE Technologies መልእኽቲ ስደዱ",
+      "telegram": "ብ Telegram ን gCODE Technologies ተጸንበሩ",
+      "linkedin": "ብ LinkedIn ን gCODE Technologies ሰዓቡ"
+    },
+    "copyright": "© {{year}} <company>{{company}}</company>። ኩሉ መሰል ብሕጊ ዝተሓለወ እዩ።"
+  },
+  "ctaBanner": {
+    "title": "ምምሕዳር ሓይሊ ሰብን ደመወዝን ትካልኩም ንምዝማን ድሉዋት ዲኹም?",
+    "description": "መዋቕር ትካልኩም፣ ባዮሜትሪክ ሰዓት ስራሕ፣ ዴስክታት ሕቶን ክፍሊት ደመወዝን ብግብሪ ንምርኣይ ምስ gCODE Technologies ቀጥታዊ መርኣዪ ቆጸራ ሓዙ።",
+    "primaryCta": "መርኣዪ ሕተቱ",
+    "secondaryCta": "ጉጅለ መሸጣ ርኸቡ"
+  },
+  "demoModal": {
+    "badge": "gCODE HRMS · ብኽኢላ ዝተደገፈ መርኣዪ",
+    "title": "ትካላዊ መርኣዪ ሕተቱ",
+    "description": "gCODE Technologies HRMS ማህደር ሰራሕተኛታት፣ ባዮሜትሪክ ሰዓት ስራሕ፣ መስርሕ ምጽዳቕን ክፍሊት ደመወዝን ከመይ ገይሩ ኣብ ሓደ ዝተዋሃሃደ ስርዓት ከም ዘራኽብ ተዓዘቡ።"
+  },
+  "language": {
+    "label": "ቋንቋ",
+    "select": "ቋንቋ ምረጹ"
+  },
+  "notFound": {
+    "metaTitle": "ገጽ ኣይተረኽበን",
+    "eyebrow": "ጌጋ 404",
+    "title": "ገጽ ኣይተረኽበን",
+    "description": "ዝሓተትኩምዎ ገጽ gCODE HRMS የለን ወይ ተሰጋጊሩ እዩ። ሓፈሻዊ ትሕዝቶ መድረኽና፣ መደባት ዋጋ ተመልከቱ ወይ ቀጥታዊ መርኣዪ ሕተቱ።",
+    "returnHome": "ናብ መበገሲ ተመለሱ",
+    "requestDemo": "መርኣዪ ሕተቱ"
+  },
+  "error": {
+    "eyebrow": "ዘይተጸበናዮ ጌጋ",
+    "title": "ነዚ ገጽ ኣብ ምጽዓን ጸገም ተፈጢሩ",
+    "description": "በጃኹም ነቲ ገጽ ከም ብሓድሽ ፈትኑ ወይ gCODE HRMS ምርኣይ ንምቕጻል ናብ መበገሲ ገጽ ተመለሱ።",
+    "tryAgain": "ከም ብሓድሽ ፈትኑ",
+    "returnHome": "ናብ መበገሲ ገጽ ተመለሱ"
+  }
+}

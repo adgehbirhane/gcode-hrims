@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "title": "Biloogii fi Hubannoo",
+    "description": "Yaadannoo injiinariingii oomishaa, muuxannoo gaarii hojirra oolmaa fi hubannoo HRMS tajaajila siiviilii fi dhaabbilee garee gCODE HRMS irraa.",
+    "notFoundTitle": "Barreeffamni Hin Argamne"
+  },
+  "banner": {
+    "eyebrow": "Hubannoo Injiinariingii fi Oomishaa",
+    "title": "Hubannoo fi Odeeffannoo Haaraa Injiinariingii",
+    "description": "Yaadannoo injiinariingii qabatamaa waa'ee bulchiinsa humna namaa sadarkaa 5, walitti hidhamiinsa baayoomeetrikii, afaanota 4 kalaandarii lamaa fi mindaa galmee dachaa gCODE HRMS keessatti."
+  },
+  "explorer": {
+    "categories": {
+      "All": "Hunda",
+      "HR Operations": "Hojiiwwan HR",
+      "Biometrics & Time": "Baayoomeetrikii fi Sa'aatii",
+      "Payroll & Compliance": "Mindaa fi Seera Eegsisuu",
+      "Governance": "Bulchiinsa"
+    },
+    "searchPlaceholder": "Barreeffamoota barbaadi...",
+    "searchAriaLabel": "Barreeffamoota biloogii barbaadi",
+    "clearSearch": "Barbaacha haqi",
+    "showing_one": "Barreeffama {{count}} agarsiisaa jira",
+    "showing_other": "Barreeffamoota {{count}} agarsiisaa jira",
+    "emptyTitle": "Barreeffamni walsimu hin argamne",
+    "emptyDescription": "Jecha barbaachaa keessan haquu ykn gara gosoota hundumaatti deebi'uu yaalaa.",
+    "resetFilters": "Calaltuu Irra Deebi'i",
+    "featuredBadge": "Filatamaa",
+    "readArticle": "Barreeffama Dubbisi"
+  },
+  "detail": {
+    "backToBlogs": "Gara Biloogiitti Deebi'i",
+    "byAuthor": "Kan Qopheesse: {{author}}",
+    "keyTakeaways": "Qabxiilee Ijoo",
+    "allArticles": "Barreeffamoota Hunda",
+    "requestWalkthrough": "Agarsiisa Kallattii Gaafadhaa",
+    "continueReading": "Dubbisuu Itti Fufaa",
+    "readArticle": "Barreeffama Dubbisi",
+    "breadcrumbHome": "Fuula Duraa",
+    "breadcrumbBlogs": "Biloogii"
+  },
+  "posts": {
+    "how-hrms-improves-organizational-productivity": {
+      "title": "HRMS Walitti Hidhame Akkamitti Oomishtummaa Dhaabbataa Kutaawwan Hojii Keessatti Dachaan Dabala",
+      "excerpt": "Gabatee bittinnaa'ee fi mallattoo waraqaa irraa fagaachuun gareewwan HR, faayinaansii fi hoggantoota hojiif torban hundaan sa'aatii hedduu qusata; turtii hin barbaachisnes ni balleessa.",
+      "categoryLabel": "Hojiiwwan HR",
+      "coverAlt": "Fakkii 3D waraqaa bittinnaa'e gara utubaalee gahumsaa qindaa'anitti jijjiiramu agarsiisu",
+      "publishedAt": "Muddee 08, 2026",
+      "readTime": "Dubbisa daqiiqaa 5",
+      "author": "gCODE Technologies",
+      "highlights": [
+        "Marsaa qacarrii, hojii jalqabsiisuu, hordoffii sa'aatii fi mindaa gidduutti galmeessa irra deebii hambisaa",
+        "Faayila harkaa barbaaduu minjaala tajaajila ofiin-ofii dijiitaalaa fi tartiiba mirkaneessaa ifaan bakka buusaa",
+        "Ogeeyyiin HR walitti araarsuu irra deebii irra misooma humna namaa irratti akka xiyyeeffatan taasisaa"
+      ],
+      "sections": [
+        {
+          "heading": "1. Baasii Dhokataa Gabateewwan Addaan Citanii Balleessuu",
+          "paragraphs": [
+            "Dhaabbilee gurguddoo keessatti laafinsi bulchiinsaa yeroo baay'ee gufuu guddaa tokko irraa qofa hin dhufu—harkaan walitti dabarsuu guyyaa guyyaa hedduu irraa kuufama. Yeroo galmeen hojjettootaa saanduqa waraqaa keessa jiraatu, hafteen hayyamaa gabatee dhuunfaa keessa taa'uu fi ragaan sa'aatii faayila ji'aa adda baheen dhufu, hojjettoonni lakkoofsota ofumaan walsimuu qaban walitti araarsuun guyyoota hedduu dabarsu.",
+            "HRMS walitti hidhame caasaa dhaabbataa, galmee dhuunfaa, hordoffii sa'aatii fi mindaa madda dhugaa tokko irratti walitti hidha. Jijjiirraa kutaa hojii, guddina ykn durgoo al tokko fooyyessuun bakka galmeen hojjetaa sun itti eerame hundatti battalumatti mul'ata."
+          ]
+        },
+        {
+          "heading": "2. Tajaajila Ofiin-Ofii fi Iftoomina Mirkaneessaatiin Deebii Saffisaa",
+          "paragraphs": [
+            "Gaaffilee hayyamaa, gaaffii sa'aatii dabalataa, bakka bu'insii fi xalayaan qulqullinaa yeroo baay'ee kan turan waraqichi minjaala eenyuu irra akka jiru waan hin mul'anneef. Tartiibni mirkaneessaa dijiitaalaa hojiiwwan eegaa jiran battalumatti mul'isa, tartiibaan dabarsa akkasumas murtoo hundaa sirriitti galmeessa.",
+            "Hoggantoonni mallattoo waraqaa funaanuu mannaa gaaffilee idilee sekondii muraasa keessatti mirkaneessu; hojjettoonnis waajjiraalee gidduu osoo hin deddeebi'in adeemsa isaanii yeroo qabatamaatti iftoominaan argu."
+          ]
+        },
+        {
+          "heading": "3. Sochii Hojii Gara Hubannoo Tarsiimootti Jijjiiruu",
+          "paragraphs": [
+            "Yeroo adeemsi guyyaa guyyaa dijiitaalaan gaggeeffamu hoggansi gaaffilee bu'uuraa humna namaa gaafachuuf dhuma nuusa waggaa hin eegu. Daayirektaroonni HR saffisa guutinsa gita hojii, haala sa'aatii dabalataa fi adeemsa argama kutaawwan hojii battalumatti sakatta'uu danda'u."
+          ]
+        }
+      ]
+    },
+    "centralized-live-monitoring-for-dispersed-teams": {
+      "title": "Mul'ata Humna Namaa Kallattii: Dameewwan Faffaca'an Wiirtuu Tokko Keessatti To'achuu",
+      "excerpt": "Waajjirri muummee fi hoggantoonni kaampasii hedduu daashboordii wiirtuu tokko irraa hordoffii sa'aatii, uwwisa shifftii fi humna namaa waajjiraalee naannoo akkamitti akka to'atan.",
+      "categoryLabel": "Baayoomeetrikii fi Sa'aatii",
+      "coverAlt": "Fakkii 3D waajjiraalee naannoo wiirtuu waajjira muummee tokkotti sarara daataan walitti hidhaman agarsiisu",
+      "publishedAt": "Muddee 06, 2026",
+      "readTime": "Dubbisa daqiiqaa 6",
+      "author": "gCODE Technologies",
+      "highlights": [
+        "Galmaa'insa argama hojjettootaa meeshaalee baayoomeetrikii naannoo fi dameewwanii yeroo qabatamaatti walitti fidaa",
+        "Kenniinsa tajaajilaa irratti dhiibbaa osoo hin geessisin hafuu hin karoorfamne, qaawwa shifftii fi barfachuu dursaa adda baasaa",
+        "Hoggansaaf mul'ata dhaabbataa guutuu kennaa hayyama daangeffameen bilisummaa naannoo eegaa"
+      ],
+      "sections": [
+        {
+          "heading": "1. Qaawwa Waajjira Muummee fi Dameewwan Dirree Gidduu Jiru Cufuu",
+          "paragraphs": [
+            "Waajjira wiirtuu tokko bulchuun salphaadha, garuu ministeerota, kutaalee lallabaa, yuunivarsiitiiwwanii fi dhaabbilee damee hedduu qaban lafa bal'aa irratti hojjetu. Mul'ata kallattii wiirtessame malee waajjirri muummee hanqina hojjettootaa ykn cufiinsa meeshaa torbanoota booda yeroo gabaa ji'aa dhufu qofa bara.",
+            "Meeshaalee baayoomeetrikii fi adda baafannaa fuulaa kallattiin waltajjii tokkootti hidhuudhaan hoggantoonni hayyamaman gabaasa argama guyyaa damee, kaampasii ykn waajjira naannoo hundaa bakka tokkotti argu."
+          ]
+        },
+        {
+          "heading": "2. To'annoo Wiirtuu fi Bilisummaa Naannoo Walmadaalchisuu",
+          "paragraphs": [
+            "Hordoffiin bu'a qabeessi galmee hojjetaa hundaa nama hundaaf banuu miti. To'annoon aangoo sadarkaa hedduu daayirektaroonni naannoo istaatiksii kutaa isaanii qofa akka sakatta'an, hoggantoonni damee sagantaa shifftii guyyaa naannootti akka bulchanii fi hoggansi olaanaan iccitii osoo hin cabsin cuunfaa dhaabbataa akka argatan taasisa."
+          ]
+        },
+        {
+          "heading": "3. Bakka Bu'insaa fi Jijjiirraa Kallattiin Walsimsiisuu",
+          "paragraphs": [
+            "Humna namaa faffaca'e keessatti jijjiirraa dameewwan gidduu fi bakka bu'insi yeroo yeroo hunda ni uumama. Ce'umsa kana wiirtuu kallattii tokko keessa kaa'uun hoggantoonni bakka hundatti eenyu hojiirra akka jiruu fi aangoo mirkaneessaa yeroo sanaa eenyu akka qabu yeroo hunda akka beekan taasisa."
+          ]
+        }
+      ]
+    },
+    "biometric-attendance-to-payroll-automation": {
+      "title": "Gabatee Harkaa Malee Hordoffii Baayoomeetrikii Mindaa Ji'aa Waliin Walitti Hidhuu",
+      "excerpt": "Galmeen meeshaa hin qulqulloofne mindaa ji'aa keessa galuu dura sirreeffama shifftii fi sadarkaa mirkaneessaa maaliif akka barbaadu—akkasumas adeemsi odiitiif qophaa'e dogoggora akkamitti akka hambisu.",
+      "categoryLabel": "Baayoomeetrikii fi Sa'aatii",
+      "coverAlt": "Fakkii 3D dambalii ashaaraa qubaa gara utubaalee mindaa qindaa'anitti jijjiiramu agarsiisu",
+      "publishedAt": "Muddee 04, 2026",
+      "readTime": "Dubbisa daqiiqaa 5",
+      "author": "gCODE Technologies",
+      "highlights": [
+        "Mindaa dura galmee meeshaa sagantaa shifftii, daangaa barfachuu fi hayyama mirkanaa'e waliin madaalaa",
+        "Fooyya'insi boodaa mindaa cufame akka hin jijjiirre mirkaneessaa HR mirkaneessaa faayinaansii irraa addaan baasaa",
+        "Kaffaltii mindaa dhaabbilee gurguddoo cuunfaa mirkanaa'aa fi galmee odiitii waliin amanamummaan hojjedhaa"
+      ],
+      "sections": [
+        {
+          "heading": "1. Galmeen Meeshaa Qofti Haala Hojii Barbaada",
+          "paragraphs": [
+            "Dhaabbilee hojiin itti baay'atu keessatti hojjettoonni yeroo tokko tokko meeshaa al lama tuquu danda'u, citinsi ibsaa walitti hidhamiinsa tursiisuu danda'a akkasumas seerri shifftii kutaa kutaan garaagarummaa qaba. Galmee meeshaa kallattiin akka hir'ifama mindaa xumuraatti fudhachuun waldhabdee fi sirreeffama harkaa fida.",
+            "HRMS bu'a qabeessi taatee guyyaa hundaa kalaandarii shifftii ramadame, galmee hayyamaa mirkanaa'ee fi ayyaanota uummataa waliin walbira qabee sakatta'uun sa'aatii jalqabaa osoo hin balleessin bu'aa guyyaa ifaa baasa."
+          ]
+        },
+        {
+          "heading": "2. Kaffaltii Faayinaansii Dura Galteewwan Hojii Sakatta'uu",
+          "paragraphs": [
+            "Yeroo mirkaneessaan hojii sakatta'iinsa malee kallattiin gabatee herrega xumuraa seenu gareewwan faayinaansii to'annoo yeroo dhabu. Sa'aatiin dabalataa, kaffaltiin dursaa fi sirreeffamni mirkanaa'e karaa tarkaanfii mirkaneessaa ifaa akka darbu gochuun ogeeyyiin faayinaansii mindaa osoo hin cufin dura ida'ama akka mirkaneessan taasisa."
+          ]
+        },
+        {
+          "heading": "3. Bu'aa Odiitiif Qophaa'een Adeemsa Xumuruu",
+          "paragraphs": [
+            "Erga mirkanaa'ee booda qophiin mindaa ji'aa gabatee gibira galii seeraa, ergaa soorataa, faayila dabarsa baankii fi cuunfaa herregaa madaalawaa oomisha—HR fi Faayinaansii gidduutti irra deebii CSV harkaa balleessa."
+          ]
+        }
+      ]
+    },
+    "transparent-merit-based-recruitment-workflows": {
+      "title": "Gaaffii Irraa Hanga Jalqabsiisuutti Adeemsa Qacarrii Saffisaa fi Gahumsa Irratti Hundaa'e Ijaaruu",
+      "excerpt": "Gaaffileen gita hojii qindaa'aa, calalliin qabxii irratti hundaa'ee fi tarreen hojii jalqabsiisuu ofumaan hojjetu haqummaa tajaajila siiviilii eegaa yeroo qacarrii akkamitti akka gabaabsu.",
+      "categoryLabel": "Hojiiwwan HR",
+      "coverAlt": "Fakkii 3D karraawwan hojii ol-ka'an gara caasaa dhaabbataa wal-qixxaateetti seenan agarsiisu",
+      "publishedAt": "Sadaasa 29, 2026",
+      "readTime": "Dubbisa daqiiqaa 5",
+      "author": "gCODE Technologies",
+      "highlights": [
+        "Gaaffii gita hojii banaa hundaa kallattiin baay'ina hojjettootaa mirkanaa'ee fi baajata kutaa waliin walitti hidhaa",
+        "Filannoo gahumsaa mirkanaa'aaf calallii iyyattootaa fi qabxii kenninsa koree af-gaaffii walfakkaataa taasisaa",
+        "Kaadhimamtoota filataman irra deebii barreessuu tokko malee kallattiin gara galmee hojjetaatti jijjiiraa"
+      ],
+      "sections": [
+        {
+          "heading": "1. Qacarrii Ifa Ta'insa Gita Hojii fi Baajataan Jalqabuu",
+          "paragraphs": [
+            "Turtiiwwan qacarrii yeroo baay'ee kan jalqaban beeksisni hojii osoo hin maxxanfamin dura—sababiin isaas hoggantoonni sarara gita hojii mirkanaa'e ykn daangaa humna namaa kutaa osoo hin mirkaneessin gaaffii waan dhiyeessaniif. Qacarrii kallattiin caasaa gita hojii dhaabbataa waliin walitti hidhuun beeksisa dura hayyama mirkaneessa."
+          ]
+        },
+        {
+          "heading": "2. Calallii Odiitii Qabuu fi Af-Gaaffii Koree Qindaa'aa",
+          "paragraphs": [
+            "Dhaabbileen uummataa fi seeraan bulan kaadhimamaan hunduu ulaagaa qabatamaa irratti hundaa'uun walfakkaataan madaalamuu isaa agarsiisuu danda'uu qabu. Adeemsi iyyannoo dijiitaalaa mirkaneessa ulaagaa, qabxii qormaataa fi qabxii miseensota koree yaadannoo murtoo ifaa waliin galmeessa."
+          ]
+        },
+        {
+          "heading": "3. Hojii Jalqabsiisuu Guyyaa Tokkoffaa Rakkoo Maleessa",
+          "paragraphs": [
+            "Erga waliigalteen mallattaa'ee booda muuxannoon hamaan HR fi hojjetaa haaraaf CV, lakkoofsa eenyummaa fi teessoo quunnamtii qophii irraa kaasanii sirna biraa keessatti irra deebi'anii barreessuudha. Piroofaayilii kaadhimamaa kallattiin gara galmee hojjetaatti jijjiiruun hordoffii yeroo yaalii fi maxxansa kaardii eenyummaa battalumatti jalqabsiisa."
+          ]
+        }
+      ]
+    },
+    "dual-calendar-and-localization-in-hrms": {
+      "title": "Dhaabbilee Sadarkaa Hedduu Keessatti Kalaandarii Itoophiyaa fi Girigooriyaanii Lama Deeggaruu",
+      "excerpt": "Waltajjii HR afaanota 4 kan daangaa baajataa ji'a 13, shallaggii mindaa hiramaa fi bulchiinsa naannoo walitti araarsu ijaaruu irraa barnoota qabatamaa argame.",
+      "categoryLabel": "Mindaa fi Seera Eegsisuu",
+      "coverAlt": "Fakkii 3D amartiiwwan kalaandarii Itoophiyaa fi Girigooriyaanii naannoo sa'aatii wiirtuu walsimanii naanna'an agarsiisu",
+      "publishedAt": "Sadaasa 18, 2026",
+      "readTime": "Dubbisa daqiiqaa 6",
+      "author": "gCODE Technologies",
+      "highlights": [
+        "Kalaandarii Itoophiyaa ji'a 13 fi Girigooriyaanii hayyama, yeroo yaalii fi yeroo baajataa keessatti sirriitti walsimsiisaa",
+        "Shallaggii kaffaltii duubatti deebi'uu fi mirga hayyamaa keessatti baay'ina guyyoota Qaammee qulqullinaan qabaa",
+        "Sadarkaa naannoo, zoonii, kaampasii fi kutaa hojii gidduutti mul'ata dhaabbataa sadarkaa hedduu cimaa hojiirra oolchaa"
+      ],
+      "sections": [
+        {
+          "heading": "1. Jijjiirraa Guyyaa Mul'ata Qofa Irra Darbuu",
+          "paragraphs": [
+            "Guyyoota iskiriinii irratti qofa jijjiiruun HR tajaajila siiviilii fi faayinaansii keessatti dafee rakkoon mudata. Mirgi hayyamaa, daangaan yeroo yaalii fi cufiinsi baajataa yeroo baay'ee kalaandarii Itoophiyaa ji'a 13 hordofu, ergaan baankii fi waliigalteen garuu guyyoota Girigooriyaanii waliin walsimu.",
+            "Shallaggii guyyaa hundaa seera kalaandarii sirrii irratti hundeessuun gareewwan Afaan Ingilizii, Amaariffa, Afaan Oromoo fi Tigriffaan hojjetan yeroo hunda yeroo xumuraa fi ida'ama maallaqaa walfakkaataa argu."
+          ]
+        },
+        {
+          "heading": "2. Shallaggii Hiramaa Keessatti Qaammee Ifatti Qabuu",
+          "paragraphs": [
+            "Ji'i 13ffaan Itoophiyaa (Qaammeen) waggaa idilee keessatti guyyoota shan, waggaa bara lixaa keessatti immoo guyyoota ja'a qaba. Yeroo kalaandarii sirriitti shallaguun kaffaltii duubatti deebi'uu fi kuufama hayyama waggaa keessatti dogoggora guyyaa tokkoo ittisa."
+          ]
+        },
+        {
+          "heading": "3. Daangaa Seensaa Aangoo Naannoo",
+          "paragraphs": [
+            "Dhaabbileen uummataa fi dhaabbileen kaampasii hedduu qaban daangaa aangoo walirra jiru keessa hojjetu. Daangaa naannoo, zoonii, kaampasii fi kutaa hojii kallattiin imaammata seensaa waltajjichaa keessatti hojiirra oolchuun waajjirri hunduu daataa hojjettoota isaa nageenyaan akka bulchu mirkaneessa."
+          ]
+        }
+      ]
+    },
+    "transparent-workplace-governance-grievance-and-discipline": {
+      "title": "Bulchiinsa Bakka Hojii Haqa Qabeessa: Liqii Hojjettootaa, Komii fi Naamusa Dijiitaalaan Bulchuu",
+      "excerpt": "Deebii liqii hojjettootaa, dhiyeessii komii iccitii fi adeemsa seera naamusaa sirna tokko keessatti qindeessuun hojjettootaas ta'e amanamummaa dhaabbataa maaliif akka eegu.",
+      "categoryLabel": "Bulchiinsa",
+      "coverAlt": "Fakkii 3D madaallii haqaa walqixxaate bukkee saanduqa galmee qindaa'aa fi gaachana eegumsaa agarsiisu",
+      "publishedAt": "Sadaasa 11, 2026",
+      "readTime": "Dubbisa daqiiqaa 6",
+      "author": "gCODE Technologies",
+      "highlights": [
+        "Sakatta'iinsa ulaagaa liqii hojjettootaa fi hir'ifama kaffaltii ji'aa tilmaamamu ofumaan hojjedhaa",
+        "Simannaa komii iccitii hordofamuu danda'uu fi sanada sakatta'iinsa loogii irraa bilisa ta'e kennaa",
+        "Yeroo adeemsa seera naamusaa walfakkaataa, galmee ragaalee fi hordoffii furmaataa hojiirra oolchaa"
+      ],
+      "sections": [
+        {
+          "heading": "1. Bulchiinsa Liqii Hojjettootaa Ifaa fi Tilmaamamu",
+          "paragraphs": [
+            "Dhaabbileen hedduun kaffaltii dursaa mindaa ariifachiisaa ykn liqii mana jireenyaa fi dhuunfaa yeroo dheeraa akka faayidaa hojjetaa ijoo kennu. Haftee harkaan hordofuun yeroo hojjetaan kutaa jijjiirratu dogoggora kaffaltii ykn hir'ifama dagatamu uuma.",
+            "Adeemsi liqii dijiitaalaa dursaan seera ulaagaa mindaa qulqulluu mirkaneessa, sagantaa deebii ji'aa dhaabbataa kaa'a akkasumas hanga kaffaltii xumuraatti haftee ofumaan sirriitti eega."
+          ]
+        },
+        {
+          "heading": "2. Hojjettootaaf Karaa Komii Nageenya Qabuu fi Hordofamu Kennuu",
+          "paragraphs": [
+            "Yeroo komiin bakka hojii iimeelii al-idilee ykn yaadannoo waraqaa bittinnaa'een qabamu, komiin baduu ykn kutaawwan gidduutti garaagarummaan ilaalamuu danda'a. Bulchiinsi komii idileen guyyaa dhihaate galmeessa, sakatta'oota loogii irraa bilisa ta'an ramada akkasumas hanga furmaatatti seenaa dhimmaa iccitii eega."
+          ]
+        },
+        {
+          "heading": "3. Tarkaanfiiwwan Naamusaa Keessatti Haqummaa Eeguu",
+          "paragraphs": [
+            "Naamusni haqa qabeessi beeksisa ifaa, carraa deebii hojjetaa, sakatta'iinsa koree fi madaallii qajeelfama imaammataa waliin walsimu barbaada. Taateewwan, dhaddachoota, akeekkachiisa barreeffamaa fi guyyoota hordoffii bakka to'atamu tokko keessatti galmeessuun mirga hojjetaas ta'e odiitii dhaabbataa ni eega."
+          ]
+        }
+      ]
+    },
+    "institutional-resilience-performance-delegation-and-exit": {
+      "title": "Badiinsa Beekumsaa Ittisuu: Raawwii Hojii, Bakka Bu'insa Yeroo fi Gaggessaa Qindaa'aa Walitti Hidhuu",
+      "excerpt": "Dhaabbileen yeroo imalaa, jijjiirraa hoggansaa yeroo fi soorataa bakka bu'insa yeroo murtaa'eenii fi qulqullina nagaan itti fufiinsa hojii akkamitti akka eegan.",
+      "categoryLabel": "Bulchiinsa",
+      "coverAlt": "Fakkii 3D amartiiwwan walitti hidhamanii dabarsaa hojii agarsiisan",
+      "publishedAt": "Sadaasa 02, 2026",
+      "readTime": "Dubbisa daqiiqaa 5",
+      "author": "gCODE Technologies",
+      "highlights": [
+        "Kaayyoowwan garee madaallii raawwii hojii haqa qabeessaa fi karoora guddinaa qindaa'aa waliin walsimsiisaa",
+        "Jecha darbii qooduu ykn mirkaneessaa dhaabuu malee bakka bu'insa hoggansaa yeroo murtaa'e hayyamaa",
+        "Yeroo gaggessaa qulqullina kutaawwan hedduu, deebii qabeenyaa fi kaffaltii faayidaa nagaan xumuraa"
+      ],
+      "sections": [
+        {
+          "heading": "1. Bakka Bu'insa To'atameen Hojii Itti Fufsiisuu",
+          "paragraphs": [
+            "Daayirektarri tokko imala hojii ykn hayyama waggaa irra waan jiruuf qofa mirkaneessaan murteessaan dhaabbachuu hin qabu—hojjettoonnis jecha darbii (password) walii qooduu hin qaban. Bakka bu'insi yeroo murtaa'e hoggantoonni aangoo mirkaneessaa murtaa'e itti aanaa ramadameef guyyaa jalqabaa fi xumuraa ofumaan hojjetu waliin akka kennan taasisa."
+          ]
+        },
+        {
+          "heading": "2. Madaallii Raawwii Hojii Itti Fufaa fi Ijaaraa Taasisuu",
+          "paragraphs": [
+            "Madaalliin waggaa kan kufu galmoonni unka ji'oota kudha lama dura kuufame irra qofa yoo taa'anidha. Kaayyoowwan kutaa safaramuu danda'an, sakatta'iinsa walakkaa marsaa, duub-deebii 360° fi karoora fooyya'iinsaa bakka tokkootti walitti hidhuun beekkamtii dhugaa taasisuun hanqina ogummaa dursaa mul'isa."
+          ]
+        },
+        {
+          "heading": "3. Qulqullina Kabajamaa fi Odiitii Qabuu fi Ce'umsa Soorataa",
+          "paragraphs": [
+            "Yeroo tajaajiltoonni siiviilii muuxannoo qaban soorata bahan ykn hojii gadi lakkisan, waraqaan qulqullinaa harkaa hojjettoota deeman torbanootaaf IT, faayinaansii, qabeenya fi minjaala kutaa gidduutti mallattoo akka ariyan dirqisiisa. Qulqullinni dijiitaalaa walharkaa fuudhiinsa hundaa walqixa hordofuun qabeenyi dhaabbataa akka deebi'uu fi faayidaan xumuraa kabajaan akka kaffalamu taasisa."
+          ]
+        }
+      ]
+    }
+  }
+}

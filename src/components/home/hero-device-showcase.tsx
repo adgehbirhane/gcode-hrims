@@ -11,8 +11,10 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 import { EASE_ORGANIC } from "@/components/shared/motion";
+import { useT } from "@/i18n/client";
 
 export function HeroDeviceShowcase() {
+  const { t } = useT("home");
   const shouldReduceMotion = useReducedMotion();
 
   const stageRef = useRef<HTMLDivElement>(null);
@@ -114,7 +116,7 @@ export function HeroDeviceShowcase() {
           <div className="relative aspect-[19/9] w-full overflow-hidden bg-white">
             <Image
               src="/images/hero-desktop-dashboard.png"
-              alt="gCODE HRMS unified human resource, attendance, and payroll dashboard"
+              alt={t("hero.imageAlts.desktop")}
               fill
               sizes="(max-width: 1024px) 80vw, 640px"
               priority
@@ -154,7 +156,7 @@ export function HeroDeviceShowcase() {
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
               <Image
                 src="/images/hero-tablet-dashboard.png"
-                alt="gCODE HRMS tablet dashboard workspace view"
+                alt={t("hero.imageAlts.tablet")}
                 fill
                 sizes="(max-width: 1024px) 45vw, 280px"
                 priority
@@ -197,7 +199,7 @@ export function HeroDeviceShowcase() {
           <div className="relative aspect-[9/20] w-full overflow-hidden bg-white">
             <Image
               src="/images/hero-mobile-employee-profile.png"
-              alt="gCODE HRMS mobile employee profile view"
+              alt={t("hero.imageAlts.mobile")}
               fill
               sizes="(max-width: 1024px) 25vw, 160px"
               priority

@@ -1,0 +1,345 @@
+{
+  "hero": {
+    "eyebrow": "gCODE HRMS",
+    "titlePrefix": "Unified Workforce, Attendance &",
+    "titleAccent": "Payroll",
+    "description": "From headquarters to branch and campus—manage people, biometric attendance, approvals, and payroll in one clear system.",
+    "primaryCta": "Request a Demo",
+    "secondaryCta": "Explore Platform",
+    "points": [
+      "Built for Ethiopian Civil Service",
+      "Multi-Campus & Multi-Branch",
+      "Desktop, Tablet & Mobile"
+    ],
+    "imageAlts": {
+      "desktop": "gCODE HRMS unified human resource, attendance, and payroll dashboard",
+      "tablet": "gCODE HRMS tablet dashboard workspace view",
+      "mobile": "gCODE HRMS mobile employee profile view"
+    }
+  },
+  "lifecycle": {
+    "ariaLabel": "Employee Lifecycle Workflow from Recruitment to Exit",
+    "eyebrow": "From hire to retire",
+    "title": "Employee Lifecycle",
+    "description": "{{count}} connected stages on one employee record, so nothing is re-entered between recruitment and exit.",
+    "footerPrompt": "See every stage running with your own approval rules.",
+    "ctaLabel": "Request a Demo",
+    "stages": {
+      "recruitment": {
+        "title": "Recruitment Management",
+        "phase": "Talent Acquisition & Setup",
+        "summary": "Plan institutional staffing needs, publish verified vacancies, shortlist applicants fairly, and onboard selected hires.",
+        "items": [
+          "Workforce Planning",
+          "Job Requisition",
+          "Vacancy Announcement",
+          "Application Management",
+          "Shortlisting",
+          "Interview & Selection",
+          "Offer & Onboarding"
+        ],
+        "analyticsFocus": "Recruitment Reports"
+      },
+      "attendance-management": {
+        "title": "Attendance Management",
+        "phase": "Workforce Operations",
+        "summary": "Unify manual entry, fingerprint (Ashara) terminals, and face-recognition gates with shift rules and exception handling.",
+        "items": [
+          "Manual Attendance",
+          "Ashara Attendance",
+          "Face Recognition Attendance",
+          "Attendance Analytics",
+          "Exception Handling"
+        ],
+        "analyticsFocus": "Attendance Reports"
+      },
+      "leave-management": {
+        "title": "Leave Management",
+        "phase": "Workforce Operations",
+        "summary": "Automate annual, sick, maternity, and study leave requests against real-time entitlements and dual calendars.",
+        "items": [
+          "Leave Request",
+          "Leave Approval",
+          "Leave Balance Management",
+          "Leave Calendar",
+          "Leave History"
+        ],
+        "analyticsFocus": "Leave Balance Reports"
+      },
+      "performance-management": {
+        "title": "Performance Management",
+        "phase": "Workforce Operations",
+        "summary": "Align institutional mandates with goal setting, structured evaluations, 360° feedback, and improvement plans.",
+        "items": [
+          "Goal Setting",
+          "Performance Evaluation",
+          "360° Feedback",
+          "Appraisal",
+          "Performance Improvement Plan"
+        ],
+        "analyticsFocus": "Performance Reports"
+      },
+      "transfer-management": {
+        "title": "Transfer Management",
+        "phase": "Workforce Operations",
+        "summary": "Route inter-unit, branch, and regional transfer requests through multi-tier approvals while preserving service history.",
+        "items": [
+          "Transfer Request",
+          "Approval Workflow",
+          "Inter-Unit / Level Transfer",
+          "Transfer History Tracking"
+        ],
+        "analyticsFocus": "Mobility Reports"
+      },
+      "delegation-management": {
+        "title": "Delegation Management",
+        "phase": "Workforce Operations",
+        "summary": "Assign temporary acting authority across positions with defined authority levels, active dates, and full monitoring.",
+        "items": [
+          "Delegate Assignment",
+          "Authority Levels",
+          "Delegation Period",
+          "Delegation Monitoring"
+        ],
+        "analyticsFocus": "Acting Coverage Logs"
+      },
+      "loan-management": {
+        "title": "Loan Management",
+        "phase": "Payroll, Care & Compliance",
+        "summary": "Manage staff loan applications, policy eligibility checks, approval workflows, and automated monthly installment schedules.",
+        "items": [
+          "Loan Application",
+          "Advance Payment",
+          "Policy Eligibility Check",
+          "Approval Routing",
+          "Repayment Schedule",
+          "Installment Tracking"
+        ],
+        "analyticsFocus": "Loan Recovery Reports"
+      },
+      "complaint-management": {
+        "title": "Complaint Management",
+        "phase": "Payroll, Care & Compliance",
+        "summary": "Provide a structured, confidential channel for staff grievances, case assignment, mediation, and timely resolution tracking.",
+        "items": [
+          "Complaint Submission",
+          "Case Assignment",
+          "Review & Mediation",
+          "Resolution Tracking",
+          "Confidential History"
+        ],
+        "analyticsFocus": "Case Resolution Metrics"
+      },
+      "discipline-management": {
+        "title": "Discipline Management",
+        "phase": "Payroll, Care & Compliance",
+        "summary": "Document workplace incidents, formal notices, committee hearings, sanctions, and appeals in full civil service compliance.",
+        "items": [
+          "Incident Logging",
+          "Notice & Hearing",
+          "Committee Review",
+          "Sanction & Appeal",
+          "Compliance Record"
+        ],
+        "analyticsFocus": "Disciplinary Audit"
+      },
+      "payroll-management": {
+        "title": "Payroll Management",
+        "phase": "Payroll, Care & Compliance",
+        "summary": "Process salaries, advances, prorated back payments, overtime, statutory deductions, and payslips without manual re-entry.",
+        "items": [
+          "Salary Processing",
+          "Salary Advance",
+          "Back Payment",
+          "Overtime Calculation",
+          "Deductions",
+          "Payslip Generation"
+        ],
+        "analyticsFocus": "Payroll Reports"
+      },
+      "clearance-management": {
+        "title": "Clearance Management",
+        "phase": "Exit & Closure",
+        "summary": "Coordinate sequential sign-offs across IT, Finance, Property, and Supervisors before any separation finalizes.",
+        "items": [
+          "Clearance Initiation",
+          "Department Clearance",
+          "Asset Clearance",
+          "Final Clearance Approval"
+        ],
+        "analyticsFocus": "Clearance Tracker"
+      },
+      "termination-management": {
+        "title": "Retirement & Termination",
+        "phase": "Exit & Closure",
+        "summary": "Manage resignations, retirements, and terminations through exit interviews, final settlement, record archiving, and post-employment support.",
+        "items": [
+          "Resignation Management",
+          "Retirement Management",
+          "Termination Process",
+          "Exit Interview",
+          "Final Settlement",
+          "Benefits Settlement",
+          "Record Closure & Archive",
+          "Post-Employment Support"
+        ],
+        "analyticsFocus": "Turnover Reports"
+      }
+    }
+  },
+  "capabilities": {
+    "eyebrow": "Platform Capabilities",
+    "title": "Everything Your HR & Finance Teams Need",
+    "description": "Clear, modular infrastructure built for institutional accountability—with full workflows shown privately during your live demo.",
+    "primaryCta": "Request Private Walkthrough",
+    "walkthroughInterest": "Full Platform Walkthrough",
+    "secondaryCta": "View Plans & Licensing",
+    "items": {
+      "cap-org": {
+        "title": "Multi-Tier Org Control",
+        "description": "Structure headquarters, regional offices, campuses, and departments with clear jurisdictional boundaries."
+      },
+      "cap-biometrics": {
+        "title": "Biometric & Face Attendance",
+        "description": "Sync fingerprint (Ashara) and facial recognition terminals straight to daily shift schedules."
+      },
+      "cap-payroll": {
+        "title": "Payroll, Tax & Ledgers",
+        "description": "Calculate pay runs, overtime, tax brackets, pension, and bank transfer sheets without spreadsheet re-entry."
+      },
+      "cap-careers": {
+        "title": "Public Careers Portal",
+        "description": "Publish openings online, track applicants transparently, and convert hires directly without re-typing."
+      },
+      "cap-locales": {
+        "title": "4 Languages & Dual Calendars",
+        "description": "Operate seamlessly in English, አማርኛ, Afaan Oromo, and ትግርኛ across Ethiopian and Gregorian dates."
+      },
+      "cap-hosting": {
+        "title": "On-Premise or Cloud Hosting",
+        "description": "Run inside your institution’s own data center or on managed cloud with full data ownership."
+      }
+    },
+    "roiMetrics": {
+      "zero-duplicates": {
+        "highlight": "Zero Paper File Chasing",
+        "description": "Replace physical folders and scattered spreadsheets with instant staff record lookup and transparent digital request histories.",
+        "category": "Speed & Clarity"
+      },
+      "automated-payroll": {
+        "highlight": "Single-Pass Period Close",
+        "description": "Eliminate month-end manual reconciliation by keeping approved operational changes aligned directly with monthly pay runs.",
+        "category": "Financial Accuracy"
+      },
+      "audit-traceability": {
+        "highlight": "Inspection-Ready Accountability",
+        "description": "Every approval decision, record adjustment, and status change automatically records the actor, timestamp, and justification.",
+        "category": "Compliance"
+      }
+    }
+  },
+  "methodology": {
+    "eyebrow": "Delivery Methodology",
+    "title": "A Structured 4-Phase Onboarding Path",
+    "description": "From organizational mapping and records verification to workflow alignment and hands-on team training.",
+    "tablistLabel": "Onboarding phases",
+    "phasePrefix": "Phase {{phase}}",
+    "primaryCta": "Request a Demo",
+    "secondaryCta": "About gCODE Technologies",
+    "prevLabel": "Previous phase",
+    "nextLabel": "Next phase",
+    "phases": {
+      "01": {
+        "title": "Institutional Discovery & Mapping",
+        "description": "We align HRMS to your organizational hierarchy, departments, job grades, and regional governance structure."
+      },
+      "02": {
+        "title": "Data Migration & Verification",
+        "description": "Our specialists cleanse and import active staff records, leave balances, and payroll structures with complete accuracy."
+      },
+      "03": {
+        "title": "Policy, Workflow & Device Setup",
+        "description": "Configure approval chains, tax and pension rules, bilingual preferences, and connect institutional attendance terminals."
+      },
+      "04": {
+        "title": "Team Training & Dedicated Support",
+        "description": "Hands-on onboarding for HR officers, finance teams, and leadership backed by responsive ongoing support from gCODE Technologies."
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "Answers for Leadership & IT",
+    "title": "Frequently Asked Questions",
+    "description": "Key deployment, localization, payroll, and governance details before rollout.",
+    "ctaLabel": "Ask our team",
+    "items": {
+      "what-does-gcode-hrms-do": {
+        "question": "What does gCODE HRMS cover?",
+        "answer": "gCODE HRMS unifies the complete employee lifecycle—recruitment, personnel dossiers, biometric attendance, leave, performance appraisals, transfers, loans, complaints, discipline, payroll, and exit clearances—in one system."
+      },
+      "does-gcode-hrms-do-payroll": {
+        "question": "Does gCODE HRMS include payroll and statutory reporting?",
+        "answer": "Yes. Attendance, overtime, approved loans, salary advances, and prorated adjustments flow straight into monthly payroll runs, producing income tax, pension, and bank disbursement files."
+      },
+      "how-much-does-gcode-hrms-cost": {
+        "question": "How does licensing and pricing work?",
+        "answer": "Licensing scales based on active workforce size, optional modules such as payroll and biometric integration, and whether you deploy in Managed Cloud or On-Premise mode."
+      },
+      "bilingual-dual-calendar": {
+        "question": "Which languages and calendars are supported natively?",
+        "answer": "gCODE HRMS supports English, Amharic (አማርኛ), Afaan Oromo, and Tigrigna natively, paired with synchronized Ethiopian and Gregorian calendar engines across leave, contracts, and fiscal cycles."
+      },
+      "biometric-devices": {
+        "question": "Does it connect with biometric attendance terminals?",
+        "answer": "Yes. gCODE HRMS integrates with fingerprint (Ashara) and facial recognition attendance terminals alongside manual registration and configurable shift rules."
+      },
+      "where-is-data-hosted": {
+        "question": "Where is institutional data hosted and how is access controlled?",
+        "answer": "gCODE HRMS deploys inside your institution’s own data center, on a private cloud, or in managed cloud environments with strict governance:",
+        "bullets": [
+          "Multi-level organizational scoping across regions, campuses, and units",
+          "Role-based permission gates across HR, Finance, and Admin teams",
+          "Configurable multi-step approval workflows with full traceability",
+          "Complete audit logs and built-in interactive user guidance"
+        ]
+      },
+      "onboarding-timeline": {
+        "question": "How long does institutional onboarding and migration take?",
+        "answer": "Most Core and Pro deployments launch within 3 to 6 weeks depending on legacy dossier readiness and biometric terminal rollouts. Larger multi-tier Enterprise Sovereign rollouts follow our structured 4-phase discovery, migration, device setup, and staff training roadmap."
+      },
+      "bank-erp-exports": {
+        "question": "Can gCODE HRMS export payroll sheets and accounting ledgers for banks and finance systems?",
+        "answer": "Yes. Verified pay runs produce bank-ready disbursement sheets, statutory tax and pension schedules, payslip batches, and structured ledger exports that reconcile cleanly with institutional finance workflows."
+      }
+    }
+  },
+  "testimonials": {
+    "ariaLabel": "Client Testimonials",
+    "title": "Client Testimonials",
+    "subtitle": "Reviews from Our Customers",
+    "selectLabel": "Select client organization",
+    "visitWebsiteLabel": "Visit {{name}} website",
+    "prevLabel": "Previous testimonial",
+    "nextLabel": "Next testimonial",
+    "items": {
+      "dbu": {
+        "name": "Debre Birhan University",
+        "category": "Public Higher Education",
+        "logoAlt": "Debre Birhan University logo",
+        "quote": "Unifying academic and administrative staff records with biometric shift tracking eliminated month-end payroll delays across all campuses.",
+        "attribution": "Human Resource & Payroll Directorate",
+        "impactMetric": "Multi-Campus HR & Payroll",
+        "summary": "Deployed gCODE HRMS across academic and administrative divisions to unify personnel dossiers, biometric shift tracking, and automated payroll workflows across campuses."
+      },
+      "abukelemsis": {
+        "name": "North Shoa Diocese",
+        "category": "Diocesan Administration",
+        "logoAlt": "North Shoa Diocese logo",
+        "quote": "Centralized personnel records and structured leave and transfer approvals gave every parish office consistent, transparent HR oversight.",
+        "attribution": "Diocesan Administration & Finance Office",
+        "impactMetric": "Multi-Tier Parish Approvals",
+        "summary": "Adopted gCODE HRMS to centralize multi-tier staff records, leave requests, hierarchical approvals, and monthly payroll coordination across parish offices."
+      }
+    }
+  }
+}

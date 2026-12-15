@@ -2,7 +2,18 @@ import type { MetadataRoute } from "next";
 
 import { BLOG_POSTS } from "@/data/blogs";
 import { SITE_URL } from "@/data/site";
+import { LOCALE_META, SUPPORTED_LNGS } from "@/i18n/config";
+import { localizeHref } from "@/i18n/routing";
 import { toIsoDate } from "@/lib/utils";
+
+function localizedUrlMap(path: string): Record<string, string> {
+  return Object.fromEntries(
+    SUPPORTED_LNGS.map((lng) => [
+      LOCALE_META[lng].hreflang,
+      `${SITE_URL}${localizeHref(path, lng)}`,
+    ]),
+  );
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-09T00:00:00.000Z");
@@ -22,19 +33,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/terms", changeFrequency: "yearly", priority: 0.5 },
   ];
 
-  const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: `${SITE_URL}${route.path}`,
-    lastModified,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  const staticEntries: MetadataRoute.Sitemap = staticRoutes.flatMap((route) =>
+    SUPPORTED_LNGS.map((lng) => ({
+      url: `${SITE_URL}${localizeHref(route.path, lng)}`,
+      lastModified,
+      changeFrequency: route.changeFrequency,
+      priority:
+        lng === "en"
+          ? route.priority
+          : Number((route.priority * 0.9).toFixed(2)),
+      alternates: {
+        languages: localizedUrlMap(route.path),
+      },
+    })),
+  );
 
-  const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
-    url: `${SITE_URL}/blogs/${post.slug}`,
-    lastModified: new Date(toIsoDate(post.publishedAt)),
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.flatMap((post) => {
+    const path = `/blogs/${post.slug}`;
+    return SUPPORTED_LNGS.map((lng) => ({
+      url: `${SITE_URL}${localizeHref(path, lng)}`,
+      lastModified: new Date(toIsoDate(post.publishedAt)),
+      changeFrequency: "monthly" as const,
+      priority: lng === "en" ? 0.7 : 0.65,
+      alternates: {
+        languages: localizedUrlMap(path),
+      },
+    }));
+  });
 
   return [...staticEntries, ...blogEntries];
 }

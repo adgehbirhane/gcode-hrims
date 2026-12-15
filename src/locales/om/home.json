@@ -1,0 +1,345 @@
+{
+  "hero": {
+    "eyebrow": "gCODE HRMS",
+    "titlePrefix": "Qabeenya Namaa, Hordoffii Sa'aatii fi",
+    "titleAccent": "Mindaa Walitti Hidhame",
+    "description": "Waajjira muummee irraa hanga damee fi kaampasiitti—namoota, hordoffii baayoomeetrikii, mirkaneessaa fi kaffaltii mindaa sirna ifaa tokko keessatti bulchaa.",
+    "primaryCta": "Agarsiisa Gaafadhaa",
+    "secondaryCta": "Waltajjicha Sakatta'aa",
+    "points": [
+      "Tajaajila Siiviilii Itoophiyaatiif kan Ijaarame",
+      "Kaampasii Hedduu fi Damee Hedduu",
+      "Deeskitooppii, Taabileetii fi Moobaayilii"
+    ],
+    "imageAlts": {
+      "desktop": "Daashboordii bulchiinsa qabeenya namaa, hordoffii sa'aatii fi mindaa gCODE HRMS",
+      "tablet": "Mul'ata bakka hojii daashboordii taabileetii gCODE HRMS",
+      "mobile": "Mul'ata piroofaayilii hojjetaa moobaayilii gCODE HRMS"
+    }
+  },
+  "lifecycle": {
+    "ariaLabel": "Adeemsa Marsaa Hojii Hojjetaa Qacarrii irraa hanga Gaggessaa",
+    "eyebrow": "Qacarrii irraa hanga soorataatti",
+    "title": "Marsaa Hojii Hojjetaa",
+    "description": "Sadarkaalee walitti hidhaman {{count}} galmee hojjetaa tokko irratti, kanaaf qacarrii fi gaggessaa gidduutti wanti irra deebi'amee galmaa'u hin jiru.",
+    "footerPrompt": "Sadarkaa hunduu seera mirkaneessaa keessaniin yeroo hojjetu ilaalaa.",
+    "ctaLabel": "Agarsiisa Gaafadhaa",
+    "stages": {
+      "recruitment": {
+        "title": "Bulchiinsa Qacarrii",
+        "phase": "Horachuu fi Qopheessuu Humni Namaa",
+        "summary": "Fedhii humna namaa dhaabbataa karoorsaa, gita hojii mirkanaa'e beeksisaa, iyyattoota haqaan calalaa fi warra filataman hojiitti galchaa.",
+        "items": [
+          "Karoora Humna Namaa",
+          "Gaaffii Gita Hojii",
+          "Beeksisa Gita Hojii",
+          "Bulchiinsa Iyyannoo",
+          "Calallii Duraa (Shortlisting)",
+          "Af-gaaffii fi Filannoo",
+          "Carraa Hojii fi Jalqabsiisuu"
+        ],
+        "analyticsFocus": "Gabaasota Qacarrii"
+      },
+      "attendance-management": {
+        "title": "Bulchiinsa Hordoffii Sa'aatii",
+        "phase": "Hojiiwwan Humna Namaa",
+        "summary": "Galmee harkaa, meeshaalee ashaaraa qubaa fi karra adda baafannaa fuulaa seera shifftii fi haalota addaa waliin walitti fidaa.",
+        "items": [
+          "Hordoffii Sa'aatii Harkaa",
+          "Hordoffii Ashaaraa Qubaa",
+          "Adda Baafannaa Fuulaa",
+          "Xiinxala Hordoffii Sa'aatii",
+          "Bulchiinsa Haalota Addaa"
+        ],
+        "analyticsFocus": "Gabaasota Hordoffii Sa'aatii"
+      },
+      "leave-management": {
+        "title": "Bulchiinsa Hayyamaa",
+        "phase": "Hojiiwwan Humna Namaa",
+        "summary": "Gaaffilee hayyama waggaa, dhukkubaa, da'umsaa fi barnootaa mirga yeroo qabatamaa fi kalaandarii lamaan ofumaan qindeessaa.",
+        "items": [
+          "Gaaffii Hayyamaa",
+          "Mirkaneessaa Hayyamaa",
+          "Bulchiinsa Haftee Hayyamaa",
+          "Kalaandarii Hayyamaa",
+          "Seenaa Hayyamaa"
+        ],
+        "analyticsFocus": "Gabaasota Haftee Hayyamaa"
+      },
+      "performance-management": {
+        "title": "Bulchiinsa Raawwii Hojii",
+        "phase": "Hojiiwwan Humna Namaa",
+        "summary": "Ergama dhaabbataa galma kaa'uu, madaallii qindaa'aa, duub-deebii 360° fi karoora fooyya'iinsaa waliin walsimsiisaa.",
+        "items": [
+          "Galma Kaa'uu",
+          "Madaallii Raawwii Hojii",
+          "Duub-deebii 360°",
+          "Madaallii Gahumsaa",
+          "Karoora Fooyya'iinsa Raawwii"
+        ],
+        "analyticsFocus": "Gabaasota Raawwii Hojii"
+      },
+      "transfer-management": {
+        "title": "Bulchiinsa Jijjiirraa",
+        "phase": "Hojiiwwan Humna Namaa",
+        "summary": "Gaaffilee jijjiirraa kutaa, damee fi naannoo gidduutti godhaman seenaa tajaajilaa eeguun mirkaneessaa sadarkaa hedduutiin dabarsaa.",
+        "items": [
+          "Gaaffii Jijjiirraa",
+          "Adeemsa Mirkaneessaa",
+          "Jijjiirraa Kutaa / Sadarkaa",
+          "Hordoffii Seenaa Jijjiirraa"
+        ],
+        "analyticsFocus": "Gabaasota Sochii Hojjettootaa"
+      },
+      "delegation-management": {
+        "title": "Bulchiinsa Bakka Bu'insaa",
+        "phase": "Hojiiwwan Humna Namaa",
+        "summary": "Sadarkaa aangoo murtaa'e, guyyaa tajaajilaa fi hordoffii guutuu waliin aangoo bakka bu'insaa yeroof gita hojii irratti kennaa.",
+        "items": [
+          "Ramaddii Bakka Bu'aa",
+          "Sadarkaalee Aangoo",
+          "Yeroo Bakka Bu'insaa",
+          "Hordoffii Bakka Bu'insaa"
+        ],
+        "analyticsFocus": "Galmeewwan Bakka Bu'insaa"
+      },
+      "loan-management": {
+        "title": "Bulchiinsa Liqii",
+        "phase": "Mindaa, Kunuunsa fi Seera Eegsisuu",
+        "summary": "Iyyannoo liqii hojjettootaa, sakatta'iinsa ulaagaa imaammataa, adeemsa mirkaneessaa fi sagantaa kaffaltii ji'aa ofumaan qindeessaa.",
+        "items": [
+          "Iyyannoo Liqii",
+          "Kaffaltii Dursaa",
+          "Sakatta'iinsa Ulaagaa Imaammataa",
+          "Qajeelfama Mirkaneessaa",
+          "Sagantaa Deebii Liqii",
+          "Hordoffii Kaffaltii Ji'aa"
+        ],
+        "analyticsFocus": "Gabaasota Deebii Liqii"
+      },
+      "complaint-management": {
+        "title": "Bulchiinsa Komii",
+        "phase": "Mindaa, Kunuunsa fi Seera Eegsisuu",
+        "summary": "Komii hojjettootaa, ramaddii dhimmootaa, araaraa fi hordoffii furmaata yeroo isaatti kennamuuf karaa qindaa'aa fi iccitiin isaa eegame dhiyeessaa.",
+        "items": [
+          "Dhiyeessii Komii",
+          "Ramaddii Dhimmaa",
+          "Sakatta'iinsa fi Araara",
+          "Hordoffii Furmaataa",
+          "Seenaa Iccitii Eegame"
+        ],
+        "analyticsFocus": "Safartuu Furmaata Dhimmootaa"
+      },
+      "discipline-management": {
+        "title": "Bulchiinsa Naamusaa",
+        "phase": "Mindaa, Kunuunsa fi Seera Eegsisuu",
+        "summary": "Taateewwan bakka hojii, beeksisa seeraa, dhaddacha koree, adabbii fi ol'iyyannoo seera tajaajila siiviilii guutuu wajjin walsimsiisuun galmeessaa.",
+        "items": [
+          "Galmeessa Taatee",
+          "Beeksisa fi Dhaddacha",
+          "Sakatta'iinsa Koree",
+          "Adabbii fi Ol'iyyannoo",
+          "Galmee Seera Eegsisuu"
+        ],
+        "analyticsFocus": "Odiitii Naamusaa"
+      },
+      "payroll-management": {
+        "title": "Bulchiinsa Kaffaltii Mindaa",
+        "phase": "Mindaa, Kunuunsa fi Seera Eegsisuu",
+        "summary": "Mindaa, kaffaltii dursaa, kaffaltii duubatti deebi'u, sa'aatii dabalataa, hir'ifama seeraa fi waraqaa kaffaltii irra deebii harkaa malee hojjedhaa.",
+        "items": [
+          "Qophii Mindaa",
+          "Kaffaltii Dursaa Mindaa",
+          "Kaffaltii Duubatti Deebi'u",
+          "Shallaggii Sa'aatii Dabalataa",
+          "Hir'ifamoota Seeraa",
+          "Qophii Waraqaa Mindaa"
+        ],
+        "analyticsFocus": "Gabaasota Mindaa"
+      },
+      "clearance-management": {
+        "title": "Bulchiinsa Qulqullinaa (Clearance)",
+        "phase": "Gaggessaa fi Cufiinsa",
+        "summary": "Gaggessaan kamiyyuu xumuramuu isaa dura mallattoo mirkaneessaa IT, Faayinaansii, Qabeenya fi Itti Gaafatamtootaa walduraa duubaan qindeessaa.",
+        "items": [
+          "Jalqabsiisuu Qulqullinaa",
+          "Qulqullina Kutaa Hojii",
+          "Deebii Qabeenyaa",
+          "Mirkaneessaa Xumuraa"
+        ],
+        "analyticsFocus": "Hordoffii Qulqullinaa"
+      },
+      "termination-management": {
+        "title": "Soorata fi Addaan Kutuu Hojii",
+        "phase": "Gaggessaa fi Cufiinsa",
+        "summary": "Fedhiin gadi lakkisuu, soorata bahuu fi hojii dhaabuu af-gaaffii gaggessaa, kaffaltii xumuraa, cufiinsa galmee fi deeggarsa hojii boodaatiin bulchaa.",
+        "items": [
+          "Bulchiinsa Fedhiin Gad-lakkisuu",
+          "Bulchiinsa Soorataa",
+          "Adeemsa Hojii Dhaabuu",
+          "Af-gaaffii Gaggessaa",
+          "Kaffaltii Herrega Xumuraa",
+          "Kaffaltii Faayidaalee",
+          "Cufiinsa fi Kuusaa Galmee",
+          "Deeggarsa Hojii Boodaa"
+        ],
+        "analyticsFocus": "Gabaasota Gaggessaa"
+      }
+    }
+  },
+  "capabilities": {
+    "eyebrow": "Dandeettiiwwan Waltajjii",
+    "title": "Waan Gareewwan HR fi Faayinaansii Keessan Barbaadan Hunda",
+    "description": "Bu'uuraalee misoomaa ifaa fi moodulaarii itti gaafatamummaa dhaabbataaf ijaarame—adeemsi guutuun yeroo agarsiisa kallattii dhuunfaatti mul'ata.",
+    "primaryCta": "Agarsiisa Dhuunfaa Gaafadhaa",
+    "walkthroughInterest": "Agarsiisa Waltajjii Guutuu",
+    "secondaryCta": "Karooraa fi Hayyama Ilaalaa",
+    "items": {
+      "cap-org": {
+        "title": "To'annoo Dhaabbataa Sadarkaa Hedduu",
+        "description": "Waajjira muummee, waajjiraalee naannoo, kaampasiiwwanii fi kutaawwan hojii daangaa aangoo ifa ta'een ijaaraa."
+      },
+      "cap-biometrics": {
+        "title": "Hordoffii Baayoomeetrikii fi Fuulaa",
+        "description": "Meeshaalee ashaaraa qubaa fi adda baafannaa fuulaa kallattiin sagantaa shifftii guyyaa waliin walitti qabsiisaa."
+      },
+      "cap-payroll": {
+        "title": "Mindaa, Gibira fi Galmee Herregaa",
+        "description": "Irra deebii gabatee malee kaffaltii mindaa, sa'aatii dabalataa, gibira, soorata fi waraqaa dabarsa baankii shallagaa."
+      },
+      "cap-careers": {
+        "title": "Poortaalii Gita Hojii Uummataa",
+        "description": "Gita hojii banaa toora interneetiin beeksisaa, iyyattoota iftoominaan hordofaa fi irra deebii barreessuu malee qacaramtoota galmeessaa."
+      },
+      "cap-locales": {
+        "title": "Afaanota 4 fi Kalaandarii Lama",
+        "description": "Afaan Ingilizii, Amaariffa, Afaan Oromoo fi Tigriffaan guyyoota Itoophiyaa fi Girigooriyaanii irratti rakkoo malee hojjedhaa."
+      },
+      "cap-hosting": {
+        "title": "Sarvara Dhaabbataa ykn Kilaawudii",
+        "description": "Giddugala daataa dhaabbata keessanii keessatti ykn kilaawudii too'atamu irratti abbummaa daataa guutuu waliin hojjechiisaa."
+      }
+    },
+    "roiMetrics": {
+      "zero-duplicates": {
+        "highlight": "Faayila Waraqaa Barbaaduu Dhaabuu",
+        "description": "Galmeewwan waraqaa fi gabatee bittinnaa'e barbaacha daataa hojjetaa battalaa fi seenaa gaaffii dijiitaalaa ifa ta'een bakka buusaa.",
+        "category": "Saffisa fi Iftoomina"
+      },
+      "automated-payroll": {
+        "highlight": "Cufiinsa Ji'aa Tarkaanfii Tokkoon",
+        "description": "Jijjiiramoota hojii mirkanaa'an kallattiin kaffaltii mindaa ji'aa waliin walsimsiisuun walitti araarsuu harkaa dhuma ji'aa hambisaa.",
+        "category": "Sirrummaa Faayinaansii"
+      },
+      "audit-traceability": {
+        "highlight": "Itti Gaafatamummaa Odiitiif Qophaa'aa",
+        "description": "Murtoon mirkaneessaa, sirreeffamni galmee fi jijjiiramni haalaa hunduu raawwataa, sa'aatii fi sababa isaa ofumaan galmeessa.",
+        "category": "Seera Eegsisuu"
+      }
+    }
+  },
+  "methodology": {
+    "eyebrow": "Mala Hojirra Oolmaa",
+    "title": "Daandii Qophii Boqonnaa 4 Qindaa'aa",
+    "description": "Caasaa dhaabbataa bocuu fi mirkaneessuu galmee irraa hanga walsimsiisa adeemsa hojii fi leenjii garee qabatamaatti.",
+    "tablistLabel": "Boqonnaawwan hojirra oolmaa",
+    "phasePrefix": "Boqonnaa {{phase}}",
+    "primaryCta": "Agarsiisa Gaafadhaa",
+    "secondaryCta": "Waa'ee gCODE Technologies",
+    "prevLabel": "Boqonnaa duraa",
+    "nextLabel": "Boqonnaa itti aanu",
+    "phases": {
+      "01": {
+        "title": "Sakatta'iinsa fi Bocuu Caasaa Dhaabbataa",
+        "description": "HRMS tartiiba dhaabbata keessanii, kutaawwan hojii, sadarkaa hojii fi caasaa bulchiinsa naannoo waliin walsimsiifna."
+      },
+      "02": {
+        "title": "Ce'umsa Daataa fi Mirkaneessa",
+        "description": "Ogeeyyiin keenya galmeewwan hojjettoota hojiirra jiran, haftee hayyamaa fi caasaa mindaa qulqulleessanii sirrummaa guutuun galchu."
+      },
+      "03": {
+        "title": "Imaammata, Adeemsa Hojii fi Qophii Meeshaa",
+        "description": "Tartiiba mirkaneessaa, seera gibiraa fi soorataa, filannoo afaanii qindeessaa fi meeshaalee hordoffii sa'aatii dhaabbataa walitti hidhaa."
+      },
+      "04": {
+        "title": "Leenjii Garee fi Deeggarsa Addaa",
+        "description": "Leenjii qabatamaa ogeeyyii HR, gareewwan faayinaansii fi hoggantootaaf deeggarsa itti fufiinsa qabu gCODE Technologies irraa kennamuun deeggarame."
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "Deebii Hoggantootaa fi ITf",
+    "title": "Gaaffilee Yeroo Hedduu Gaafataman",
+    "description": "Odeeffannoo ijoo hojirra oolmaa, afaanii, mindaa fi bulchiinsaa tamsaasa duraa.",
+    "ctaLabel": "Garee keenya gaafadhaa",
+    "items": {
+      "what-does-gcode-hrms-do": {
+        "question": "gCODE HRMS maal maal hammata?",
+        "answer": "gCODE HRMS marsaa hojii hojjetaa guutuu—qacarrii, galmee dhuunfaa, hordoffii baayoomeetrikii, hayyama, madaallii raawwii hojii, jijjiirraa, liqii, komii, naamusa, mindaa fi qulqullina gaggessaa—sirna tokko keessatti walitti fida."
+      },
+      "does-gcode-hrms-do-payroll": {
+        "question": "gCODE HRMS kaffaltii mindaa fi gabaasa seeraa ni dabalataa?",
+        "answer": "Eeyyee. Hordoffiin sa'aatii, sa'aatiin dabalataa, liqiin mirkanaa'e, kaffaltiin dursaa fi sirreeffamni kallattiin qophii mindaa ji'aa keessa seenuun faayila gibira galii, soorataa fi kaffaltii baankii oomishu."
+      },
+      "how-much-does-gcode-hrms-cost": {
+        "question": "Hayyamnii fi gatiiin akkamitti hojjeta?",
+        "answer": "Hayyamni baay'ina hojjettoota hojiirra jiran, mooduloota dabalataa kanneen akka mindaa fi walitti hidhamiinsa baayoomeetrikii, akkasumas Kilaawudii To'atamu ykn Sarvara Dhaabbataa (On-Premise) filattan irratti hundaa'ee madaalama."
+      },
+      "bilingual-dual-calendar": {
+        "question": "Afaanota fi kalaandarii kamtu uumamaan deeggarama?",
+        "answer": "gCODE HRMS uumamaan Afaan Ingilizii, Amaariffa (አማርኛ), Afaan Oromoo fi Tigriffa ni deeggara; akkasumas hayyama, waliigaltee fi marsaa baajataa keessatti kalaandarii Itoophiyaa fi Girigooriyaanii walqabsiisee hojjeta."
+      },
+      "biometric-devices": {
+        "question": "Meeshaalee hordoffii sa'aatii baayoomeetrikii waliin walitti hidhamaa?",
+        "answer": "Eeyyee. gCODE HRMS meeshaalee ashaaraa qubaa fi adda baafannaa fuulaa galmee harkaa fi seera shifftii jijjiiramuu danda'u waliin walitti hidha."
+      },
+      "where-is-data-hosted": {
+        "question": "Daataan dhaabbataa eessa taa'a, hayyamni seensaahoo akkamitti to'atama?",
+        "answer": "gCODE HRMS giddugala daataa dhaabbata keessanii keessa, kilaawudii dhuunfaa ykn kilaawudii too'atamu keessa bulchiinsa cimaa waliin dhaabama:",
+        "bullets": [
+          "Daangaa dhaabbataa sadarkaa hedduu naannoo, kaampasii fi kutaawwan gidduutti",
+          "To'annoo hayyamaa gahee irratti hundaa'e gareewwan HR, Faayinaansii fi Bulchiinsaa gidduutti",
+          "Adeemsa mirkaneessaa sadarkaa hedduu qindaa'uu danda'u hordoffii guutuu waliin",
+          "Galmeewwan odiitii guutuu fi qajeelfama fayyadamaa wal-qunnamsiisaa keessa jiru"
+        ]
+      },
+      "onboarding-timeline": {
+        "question": "Hojirra oolmaa fi ce'umsi daataa dhaabbataa yeroo hangam fudhata?",
+        "answer": "Tamsaasni Core fi Pro baay'een isaanii qophii galmeewwan duraanii fi dhaabbii meeshaalee baayoomeetrikii irratti hundaa'uun torban 3 hanga 6 keessatti eegalu. Tamsaasni Enterprise Sovereign sadarkaa hedduu gurguddaan daandii boqonnaa 4 qindaa'aa keenya hordofu."
+      },
+      "bank-erp-exports": {
+        "question": "gCODE HRMS baankotaa fi sirna faayinaansiif waraqaa mindaa fi galmee herregaa baasuu ni danda'aa?",
+        "answer": "Eeyyee. Adeemsi mindaa mirkanaa'e waraqaa kaffaltii baankii qophaa'aa, gabatee gibiraa fi soorataa seeraa, tuuta waraqaa mindaa fi galmeewwan herregaa sirna faayinaansii dhaabbataa waliin sirriitti walsiman ni baasa."
+      }
+    }
+  },
+  "testimonials": {
+    "ariaLabel": "Dhugaa Ba'umsa Maamiltootaa",
+    "title": "Dhugaa Ba'umsa Maamiltootaa",
+    "subtitle": "Yaada Maamiltoota Keenya Irraa",
+    "selectLabel": "Dhaabbata maamilaa filadhu",
+    "visitWebsiteLabel": "Marsariitii {{name}} daawwadhu",
+    "prevLabel": "Dhugaa ba'umsa duraa",
+    "nextLabel": "Dhugaa ba'umsa itti aanu",
+    "items": {
+      "dbu": {
+        "name": "Yuunivarsiitii Dabra Birhaan",
+        "category": "Barnoota Ol'aanaa Uummataa",
+        "logoAlt": "Asxaa Yuunivarsiitii Dabra Birhaan",
+        "quote": "Galmeewwan hojjettoota akaadaamiksii fi bulchiinsaa hordoffii shifftii baayoomeetrikii waliin walitti fiduun kaampasiiwwan hundatti turtii kaffaltii mindaa dhuma ji'aa balleesseera.",
+        "attribution": "Daayirektoreetii Qabeenya Namaa fi Mindaa",
+        "impactMetric": "HR fi Mindaa Kaampasii Hedduu",
+        "summary": "Galmee dhuunfaa, hordoffii shifftii baayoomeetrikii fi adeemsa kaffaltii mindaa ofumaan hojjetu kaampasiiwwan keessatti walitti fiduuf dameewwan akaadaamiksii fi bulchiinsaa irratti hojirra oole."
+      },
+      "abukelemsis": {
+        "name": "Kutaa Lallabaa Shawaa Kaabaa",
+        "category": "Bulchiinsa Kutaa Lallabaa",
+        "logoAlt": "Asxaa Kutaa Lallabaa Shawaa Kaabaa",
+        "quote": "Galmeewwan hojjettootaa wiirtuu tokko keessatti kuufamuu fi mirkaneessaan hayyamaa fi jijjiirraa qindaa'aan waajjiraalee waldaa hundumaaf to'annoo HR walfakkaataa fi ifa ta'e kenneera.",
+        "attribution": "Waajjira Bulchiinsaa fi Faayinaansii Kutaa Lallabaa",
+        "impactMetric": "Mirkaneessaa Sadarkaa Hedduu",
+        "summary": "Galmeewwan hojjettootaa sadarkaa hedduu, gaaffilee hayyamaa, mirkaneessaa tartiibaa fi qindoomina kaffaltii mindaa ji'aa waajjiraalee keessatti wiirtessuuf hojirra oole."
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "site": {
+    "brandName": "gCODE HRMS",
+    "companyName": "gCODE Technologies",
+    "tagline": "ያነሰ ወረቀት። የላቀ ቅልጥፍና። የተሻለ አስተዳደር።",
+    "description": "ከዋናው መሥሪያ ቤት እስከ ቅርንጫፍ፣ ካምፓስ እና የሥራ ክፍል ድረስ—gCODE HRMS ምልመላን፣ የባዮሜትሪክ እና የፊት ለይቶ ማወቂያ የሥራ ሰዓት ቁጥጥርን፣ የሠራተኛ ጥያቄዎችን፣ ፋይናንስን እና የደመወዝ ክፍያን በአንድ ሥርዓት ያዋህዳል።",
+    "location": "አዲስ አበባ እና ደብረ ብርሃን፣ ኢትዮጵያ",
+    "subtitle": "የሰው ሀብት መረጃ አስተዳደር ሥርዓት",
+    "keywords": [
+      "gCODE HRMS",
+      "gCODE Technologies",
+      "የሲቪል ሰርቪስ የሰው ሀብት አስተዳደር",
+      "የኢትዮጵያ ድርጅታዊ HRMS",
+      "የባዮሜትሪክ ሰዓት ቁጥጥር እና ደመወዝ",
+      "ጥምር የቀን መቁጠሪያ HR ሥርዓት",
+      "ባለብዙ እርከን HR አስተዳደር"
+    ]
+  },
+  "a11y": {
+    "skipToContent": "ወደ ዋናው ይዘት ይለፉ",
+    "mainNav": "ዋና አሰሳ",
+    "mobileNav": "የሞባይል አሰሳ",
+    "openMenu": "የአሰሳ ምናሌን ይክፈቱ",
+    "mobileMenuDescription": "የ gCODE HRMS የድረ-ገጽ አሰሳ ምናሌ።",
+    "toggleTheme": "የቀለም ገጽታ ይቀይሩ",
+    "backToTopLabel": "ወደ ላይ ይመለሱ ({{percent}}% ተነቧል)",
+    "backToTopTitle": "ወደ ላይ ይመለሱ · {{percent}}%",
+    "languageSwitcher": "ቋንቋ ይቀይሩ",
+    "currentLanguage": "የአሁኑ ቋንቋ፦ {{language}}"
+  },
+  "nav": {
+    "home": "መነሻ",
+    "company": "ድርጅቱ",
+    "aboutUs": "ስለ እኛ",
+    "aboutDescription": "ስለ gCODE Technologies እና ስለ ተቋማዊ HRMS ተልዕኳችን ይወቁ።",
+    "contactUs": "ያግኙን",
+    "contactDescription": "የቀጥታ ማሳያ ቀጠሮ ይያዙ ወይም ከባለሙያዎቻችን ጋር በቀጥታ ይነጋገሩ።",
+    "pricing": "ዋጋ እና ዕቅዶች",
+    "blogs": "ብሎግ",
+    "requestDemo": "ማሳያ ይጠይቁ"
+  },
+  "footer": {
+    "description": "ባለብዙ ቅርንጫፍ ተቋማትን ሥራ ለማቀላጠፍ የተገነባ ተቋማዊ የሰው ሀብት፣ የባዮሜትሪክ ሰዓት ቁጥጥር፣ የሠራተኛ ራስ-አገልግሎት እና ሕጋዊ የደመወዝ ክፍያ ሥርዓት።",
+    "platformTitle": "መድረክ",
+    "companyTitle": "ድርጅቱ",
+    "contactTitle": "ያግኙን",
+    "links": {
+      "lifecycle": "የሠራተኛ የሥራ ዑደት",
+      "capabilities": "የመድረኩ አቅሞች",
+      "methodology": "የትግበራ ሂደት",
+      "pricing": "የዋጋ ዕቅዶች",
+      "blogs": "ብሎግ እና ግንዛቤዎች",
+      "security": "ደህንነት እና የመረጃ ሉዓላዊነት",
+      "about": "ስለ እኛ",
+      "principles": "መርሆዎቻችን",
+      "faq": "ተደጋጋሚ ጥያቄዎች",
+      "contact": "ያግኙን",
+      "privacy": "የግላዊነት ፖሊሲ",
+      "terms": "የአገልግሎት ውል"
+    },
+    "connect": {
+      "email": "ለ gCODE Technologies ኢሜይል ይላኩ",
+      "whatsapp": "በ WhatsApp ለ gCODE Technologies መልዕክት ይላኩ",
+      "telegram": "በ Telegram የ gCODE Technologies ቻናልን ይቀላቀሉ",
+      "linkedin": "በ LinkedIn gCODE Technologiesን ይከተሉ"
+    },
+    "copyright": "© {{year}} <company>{{company}}</company>። መብቱ በሕግ የተጠበቀ ነው።"
+  },
+  "ctaBanner": {
+    "title": "የተቋምዎን የሰው ሀብት እና የደመወዝ አስተዳደር ለማዘመን ዝግጁ ነዎት?",
+    "description": "የድርጅትዎን መዋቅር፣ የባዮሜትሪክ ሰዓት ቁጥጥር፣ የጥያቄ ማቅረቢያ ዴስኮችን እና የደመወዝ ክፍያን በተግባር ለማየት ከ gCODE Technologies ጋር የቀጥታ ማሳያ ቀጠሮ ይያዙ።",
+    "primaryCta": "ማሳያ ይጠይቁ",
+    "secondaryCta": "የሽያጭ ቡድኑን ያግኙ"
+  },
+  "demoModal": {
+    "badge": "gCODE HRMS · የባለሙያ ማሳያ",
+    "title": "ተቋማዊ የቀጥታ ማሳያ ይጠይቁ",
+    "description": "gCODE Technologies HRMS የሠራተኛ ማህደሮችን፣ የባዮሜትሪክ ሰዓት ቁጥጥርን፣ የማጽደቅ ሂደቶችን እና የደመወዝ ክፍያን እንዴት በአንድ የተዋሃደ ሥርዓት እንደሚያገናኝ ይመልከቱ።"
+  },
+  "language": {
+    "label": "ቋንቋ",
+    "select": "ቋንቋ ይምረጡ"
+  },
+  "notFound": {
+    "metaTitle": "ገጹ አልተገኘም",
+    "eyebrow": "ስህተት 404",
+    "title": "ገጹ አልተገኘም",
+    "description": "የጠየቁት የ gCODE HRMS ገጽ የለም ወይም ተዛውሯል። የመድረኩን አጠቃላይ እይታ፣ የዋጋ ዕቅዶችን ይመልከቱ ወይም የቀጥታ ማሳያ ቀጠሮ ይያዙ።",
+    "returnHome": "ወደ መነሻ ይመለሱ",
+    "requestDemo": "ማሳያ ይጠይቁ"
+  },
+  "error": {
+    "eyebrow": "ያልተጠበቀ ስህተት",
+    "title": "ይህን ገጽ በመጫን ላይ ሳለ ችግር ተፈጥሯል",
+    "description": "እባክዎ ገጹን እንደገና ይሞክሩ ወይም gCODE HRMSን መመልከት ለመቀጠል ወደ መነሻ ገጽ ይመለሱ።",
+    "tryAgain": "እንደገና ይሞክሩ",
+    "returnHome": "ወደ መነሻ ገጽ ይመለሱ"
+  }
+}

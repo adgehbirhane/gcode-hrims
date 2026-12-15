@@ -1,9 +1,9 @@
 "use client";
 
 import { ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
 
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
+import { LocalizedLink } from "@/components/shared/localized-link";
 import { ModuleIcon } from "@/components/shared/module-icon";
 import { Reveal, StaggerGrid, StaggerItem } from "@/components/shared/motion";
 import { SectionHeader } from "@/components/shared/section-header";
@@ -11,8 +11,10 @@ import { Button } from "@/components/ui/button";
 
 import { ROI_METRICS } from "@/data/company";
 import { PLATFORM_CAPABILITIES } from "@/data/modules";
+import { useT } from "@/i18n/client";
 
 export function CapabilitiesSection() {
+  const { t } = useT("home");
   const { openDemoModal } = useDemoModal();
 
   return (
@@ -23,9 +25,9 @@ export function CapabilitiesSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           onDark
-          eyebrow="Platform Capabilities"
-          title="Everything Your HR & Finance Teams Need"
-          description="Clear, modular infrastructure built for institutional accountability—with full workflows shown privately during your live demo."
+          eyebrow={t("capabilities.eyebrow")}
+          title={t("capabilities.title")}
+          description={t("capabilities.description")}
         />
 
         <div className="mt-14 border border-white/15">
@@ -41,10 +43,10 @@ export function CapabilitiesSection() {
                     className="size-7 text-[#f27c22]"
                   />
                   <h3 className="mt-6 text-lg font-bold tracking-tight text-white">
-                    {item.title}
+                    {t(`capabilities.items.${item.id}.title`)}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/70">
-                    {item.description}
+                    {t(`capabilities.items.${item.id}.description`)}
                   </p>
                 </div>
               </StaggerItem>
@@ -55,13 +57,13 @@ export function CapabilitiesSection() {
             {ROI_METRICS.map((metric, index) => (
               <Reveal key={metric.id} delay={index * 0.1} className="p-8">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#f27c22]">
-                  {metric.category}
+                  {t(`capabilities.roiMetrics.${metric.id}.category`)}
                 </p>
                 <h3 className="mt-3 text-xl font-bold tracking-tight text-white">
-                  {metric.highlight}
+                  {t(`capabilities.roiMetrics.${metric.id}.highlight`)}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/75">
-                  {metric.description}
+                  {t(`capabilities.roiMetrics.${metric.id}.description`)}
                 </p>
               </Reveal>
             ))}
@@ -75,9 +77,11 @@ export function CapabilitiesSection() {
           <Button
             type="button"
             size="lg"
-            onClick={() => openDemoModal(["Full Platform Walkthrough"])}
+            onClick={() =>
+              openDemoModal([t("capabilities.walkthroughInterest")])
+            }
           >
-            Request Private Walkthrough
+            {t("capabilities.primaryCta")}
             <ArrowRightIcon className="size-4" />
           </Button>
           <Button
@@ -86,7 +90,9 @@ export function CapabilitiesSection() {
             size="lg"
             className="border-white/30 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#030359] dark:hover:bg-white dark:hover:text-[#030359]"
           >
-            <Link href="/pricing">View Plans &amp; Licensing</Link>
+            <LocalizedLink href="/pricing">
+              {t("capabilities.secondaryCta")}
+            </LocalizedLink>
           </Button>
         </Reveal>
       </div>

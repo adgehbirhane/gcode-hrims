@@ -10,48 +10,42 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 import { PRICING_TIERS } from "@/data/company";
+import { useT } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 
-const HEADCOUNT_BANDS = [
-  { id: "under-500", label: "Under 500 Staff" },
-  { id: "500-2500", label: "500 – 2,500 Staff" },
-  { id: "2500-5000", label: "2,500 – 5,000 Staff" },
-  { id: "5000-plus", label: "5,000+ & Multi-Tier" },
+const HEADCOUNT_BAND_IDS = [
+  "under-500",
+  "500-2500",
+  "2500-5000",
+  "5000-plus",
 ] as const;
 
-const ADD_ONS = [
-  { id: "payroll", label: "Automated Payroll & Statutory Tax" },
-  { id: "biometrics", label: "Biometric Face & Gate Attendance" },
-  { id: "isolation", label: "Multi-Campus & Regional Isolation" },
-] as const;
+type AddOnId = "payroll" | "biometrics" | "isolation";
+
+const ADD_ON_IDS: readonly AddOnId[] = ["payroll", "biometrics", "isolation"];
+
+const DEFAULT_ADD_ONS: AddOnId[] = ["payroll", "biometrics"];
 
 export function PricingEstimator() {
+  const { t } = useT("pages");
   const { openDemoModal } = useDemoModal();
   const [headcount, setHeadcount] = useState<string>("500-2500");
   const [hosting, setHosting] = useState<"cloud" | "on-premise">("on-premise");
-  const [selectedAddOns, setSelectedAddOns] = useState<string[]>([
-    "Automated Payroll & Statutory Tax",
-    "Biometric Face & Gate Attendance",
-  ]);
+  const [selectedAddOns, setSelectedAddOns] =
+    useState<AddOnId[]>(DEFAULT_ADD_ONS);
 
-  function toggleAddOn(label: string) {
+  function toggleAddOn(id: AddOnId) {
     setSelectedAddOns((prev) =>
-      prev.includes(label)
-        ? prev.filter((item) => item !== label)
-        : [...prev, label],
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   }
 
-  const headcountLabel =
-    HEADCOUNT_BANDS.find((b) => b.id === headcount)?.label ??
-    "500 – 2,500 Staff";
+  const headcountLabel = t(`pricing.estimator.headcountBands.${headcount}`);
 
   const requiresEnterprise =
-    headcount === "5000-plus" ||
-    selectedAddOns.includes("Multi-Campus & Regional Isolation");
+    headcount === "5000-plus" || selectedAddOns.includes("isolation");
   const requiresPro =
-    selectedAddOns.includes("Automated Payroll & Statutory Tax") ||
-    selectedAddOns.includes("Biometric Face & Gate Attendance");
+    selectedAddOns.includes("payroll") || selectedAddOns.includes("biometrics");
 
   const recommendedPlanId = requiresEnterprise
     ? "enterprise"
@@ -59,8 +53,11 @@ export function PricingEstimator() {
       ? "core"
       : "pro";
 
-  const recommendedPlanName =
-    PRICING_TIERS.find((t) => t.id === recommendedPlanId)?.name ?? "Pro";
+  const recommendedPlanName = t(`pricing.tiers.${recommendedPlanId}.name`);
+
+  const selectedAddOnLabels = selectedAddOns.map((id) =>
+    t(`pricing.estimator.addOns.${id}`),
+  );
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
@@ -68,12 +65,16 @@ export function PricingEstimator() {
       <div className="grid gap-6 lg:grid-cols-3">
         {PRICING_TIERS.map((tier, index) => {
           const isMatch = tier.id === recommendedPlanId;
+          const tierName = t(`pricing.tiers.${tier.id}.name`);
+          const tierFeatures = t(`pricing.tiers.${tier.id}.features`, {
+            returnObjects: true,
+          }) as string[];
           const hostingSummary =
             tier.id === "enterprise"
-              ? "On-Premise or Sovereign Cloud"
+              ? t("pricing.estimator.hostingSovereign")
               : hosting === "on-premise"
-                ? "On-Premise or Managed Cloud"
-                : "Managed Cloud";
+                ? t("pricing.estimator.hostingHybrid")
+                : t("pricing.estimator.hostingCloud");
           return (
             <Reveal key={tier.id} delay={index * 0.08} className="h-full">
               <div
@@ -88,19 +89,23 @@ export function PricingEstimator() {
                 <div className="border-b border-border p-6">
                   <div className="flex items-center justify-between gap-2">
                     <h2 className="text-2xl font-bold text-foreground">
-                      {tier.name}
+                      {tierName}
                     </h2>
-                    {isMatch ? <Badge variant="gold">Best Fit</Badge> : null}
+                    {isMatch ? (
+                      <Badge variant="gold">
+                        {t("pricing.estimator.bestFitBadge")}
+                      </Badge>
+                    ) : null}
                   </div>
                   <p className="mt-2 text-lg font-bold text-[#030359] dark:text-white">
-                    {tier.scopeLabel}
+                    {t(`pricing.tiers.${tier.id}.scopeLabel`)}
                   </p>
                   <p className="mt-1 text-xs font-medium text-muted-foreground">
-                    Custom Institutional Quote · {hostingSummary}
+                    {t("pricing.estimator.quotePrefix")} · {hostingSummary}
                   </p>
 
                   <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-                    {tier.tagline}
+                    {t(`pricing.tiers.${tier.id}.tagline`)}
                   </p>
 
                   <Button
@@ -108,10 +113,13 @@ export function PricingEstimator() {
                     variant={isMatch ? "default" : "outline"}
                     className="mt-5 w-full"
                     onClick={() =>
-                      openDemoModal([`${tier.name} Plan`, headcountLabel])
+                      openDemoModal([
+                        t("pricing.estimator.planSuffix", { name: tierName }),
+                        headcountLabel,
+                      ])
                     }
                   >
-                    {tier.ctaLabel}
+                    {t(`pricing.tiers.${tier.id}.ctaLabel`)}
                     <ArrowRightIcon className="size-4" />
                   </Button>
                 </div>
@@ -119,10 +127,13 @@ export function PricingEstimator() {
                 {/* Concise Key Deliverables */}
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-xs font-bold uppercase tracking-wider text-[#030359] dark:text-[#f27c22]">
-                    {tier.includesHeader}
+                    {t(`pricing.tiers.${tier.id}.includesHeader`)}
                   </p>
                   <ul className="mt-4 space-y-2.5 text-sm text-foreground">
-                    {tier.features.map((feat) => (
+                    {(Array.isArray(tierFeatures)
+                      ? tierFeatures
+                      : tier.features
+                    ).map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5">
                         <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
                         <span className="leading-snug">{feat}</span>
@@ -142,40 +153,37 @@ export function PricingEstimator() {
           <div className="space-y-4 lg:col-span-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-bold uppercase tracking-widest text-[#030359] dark:text-[#f27c22]">
-                Plan Recommender
+                {t("pricing.estimator.recommenderEyebrow")}
               </p>
               <button
                 type="button"
                 onClick={() => {
                   setHeadcount("500-2500");
                   setHosting("on-premise");
-                  setSelectedAddOns([
-                    "Automated Payroll & Statutory Tax",
-                    "Biometric Face & Gate Attendance",
-                  ]);
+                  setSelectedAddOns(DEFAULT_ADD_ONS);
                 }}
                 className="text-xs font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-[#030359] hover:underline dark:hover:text-[#f27c22]"
               >
-                Reset defaults
+                {t("pricing.estimator.resetDefaults")}
               </button>
             </div>
             <h2 className="text-2xl font-bold text-foreground">
-              Match your workforce size, hosting &amp; modules
+              {t("pricing.estimator.recommenderTitle")}
             </h2>
 
             <div className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Workforce Headcount
+                {t("pricing.estimator.headcountLabel")}
               </p>
               <div className="flex flex-wrap gap-2">
-                {HEADCOUNT_BANDS.map((band) => {
-                  const isActive = headcount === band.id;
+                {HEADCOUNT_BAND_IDS.map((bandId) => {
+                  const isActive = headcount === bandId;
                   return (
                     <button
-                      key={band.id}
+                      key={bandId}
                       type="button"
                       aria-pressed={isActive}
-                      onClick={() => setHeadcount(band.id)}
+                      onClick={() => setHeadcount(bandId)}
                       className={cn(
                         "relative overflow-hidden rounded-lg border px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98]",
                         isActive
@@ -197,7 +205,9 @@ export function PricingEstimator() {
                           />
                         </>
                       ) : null}
-                      <span className="relative z-10">{band.label}</span>
+                      <span className="relative z-10">
+                        {t(`pricing.estimator.headcountBands.${bandId}`)}
+                      </span>
                     </button>
                   );
                 })}
@@ -207,22 +217,17 @@ export function PricingEstimator() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Hosting Environment
+                  {t("pricing.estimator.hostingLabel")}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {(
-                    [
-                      { id: "cloud", label: "Managed Cloud" },
-                      { id: "on-premise", label: "On-Premise Sovereign" },
-                    ] as const
-                  ).map((option) => {
-                    const isActive = hosting === option.id;
+                  {(["cloud", "on-premise"] as const).map((optionId) => {
+                    const isActive = hosting === optionId;
                     return (
                       <button
-                        key={option.id}
+                        key={optionId}
                         type="button"
                         aria-pressed={isActive}
-                        onClick={() => setHosting(option.id)}
+                        onClick={() => setHosting(optionId)}
                         className={cn(
                           "relative overflow-hidden rounded-lg border px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98]",
                           isActive
@@ -250,7 +255,9 @@ export function PricingEstimator() {
                             />
                           </>
                         ) : null}
-                        <span className="relative z-10">{option.label}</span>
+                        <span className="relative z-10">
+                          {t(`pricing.estimator.hostingOptions.${optionId}`)}
+                        </span>
                       </button>
                     );
                   })}
@@ -259,18 +266,18 @@ export function PricingEstimator() {
 
               <div className="space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Optional Modules
+                  {t("pricing.estimator.optionalModulesLabel")}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {ADD_ONS.map((addon) => {
-                    const active = selectedAddOns.includes(addon.label);
+                  {ADD_ON_IDS.map((addonId) => {
+                    const active = selectedAddOns.includes(addonId);
                     return (
                       <motion.button
-                        key={addon.id}
+                        key={addonId}
                         type="button"
                         whileTap={{ scale: 0.98 }}
                         aria-pressed={active}
-                        onClick={() => toggleAddOn(addon.label)}
+                        onClick={() => toggleAddOn(addonId)}
                         className={cn(
                           "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
                           active
@@ -279,7 +286,7 @@ export function PricingEstimator() {
                         )}
                       >
                         {active ? "✓ " : "+ "}
-                        {addon.label}
+                        {t(`pricing.estimator.addOns.${addonId}`)}
                       </motion.button>
                     );
                   })}
@@ -297,25 +304,33 @@ export function PricingEstimator() {
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16, ease: EASE_ORGANIC }}
               >
-                <Badge variant="gold">Recommended: {recommendedPlanName}</Badge>
+                <Badge variant="gold">
+                  {t("pricing.estimator.recommendedBadge", {
+                    name: recommendedPlanName,
+                  })}
+                </Badge>
                 <p className="mt-3 text-xl font-bold text-foreground">
                   {headcountLabel}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {hosting === "on-premise"
-                    ? "On-Premise Sovereign Deployment"
-                    : "High-Availability Managed Cloud"}
+                    ? t("pricing.estimator.hostingSummaryOnPrem")
+                    : t("pricing.estimator.hostingSummaryCloud")}
                 </p>
                 <p className="mt-3 text-xs font-semibold text-foreground">
-                  {selectedAddOns.length} module
-                  {selectedAddOns.length === 1 ? "" : "s"} selected
+                  {t("pricing.estimator.selectedModules", {
+                    count: selectedAddOns.length,
+                  })}
                 </p>
-                {selectedAddOns.length > 0 ? (
+                {selectedAddOnLabels.length > 0 ? (
                   <ul className="mt-2 space-y-1 text-[11px] text-muted-foreground">
-                    {selectedAddOns.map((addon) => (
-                      <li key={addon} className="flex items-center gap-1.5">
+                    {selectedAddOnLabels.map((addonLabel) => (
+                      <li
+                        key={addonLabel}
+                        className="flex items-center gap-1.5"
+                      >
                         <CheckCircle2Icon className="size-3 shrink-0 text-[#f27c22]" />
-                        <span>{addon}</span>
+                        <span>{addonLabel}</span>
                       </li>
                     ))}
                   </ul>
@@ -328,14 +343,18 @@ export function PricingEstimator() {
               className="mt-5 w-full"
               onClick={() =>
                 openDemoModal([
-                  `${recommendedPlanName} Plan`,
+                  t("pricing.estimator.planSuffix", {
+                    name: recommendedPlanName,
+                  }),
                   headcountLabel,
-                  hosting === "on-premise" ? "On-Premise" : "Managed Cloud",
-                  ...selectedAddOns,
+                  hosting === "on-premise"
+                    ? t("pricing.estimator.hostingTagOnPrem")
+                    : t("pricing.estimator.hostingTagCloud"),
+                  ...selectedAddOnLabels,
                 ])
               }
             >
-              Request Custom Quote
+              {t("pricing.estimator.requestCustomQuote")}
               <ArrowRightIcon className="size-4" />
             </Button>
           </div>

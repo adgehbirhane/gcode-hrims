@@ -1,11 +1,12 @@
 "use client";
 
 import { ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
 
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
+import { LocalizedLink } from "@/components/shared/localized-link";
 import { Reveal } from "@/components/shared/motion";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/i18n/client";
 
 interface CtaBannerProps {
   secondaryHref?: string;
@@ -14,8 +15,9 @@ interface CtaBannerProps {
 
 export function CtaBanner({
   secondaryHref = "/contact",
-  secondaryLabel = "Contact Sales Team",
+  secondaryLabel,
 }: CtaBannerProps) {
+  const { t } = useT("common");
   const { openDemoModal } = useDemoModal();
 
   return (
@@ -23,17 +25,15 @@ export function CtaBanner({
       <Reveal className="mx-auto flex max-w-7xl flex-col gap-8 rounded-2xl bg-[#030359] p-8 text-white sm:p-12 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">
           <h2 className="text-2xl font-bold tracking-tight text-balance text-white sm:text-4xl">
-            Ready to modernize your institution&apos;s HR &amp; payroll?
+            {t("ctaBanner.title")}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-white/75">
-            Schedule a live walkthrough with gCODE Technologies to see your
-            organizational hierarchy, biometric attendance, request desks, and
-            payroll in action.
+            {t("ctaBanner.description")}
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
           <Button type="button" size="lg" onClick={() => openDemoModal()}>
-            Request a Demo
+            {t("ctaBanner.primaryCta")}
             <ArrowRightIcon className="size-4" />
           </Button>
           <Button
@@ -42,7 +42,9 @@ export function CtaBanner({
             size="lg"
             className="border-white/30 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#030359] dark:hover:bg-white dark:hover:text-[#030359]"
           >
-            <Link href={secondaryHref}>{secondaryLabel}</Link>
+            <LocalizedLink href={secondaryHref}>
+              {secondaryLabel ?? t("ctaBanner.secondaryCta")}
+            </LocalizedLink>
           </Button>
         </div>
       </Reveal>

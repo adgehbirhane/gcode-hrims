@@ -2,22 +2,20 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownIcon, ArrowRightIcon, CheckCircle2Icon } from "lucide-react";
-import Link from "next/link";
 import { type MouseEvent, useRef } from "react";
 
 import { HeroDeviceShowcase } from "@/components/home/hero-device-showcase";
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { Eyebrow } from "@/components/shared/eyebrow";
+import { LocalizedLink } from "@/components/shared/localized-link";
 import { EASE_ORGANIC, Reveal } from "@/components/shared/motion";
 import { Button } from "@/components/ui/button";
-
-const HERO_POINTS = [
-  "Built for Ethiopian Civil Service",
-  "Multi-Campus & Multi-Branch",
-  "Desktop, Tablet & Mobile",
-] as const;
+import { useCurrentLocale, useT } from "@/i18n/client";
+import { localizeHref } from "@/i18n/routing";
 
 export function HeroSection() {
+  const { t } = useT("home");
+  const locale = useCurrentLocale();
   const { openDemoModal } = useDemoModal();
   const heroRef = useRef<HTMLElement>(null);
 
@@ -28,13 +26,19 @@ export function HeroSection() {
   const leftColumnY = useTransform(scrollYProgress, [0, 1], [0, -24]);
   const showcaseY = useTransform(scrollYProgress, [0, 1], [0, 32]);
 
+  const heroPoints = t("hero.points", { returnObjects: true }) as string[];
+
   function handleLifecycleJump(e: MouseEvent<HTMLAnchorElement>) {
     const target = document.getElementById("lifecycle-workflow");
     if (!target) return;
     e.preventDefault();
     const sectionTop = window.scrollY + target.getBoundingClientRect().top;
     window.scrollTo({ top: sectionTop + 2, behavior: "smooth" });
-    window.history.replaceState(null, "", "/#lifecycle-workflow");
+    window.history.replaceState(
+      null,
+      "",
+      localizeHref("/#lifecycle-workflow", locale),
+    );
   }
 
   return (
@@ -52,22 +56,21 @@ export function HeroSection() {
                 <span className="normal-case">gCODE</span> HRMS
               </Eyebrow>
               <h1 className="mt-5 text-[2.3rem] font-bold leading-[1.08] tracking-tight text-balance text-white sm:text-5xl lg:text-[3.5rem]">
-                Unified Workforce, Attendance &amp;{" "}
-                <span className="text-[#f27c22]">Payroll</span>
+                {t("hero.titlePrefix")}{" "}
+                <span className="text-[#f27c22]">{t("hero.titleAccent")}</span>
               </h1>
             </Reveal>
 
             <Reveal immediate delay={0.1} y={12}>
               <p className="mt-6 max-w-md text-base leading-relaxed text-white/80 sm:text-lg">
-                From headquarters to branch and campus—manage people, biometric
-                attendance, approvals, and payroll in one clear system.
+                {t("hero.description")}
               </p>
             </Reveal>
 
             <Reveal immediate delay={0.15} y={10}>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button type="button" size="lg" onClick={() => openDemoModal()}>
-                  Request a Demo
+                  {t("hero.primaryCta")}
                   <ArrowRightIcon className="size-4" />
                 </Button>
                 <Button
@@ -76,13 +79,13 @@ export function HeroSection() {
                   size="lg"
                   className="border-white/30 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#030359] dark:hover:bg-white dark:hover:text-[#030359]"
                 >
-                  <Link
+                  <LocalizedLink
                     href="/#lifecycle-workflow"
                     onClick={handleLifecycleJump}
                   >
-                    Explore Platform
+                    {t("hero.secondaryCta")}
                     <ArrowDownIcon className="size-4" />
-                  </Link>
+                  </LocalizedLink>
                 </Button>
               </div>
             </Reveal>
@@ -103,7 +106,7 @@ export function HeroSection() {
 
       <div className="border-t border-white/15">
         <ul className="mx-auto grid max-w-7xl divide-y divide-white/15 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
-          {HERO_POINTS.map((point) => (
+          {(Array.isArray(heroPoints) ? heroPoints : []).map((point) => (
             <li
               key={point}
               className="flex items-center gap-3 py-5 text-sm font-medium sm:justify-center sm:px-4"

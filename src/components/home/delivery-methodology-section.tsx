@@ -2,16 +2,17 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
+import { LocalizedLink } from "@/components/shared/localized-link";
 import { ModuleIcon } from "@/components/shared/module-icon";
 import { EASE_ORGANIC, Reveal } from "@/components/shared/motion";
 import { SectionHeader } from "@/components/shared/section-header";
 import { Button } from "@/components/ui/button";
 
 import { IMPLEMENTATION_PHASES } from "@/data/company";
+import { useT } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 import type { IconName } from "@/types/hrims";
 
@@ -23,6 +24,7 @@ const PHASE_ICONS: Record<string, IconName> = {
 };
 
 export function DeliveryMethodologySection() {
+  const { t } = useT("home");
   const { openDemoModal } = useDemoModal();
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -36,20 +38,21 @@ export function DeliveryMethodologySection() {
 
   const activePhase = IMPLEMENTATION_PHASES[activeIndex];
   const activeIcon = PHASE_ICONS[activePhase.phase] ?? "CheckCircle2";
+  const activePhaseTitle = t(`methodology.phases.${activePhase.phase}.title`);
 
   return (
     <section id="methodology" className="bg-surface py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Delivery Methodology"
-          title="A Structured 4-Phase Onboarding Path"
-          description="From organizational mapping and records verification to workflow alignment and hands-on team training."
+          eyebrow={t("methodology.eyebrow")}
+          title={t("methodology.title")}
+          description={t("methodology.description")}
         />
 
         <Reveal delay={0.08} className="mt-14">
           <div
             role="tablist"
-            aria-label="Onboarding phases"
+            aria-label={t("methodology.tablistLabel")}
             onKeyDown={(e) => {
               if (e.key === "ArrowLeft") stepSlide(-1);
               if (e.key === "ArrowRight") stepSlide(1);
@@ -74,7 +77,8 @@ export function DeliveryMethodologySection() {
                   )}
                 >
                   <span>
-                    {phase.phase} · {phase.title}
+                    {phase.phase} ·{" "}
+                    {t(`methodology.phases.${phase.phase}.title`)}
                   </span>
                 </button>
               );
@@ -100,15 +104,17 @@ export function DeliveryMethodologySection() {
                   </div>
                   <div>
                     <p className="text-sm font-bold text-[#030359] dark:text-[#f27c22]">
-                      Phase {activePhase.phase}
+                      {t("methodology.phasePrefix", {
+                        phase: activePhase.phase,
+                      })}
                     </p>
                     <h3 className="mt-1 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                      {activePhase.title}
+                      {activePhaseTitle}
                     </h3>
                   </div>
                 </div>
                 <p className="text-lg leading-relaxed text-muted-foreground lg:col-span-7">
-                  {activePhase.description}
+                  {t(`methodology.phases.${activePhase.phase}.description`)}
                 </p>
               </motion.div>
             </AnimatePresence>
@@ -116,20 +122,22 @@ export function DeliveryMethodologySection() {
             <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-border pt-6">
               <Button
                 type="button"
-                onClick={() => openDemoModal([activePhase.title])}
+                onClick={() => openDemoModal([activePhaseTitle])}
               >
-                Request a Demo
+                {t("methodology.primaryCta")}
                 <ArrowRightIcon className="size-4" />
               </Button>
               <Button asChild variant="outline">
-                <Link href="/about">About gCODE Technologies</Link>
+                <LocalizedLink href="/about">
+                  {t("methodology.secondaryCta")}
+                </LocalizedLink>
               </Button>
               <div className="ml-auto flex gap-2">
                 <Button
                   type="button"
                   variant="outline"
                   size="icon"
-                  aria-label="Previous phase"
+                  aria-label={t("methodology.prevLabel")}
                   onClick={() => stepSlide(-1)}
                 >
                   <ArrowLeftIcon className="size-4" />
@@ -138,7 +146,7 @@ export function DeliveryMethodologySection() {
                   type="button"
                   variant="outline"
                   size="icon"
-                  aria-label="Next phase"
+                  aria-label={t("methodology.nextLabel")}
                   onClick={() => stepSlide(1)}
                 >
                   <ArrowRightIcon className="size-4" />

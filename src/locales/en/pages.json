@@ -1,0 +1,356 @@
+{
+  "about": {
+    "meta": {
+      "title": "About Us",
+      "description": "gCODE Technologies is a technology, consultancy, and learning company based in Debre Birhan & Addis Ababa, Ethiopia—bridging technology, academia, and industry."
+    },
+    "banner": {
+      "eyebrow": "About <brand>gCODE</brand> Technologies",
+      "title": "Built on expertise, powered by purpose",
+      "description": "We are a technology, consultancy, and learning company founded to close the gap between ambition and execution for organizations across Ethiopia and the wider region."
+    },
+    "facts": {
+      "location": "Based in <strong>Debre Birhan</strong> &amp; <strong>Addis Ababa</strong>, Ethiopia",
+      "founded": "Registered technology company established in <strong>January 2024</strong>",
+      "sectors": "Serving governmental agencies, private enterprises, public offices, and development sectors",
+      "services": "Software engineering, system integration, IT consultancy, and capacity-building programs"
+    },
+    "story": {
+      "eyebrow": "Our Story · “Pioneering the path to tomorrow”",
+      "title": "Bridging technology, academia, and industry.",
+      "p1": "Registered in Debre Birhan, Ethiopia in January 2024, gCODE Technologies specializes in software development, digital transformation, and innovation-driven consultancy—delivering practical software systems, skill-building programs, and process improvement frameworks for public, private, and development institutions.",
+      "p2": "Committed to bridging the digital divide and pioneering technology-driven solutions across the nation, our engineering and consultancy teams partner closely with institutions to turn complex operational mandates into dependable digital workflows."
+    },
+    "principles": {
+      "eyebrow": "Our Principles",
+      "title": "How we work and build",
+      "description": "Our engineering and service standards guide every institutional engagement from first discovery to ongoing support.",
+      "pillars": {
+        "engineering": {
+          "title": "Institutional Engineering",
+          "description": "We design software around real public-sector governance, long-term maintainability, and verifiable accountability."
+        },
+        "local-context": {
+          "title": "Built in Ethiopia, for Ethiopia",
+          "description": "Our teams work directly alongside local institutions to respect national regulations, languages, and calendar conventions."
+        },
+        "delivery": {
+          "title": "End-to-End Ownership",
+          "description": "From discovery and legacy record cleansing to deployment, our specialists take responsibility for every rollout milestone."
+        },
+        "partnership": {
+          "title": "Dedicated Local Support",
+          "description": "Hands-on onboarding, practical staff training, and responsive local engineering support long after go-live."
+        }
+      }
+    }
+  },
+  "pricing": {
+    "meta": {
+      "title": "Plans and Pricing",
+      "description": "Explore gCODE HRMS Core, Pro, and Enterprise Sovereign editions—and request a custom institutional quote."
+    },
+    "banner": {
+      "eyebrow": "Plans & Licensing",
+      "title": "Plans & Licensing Built for Every Institution",
+      "description": "Predictable licensing scaled to your active workforce, selected modules, and preferred hosting environment—cloud or on-premise sovereign."
+    },
+    "estimator": {
+      "bestFitBadge": "Best Fit",
+      "quotePrefix": "Custom Institutional Quote",
+      "hostingSovereign": "On-Premise or Sovereign Cloud",
+      "hostingHybrid": "On-Premise or Managed Cloud",
+      "hostingCloud": "Managed Cloud",
+      "planSuffix": "{{name}} Plan",
+      "recommenderEyebrow": "Plan Recommender",
+      "resetDefaults": "Reset defaults",
+      "recommenderTitle": "Match your workforce size, hosting & modules",
+      "headcountLabel": "Workforce Headcount",
+      "hostingLabel": "Hosting Environment",
+      "optionalModulesLabel": "Optional Modules",
+      "recommendedBadge": "Recommended: {{name}}",
+      "hostingSummaryOnPrem": "On-Premise Sovereign Deployment",
+      "hostingSummaryCloud": "High-Availability Managed Cloud",
+      "selectedModules_one": "{{count}} module selected",
+      "selectedModules_other": "{{count}} modules selected",
+      "requestCustomQuote": "Request Custom Quote",
+      "hostingTagOnPrem": "On-Premise",
+      "hostingTagCloud": "Managed Cloud",
+      "headcountBands": {
+        "under-500": "Under 500 Staff",
+        "500-2500": "500 – 2,500 Staff",
+        "2500-5000": "2,500 – 5,000 Staff",
+        "5000-plus": "5,000+ & Multi-Tier"
+      },
+      "hostingOptions": {
+        "cloud": "Managed Cloud",
+        "on-premise": "On-Premise Sovereign"
+      },
+      "addOns": {
+        "payroll": "Automated Payroll & Statutory Tax",
+        "biometrics": "Biometric Face & Gate Attendance",
+        "isolation": "Multi-Campus & Regional Isolation"
+      }
+    },
+    "tiers": {
+      "core": {
+        "name": "Core",
+        "scopeLabel": "Up to 500 Employees",
+        "tagline": "Foundational HR automation and employee records to move your institution forward.",
+        "includesHeader": "Plan Includes:",
+        "ctaLabel": "Request Quote",
+        "features": [
+          "Centralized staff dossiers & probation tracking",
+          "Multi-tier organizational & cost-center mapping",
+          "Employee self-service desks & approval chains",
+          "Official staff ID card printing studio",
+          "4 languages (EN / AM / OM / TI) & dual calendars",
+          "Built-in interactive user guides"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "scopeLabel": "500 – 5,000 Employees",
+        "tagline": "Complete workforce, recruitment, biometric attendance, and payroll suite.",
+        "includesHeader": "Everything in Core, plus:",
+        "ctaLabel": "Request Quote",
+        "features": [
+          "Public careers portal & merit hiring pipeline",
+          "Exam scoring, panel interviews & vetting flows",
+          "Automated payroll runs & back-pay proration",
+          "Accounting ledgers, vouchers & statutory reports",
+          "Criteria-based performance appraisals",
+          "Biometric terminal & face recognition attendance"
+        ]
+      },
+      "enterprise": {
+        "name": "Enterprise Sovereign",
+        "scopeLabel": "5,000+ & Multi-Tier",
+        "tagline": "Full-scale sovereign deployment for national ministries, universities, and regional networks.",
+        "includesHeader": "Everything in Pro, plus:",
+        "ctaLabel": "Request Quote",
+        "features": [
+          "Unlimited departments, campuses & regional units",
+          "On-premise data center or sovereign cloud hosting",
+          "Strict regional, zonal & campus data isolation",
+          "Custom finance & legacy data migration",
+          "Dedicated implementation team & 24/7 SLA"
+        ]
+      }
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact & Live Demo",
+      "description": "Contact gCODE Technologies to schedule a tailored gCODE HRMS demonstration for your institution."
+    },
+    "banner": {
+      "eyebrow": "Live Walkthrough",
+      "title": "Schedule a Tailored gCODE HRMS Demonstration",
+      "description": "Meet with gCODE Technologies specialists to see how gCODE HRMS streamlines workforce records, biometric attendance, approvals, and payroll for your institution."
+    },
+    "deskCard": {
+      "title": "gCODE Technologies Desk",
+      "slaBadge": "1 Business Day SLA"
+    },
+    "demoCovers": {
+      "title": "What Your Demo Covers",
+      "bullets": [
+        "Live tour of organizational structure & staff registry",
+        "Paperless leave, transfer & multi-level approval workflows",
+        "Biometric attendance sync, staff ID issuance & automated payroll",
+        "Cloud or on-premise deployment options & rollout timeline"
+      ]
+    },
+    "ctaSecondary": "Explore Plans & Pricing",
+    "form": {
+      "titleDemo": "Schedule Your HRMS Demo",
+      "titleQuote": "Request a Custom Quote",
+      "receivedDemo": "Demo Request Received",
+      "receivedQuote": "Quote Request Received",
+      "referenceLabel": "Reference ID:",
+      "receivedFollowUp": "A gCODE Technologies solutions specialist will reach out within one business day.",
+      "submitAnother": "Submit Another Request",
+      "selectedScope": "Selected Scope",
+      "honeypotLabel": "Company Website",
+      "fullNameLabel": "Full Name",
+      "fullNamePlaceholder": "e.g., Selamawit Tadesse",
+      "workEmailLabel": "Work Email",
+      "workEmailPlaceholder": "you@institution.gov.et",
+      "organizationLabel": "Institution / Organization",
+      "organizationPlaceholder": "e.g., Ministry of Finance",
+      "phoneLabel": "Phone Number (Optional)",
+      "phonePlaceholder": "+251 911 234 567",
+      "sectorLabel": "Sector Type",
+      "sectorOptions": {
+        "civil-service": "Civil Service / Ministry",
+        "university": "Public University",
+        "regional-bureau": "Regional / Zone Bureau",
+        "public-enterprise": "Public Enterprise",
+        "other": "Other Organization"
+      },
+      "scaleLabel": "Employee Scale",
+      "scaleOptions": {
+        "under-500": "Under 500",
+        "500-2500": "500 – 2,500",
+        "2500-5000": "2,500 – 5,000",
+        "5000-plus": "5,000+ Multi-Tier"
+      },
+      "deploymentLabel": "Deployment",
+      "deploymentOptions": {
+        "on-premise": "On-Premise Server",
+        "private-cloud": "Private Cloud",
+        "managed-saas": "Managed Cloud"
+      },
+      "focusAreasLabel": "Focus Areas (Optional)",
+      "quickModules": [
+        "Employee & Org",
+        "Recruitment Portal",
+        "Biometric Attendance",
+        "Payroll & Finance",
+        "Self-Service & Approvals",
+        "CR-80 ID Cards"
+      ],
+      "notesLabel": "Additional Notes (Optional)",
+      "notesPlaceholder": "Share your organization's priorities, branch count, or preferred rollout timeline...",
+      "submitting": "Submitting Request...",
+      "submitDemo": "Request a Demo",
+      "submitQuote": "Request Custom Quote",
+      "fallbackError": "Unable to submit your request right now. Please review your details and try again.",
+      "networkError": "Network error while submitting your request. Please check your connection and try again.",
+      "validation": {
+        "fullNameMin": "Please enter your full name (at least 2 characters).",
+        "workEmailInvalid": "Please enter a valid institutional or work email address.",
+        "phoneMax": "Phone number must be 30 characters or fewer.",
+        "phoneInvalid": "Please enter a valid phone number.",
+        "organizationMin": "Please enter your ministry, university, or organization name.",
+        "notesMax": "Notes must be 1,000 characters or fewer."
+      }
+    }
+  },
+  "security": {
+    "meta": {
+      "title": "Security & Data Sovereignty",
+      "description": "Explore how gCODE HRMS protects civil service and enterprise workforce data through on-premise sovereignty, jurisdictional isolation, RBAC, and complete audit logging."
+    },
+    "banner": {
+      "eyebrow": "Security & Sovereignty",
+      "title": "Engineered for Institutional Trust & Data Ownership",
+      "description": "Built from the ground up for civil service commissions, ministries, universities, and multi-branch institutions that require strict governance and full data sovereignty."
+    },
+    "header": {
+      "eyebrow": "Core Architecture",
+      "title": "Governance Built Into Every Layer",
+      "description": "Four controls that keep workforce data scoped, traceable, and under your institution's ownership."
+    },
+    "controls": [
+      {
+        "title": "On-Premise & Sovereign Cloud Control",
+        "description": "Deploy gCODE HRMS inside your own institutional data center or sovereign cloud environment so staff dossiers, biometric templates, and payroll ledgers never leave your jurisdiction."
+      },
+      {
+        "title": "Multi-Tier Jurisdictional Isolation",
+        "description": "Enforce strict organizational scoping across Region, Zone, District, Campus, and Department boundaries so regional officers manage only authorized records."
+      },
+      {
+        "title": "Role-Based Access & Approval Gates",
+        "description": "Granular permissions separate HR administration, line supervision, finance verification, and executive oversight across every workflow."
+      },
+      {
+        "title": "Immutable Audit Traceability",
+        "description": "Every dossier update, leave approval, disciplinary ruling, and payroll adjustment logs the acting user, timestamp, and reason for inspection readiness."
+      }
+    ],
+    "readiness": {
+      "eyebrow": "IT & Audit Readiness",
+      "title": "Prepared for Public-Sector Security Reviews",
+      "description": "Our engineering team works alongside your internal IT and audit officers to validate network architecture, access policies, and backup plans prior to go-live.",
+      "guarantees": [
+        "Encrypted transport (TLS) and strict session/header hardening across web portals",
+        "Automated backup scheduling and verified institutional recovery procedures",
+        "Structured data export and zero vendor lock-in for employee & payroll archives",
+        "Dedicated security calibration for biometric attendance hardware and local networks"
+      ]
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy Policy",
+      "description": "How gCODE Technologies collects, uses, and protects institutional inquiry information on the gCODE HRMS website."
+    },
+    "banner": {
+      "eyebrow": "Trust & Legal",
+      "title": "Privacy Policy",
+      "description": "Clear commitments on how gCODE Technologies handles website inquiries and respects institutional data sovereignty."
+    },
+    "lastUpdated": "Last Updated: December 2026 · {{company}}",
+    "sections": [
+      {
+        "heading": "1. Information We Collect on This Website",
+        "paragraphs": [
+          "When you request a live demonstration, institutional quote, or technical walkthrough through our forms, we collect the contact and organizational details you choose to provide—such as your name, work email address, phone number, institution name, workforce scale, and deployment preference.",
+          "We do not sell, rent, or trade institutional contact information to third parties."
+        ]
+      },
+      {
+        "heading": "2. How Inquiry Data Is Used",
+        "paragraphs": [
+          "Information submitted via our contact and demo forms is used solely by gCODE Technologies solutions specialists to prepare a tailored product demonstration, scope implementation requirements, and communicate with your institution."
+        ]
+      },
+      {
+        "heading": "3. Institutional HRMS Platform Data Ownership",
+        "paragraphs": [
+          "When an organization deploys gCODE HRMS in production—whether on-premise or in managed cloud—all personnel dossiers, biometric attendance records, leave histories, and payroll ledgers remain under the exclusive ownership and governance of the client institution."
+        ]
+      },
+      {
+        "heading": "4. Retention & Contact",
+        "paragraphs": [
+          "To request updates, corrections, or removal of inquiry records submitted through this website, contact our team at {{email}} or {{salesEmail}}."
+        ]
+      }
+    ],
+    "footerLink": "Review our <security>Security & Data Sovereignty Architecture</security> or <terms>Terms of Service</terms>."
+  },
+  "terms": {
+    "meta": {
+      "title": "Terms of Service",
+      "description": "Website terms of use and institutional licensing overview for gCODE HRMS by gCODE Technologies."
+    },
+    "banner": {
+      "eyebrow": "Trust & Legal",
+      "title": "Terms of Service",
+      "description": "Terms governing the use of the gCODE HRMS product website and institutional evaluation services."
+    },
+    "lastUpdated": "Last Updated: December 2026 · {{company}}",
+    "sections": [
+      {
+        "heading": "1. Website Scope & Purpose",
+        "paragraphs": [
+          "This website provides product information, architectural overviews, pricing bands, and demonstration scheduling for gCODE HRMS, engineered by gCODE Technologies.",
+          "Information presented on this website is intended for institutional evaluation and does not replace a signed software licensing or service level agreement."
+        ]
+      },
+      {
+        "heading": "2. Institutional Licensing & Deployments",
+        "paragraphs": [
+          "Production deployments of gCODE HRMS—including Core, Pro, and Enterprise Sovereign editions—are governed by separate written master service, licensing, and support agreements executed between gCODE Technologies and each client institution."
+        ]
+      },
+      {
+        "heading": "3. Intellectual Property",
+        "paragraphs": [
+          "All gCODE HRMS trademarks, software architecture descriptions, editorial articles, and visual materials published on this site remain the intellectual property of gCODE Technologies unless otherwise attributed."
+        ]
+      },
+      {
+        "heading": "4. Contact Information",
+        "paragraphs": [
+          "Questions regarding these terms or institutional procurement agreements may be directed to {{salesEmail}} or {{email}}."
+        ]
+      }
+    ],
+    "footerLink": "See also our <privacy>Privacy Policy</privacy> and <security>Security Architecture</security>."
+  }
+}

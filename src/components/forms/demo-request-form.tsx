@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2Icon, Loader2Icon, SendIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { EASE_ORGANIC } from "@/components/shared/motion";
@@ -11,20 +11,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, SelectField, Textarea } from "@/components/ui/input";
+import { useT } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 import {
+  createDemoRequestSchema,
   type DemoRequestInput,
-  demoRequestSchema,
 } from "@/lib/validations/demo-request";
-
-const QUICK_MODULES = [
-  "Employee & Org",
-  "Recruitment Portal",
-  "Biometric Attendance",
-  "Payroll & Finance",
-  "Self-Service & Approvals",
-  "CR-80 ID Cards",
-] as const;
 
 const EMPTY_INTERESTS: string[] = [];
 
@@ -39,6 +31,7 @@ export function DemoRequestForm({
   compact = false,
   mode = "demo",
 }: DemoRequestFormProps) {
+  const { t } = useT("pages");
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const [pickedModules, setPickedModules] =
@@ -47,13 +40,30 @@ export function DemoRequestForm({
   const interestsKey = initialInterests.join("\0");
   const isQuoteMode = mode === "quote";
 
+  const quickModules = t("contact.form.quickModules", {
+    returnObjects: true,
+  }) as string[];
+
+  const localizedSchema = useMemo(
+    () =>
+      createDemoRequestSchema({
+        fullNameMin: t("contact.form.validation.fullNameMin"),
+        workEmailInvalid: t("contact.form.validation.workEmailInvalid"),
+        phoneMax: t("contact.form.validation.phoneMax"),
+        phoneInvalid: t("contact.form.validation.phoneInvalid"),
+        organizationMin: t("contact.form.validation.organizationMin"),
+        notesMax: t("contact.form.validation.notesMax"),
+      }),
+    [t],
+  );
+
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<DemoRequestInput>({
-    resolver: zodResolver(demoRequestSchema),
+    resolver: zodResolver(localizedSchema),
     defaultValues: {
       phone: "",
       sectorType: "civil-service",
@@ -90,8 +100,7 @@ export function DemoRequestForm({
       });
 
       if (!res.ok) {
-        let message =
-          "Unable to submit your request right now. Please review your details and try again.";
+        let message = t("contact.form.fallbackError");
         try {
           const errPayload = (await res.json()) as {
             error?: string;
@@ -117,9 +126,7 @@ export function DemoRequestForm({
       reset();
       setPickedModules(initialInterests);
     } catch {
-      setServerError(
-        "Network error while submitting your request. Please check your connection and try again.",
-      );
+      setServerError(t("contact.form.networkError"));
     }
   }
 
@@ -140,23 +147,22 @@ export function DemoRequestForm({
               </div>
               <h2 className="text-2xl font-bold text-foreground">
                 {isQuoteMode
-                  ? "Quote Request Received"
-                  : "Demo Request Received"}
+                  ? t("contact.form.receivedQuote")
+                  : t("contact.form.receivedDemo")}
               </h2>
               <p className="text-sm text-muted-foreground">
-                Reference ID:{" "}
+                {t("contact.form.referenceLabel")}{" "}
                 <span className="font-mono font-semibold text-foreground">
                   {submittedRef}
                 </span>
-                . A gCODE Technologies solutions specialist will reach out
-                within one business day.
+                . {t("contact.form.receivedFollowUp")}
               </p>
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setSubmittedRef(null)}
               >
-                Submit Another Request
+                {t("contact.form.submitAnother")}
               </Button>
             </CardContent>
           </Card>
@@ -174,8 +180,8 @@ export function DemoRequestForm({
               <CardHeader>
                 <CardTitle>
                   {isQuoteMode
-                    ? "Request a Custom Quote"
-                    : "Schedule Your HRMS Demo"}
+                    ? t("contact.form.titleQuote")
+                    : t("contact.form.titleDemo")}
                 </CardTitle>
               </CardHeader>
             ) : null}
@@ -186,7 +192,9 @@ export function DemoRequestForm({
                 noValidate
               >
                 <div aria-hidden="true" className="hidden">
-                  <label htmlFor="companyWebsite">Company Website</label>
+                  <label htmlFor="companyWebsite">
+                    {t("contact.form.honeypotLabel")}
+                  </label>
                   <input
                     id="companyWebsite"
                     type="text"
@@ -198,7 +206,7 @@ export function DemoRequestForm({
                 {compact && pickedModules.length > 0 ? (
                   <div className="space-y-1.5 rounded-lg border border-border bg-surface-container-low p-3">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Selected Scope
+                      {t("contact.form.selectedScope")}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {pickedModules.map((item) => (
@@ -216,7 +224,7 @@ export function DemoRequestForm({
                       htmlFor="fullName"
                       className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                     >
-                      <span>Full Name</span>
+                      <span>{t("contact.form.fullNameLabel")}</span>
                       <span aria-hidden="true" className="text-destructive">
                         *
                       </span>
@@ -226,7 +234,7 @@ export function DemoRequestForm({
                       required
                       aria-required="true"
                       autoComplete="name"
-                      placeholder="e.g., Selamawit Tadesse"
+                      placeholder={t("contact.form.fullNamePlaceholder")}
                       aria-invalid={Boolean(errors.fullName)}
                       {...register("fullName")}
                     />
@@ -242,7 +250,7 @@ export function DemoRequestForm({
                       htmlFor="workEmail"
                       className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                     >
-                      <span>Work Email</span>
+                      <span>{t("contact.form.workEmailLabel")}</span>
                       <span aria-hidden="true" className="text-destructive">
                         *
                       </span>
@@ -254,7 +262,7 @@ export function DemoRequestForm({
                       required
                       aria-required="true"
                       autoComplete="email"
-                      placeholder="you@institution.gov.et"
+                      placeholder={t("contact.form.workEmailPlaceholder")}
                       aria-invalid={Boolean(errors.workEmail)}
                       {...register("workEmail")}
                     />
@@ -272,7 +280,7 @@ export function DemoRequestForm({
                       htmlFor="organizationName"
                       className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                     >
-                      <span>Institution / Organization</span>
+                      <span>{t("contact.form.organizationLabel")}</span>
                       <span aria-hidden="true" className="text-destructive">
                         *
                       </span>
@@ -282,7 +290,7 @@ export function DemoRequestForm({
                       required
                       aria-required="true"
                       autoComplete="organization"
-                      placeholder="e.g., Ministry of Finance"
+                      placeholder={t("contact.form.organizationPlaceholder")}
                       aria-invalid={Boolean(errors.organizationName)}
                       {...register("organizationName")}
                     />
@@ -298,14 +306,14 @@ export function DemoRequestForm({
                       htmlFor="phone"
                       className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                     >
-                      Phone Number (Optional)
+                      {t("contact.form.phoneLabel")}
                     </label>
                     <Input
                       id="phone"
                       type="tel"
                       inputMode="tel"
                       autoComplete="tel"
-                      placeholder="+251 911 234 567"
+                      placeholder={t("contact.form.phonePlaceholder")}
                       aria-invalid={Boolean(errors.phone)}
                       {...register("phone")}
                     />
@@ -328,20 +336,24 @@ export function DemoRequestForm({
                       htmlFor="sectorType"
                       className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                     >
-                      Sector Type
+                      {t("contact.form.sectorLabel")}
                     </label>
                     <SelectField id="sectorType" {...register("sectorType")}>
                       <option value="civil-service">
-                        Civil Service / Ministry
+                        {t("contact.form.sectorOptions.civil-service")}
                       </option>
-                      <option value="university">Public University</option>
+                      <option value="university">
+                        {t("contact.form.sectorOptions.university")}
+                      </option>
                       <option value="regional-bureau">
-                        Regional / Zone Bureau
+                        {t("contact.form.sectorOptions.regional-bureau")}
                       </option>
                       <option value="public-enterprise">
-                        Public Enterprise
+                        {t("contact.form.sectorOptions.public-enterprise")}
                       </option>
-                      <option value="other">Other Organization</option>
+                      <option value="other">
+                        {t("contact.form.sectorOptions.other")}
+                      </option>
                     </SelectField>
                   </div>
 
@@ -350,16 +362,24 @@ export function DemoRequestForm({
                       htmlFor="employeeScale"
                       className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                     >
-                      Employee Scale
+                      {t("contact.form.scaleLabel")}
                     </label>
                     <SelectField
                       id="employeeScale"
                       {...register("employeeScale")}
                     >
-                      <option value="under-500">Under 500</option>
-                      <option value="500-2500">500 – 2,500</option>
-                      <option value="2500-5000">2,500 – 5,000</option>
-                      <option value="5000-plus">5,000+ Multi-Tier</option>
+                      <option value="under-500">
+                        {t("contact.form.scaleOptions.under-500")}
+                      </option>
+                      <option value="500-2500">
+                        {t("contact.form.scaleOptions.500-2500")}
+                      </option>
+                      <option value="2500-5000">
+                        {t("contact.form.scaleOptions.2500-5000")}
+                      </option>
+                      <option value="5000-plus">
+                        {t("contact.form.scaleOptions.5000-plus")}
+                      </option>
                     </SelectField>
                   </div>
 
@@ -370,15 +390,21 @@ export function DemoRequestForm({
                       htmlFor="deploymentPreference"
                       className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                     >
-                      Deployment
+                      {t("contact.form.deploymentLabel")}
                     </label>
                     <SelectField
                       id="deploymentPreference"
                       {...register("deploymentPreference")}
                     >
-                      <option value="on-premise">On-Premise Server</option>
-                      <option value="private-cloud">Private Cloud</option>
-                      <option value="managed-saas">Managed Cloud</option>
+                      <option value="on-premise">
+                        {t("contact.form.deploymentOptions.on-premise")}
+                      </option>
+                      <option value="private-cloud">
+                        {t("contact.form.deploymentOptions.private-cloud")}
+                      </option>
+                      <option value="managed-saas">
+                        {t("contact.form.deploymentOptions.managed-saas")}
+                      </option>
                     </SelectField>
                   </div>
                 </div>
@@ -386,30 +412,32 @@ export function DemoRequestForm({
                 {!compact ? (
                   <div className="space-y-2">
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Focus Areas (Optional)
+                      {t("contact.form.focusAreasLabel")}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
-                      {QUICK_MODULES.map((mod) => {
-                        const active = pickedModules.includes(mod);
-                        return (
-                          <motion.button
-                            key={mod}
-                            type="button"
-                            whileTap={{ scale: 0.98 }}
-                            aria-pressed={active}
-                            onClick={() => toggleQuickModule(mod)}
-                            className={cn(
-                              "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
-                              active
-                                ? "border-[#030359] border-b-2 border-b-[#f27c22] bg-[#030359]/[0.08] font-semibold text-[#030359] dark:border-[#f27c22] dark:bg-[#f27c22]/20 dark:text-white"
-                                : "border-border bg-surface-container-low text-muted-foreground hover:border-primary/40 hover:text-foreground",
-                            )}
-                          >
-                            {active ? "✓ " : "+ "}
-                            {mod}
-                          </motion.button>
-                        );
-                      })}
+                      {(Array.isArray(quickModules) ? quickModules : []).map(
+                        (mod) => {
+                          const active = pickedModules.includes(mod);
+                          return (
+                            <motion.button
+                              key={mod}
+                              type="button"
+                              whileTap={{ scale: 0.98 }}
+                              aria-pressed={active}
+                              onClick={() => toggleQuickModule(mod)}
+                              className={cn(
+                                "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
+                                active
+                                  ? "border-[#030359] border-b-2 border-b-[#f27c22] bg-[#030359]/[0.08] font-semibold text-[#030359] dark:border-[#f27c22] dark:bg-[#f27c22]/20 dark:text-white"
+                                  : "border-border bg-surface-container-low text-muted-foreground hover:border-primary/40 hover:text-foreground",
+                              )}
+                            >
+                              {active ? "✓ " : "+ "}
+                              {mod}
+                            </motion.button>
+                          );
+                        },
+                      )}
                     </div>
                   </div>
                 ) : null}
@@ -419,11 +447,11 @@ export function DemoRequestForm({
                     htmlFor="notes"
                     className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                   >
-                    Additional Notes (Optional)
+                    {t("contact.form.notesLabel")}
                   </label>
                   <Textarea
                     id="notes"
-                    placeholder="Share your organization's priorities, branch count, or preferred rollout timeline..."
+                    placeholder={t("contact.form.notesPlaceholder")}
                     aria-invalid={Boolean(errors.notes)}
                     {...register("notes")}
                   />
@@ -452,12 +480,14 @@ export function DemoRequestForm({
                   {isSubmitting ? (
                     <>
                       <Loader2Icon className="size-4 animate-spin" />
-                      Submitting Request...
+                      {t("contact.form.submitting")}
                     </>
                   ) : (
                     <>
                       <SendIcon className="size-4" />
-                      {isQuoteMode ? "Request Custom Quote" : "Request a Demo"}
+                      {isQuoteMode
+                        ? t("contact.form.submitQuote")
+                        : t("contact.form.submitDemo")}
                     </>
                   )}
                 </Button>

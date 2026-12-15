@@ -61,13 +61,14 @@
   --color-outline-variant: var(--outline-variant);
 
   /*
-   * Roboto (Material 3 typeface, self-hosted via next/font in app/layout.tsx)
-   * with explicit Ethiopic fallbacks for bilingual HRMS deployments.
+   * Roboto (Material 3 typeface, self-hosted via next/font in app/[lng]/layout.tsx)
+   * paired with Noto Sans Ethiopic for crisp Ge'ez rendering (Amharic & Tigrigna).
    */
   --font-sans:
-    var(--font-roboto), Roboto, ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", "Helvetica Neue", Arial, "Noto Sans Ethiopic", "Abyssinica SIL",
-    "Nyala", "Ebrima", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    var(--font-roboto), var(--font-ethiopic), Roboto, ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans Ethiopic",
+    "Abyssinica SIL", "Nyala", "Ebrima", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji";
 
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;

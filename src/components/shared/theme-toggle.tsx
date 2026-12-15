@@ -5,10 +5,11 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-
+import { useT } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 
 export function ThemeToggle({ inverted = false }: { inverted?: boolean }) {
+  const { t } = useT("common");
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -23,7 +24,7 @@ export function ThemeToggle({ inverted = false }: { inverted?: boolean }) {
       type="button"
       variant="outline"
       size="icon"
-      aria-label="Toggle color theme"
+      aria-label={t("a11y.toggleTheme")}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
         "rounded-[6px] size-9 transition-colors duration-200",

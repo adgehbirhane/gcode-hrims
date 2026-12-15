@@ -1,6 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
+"use client";
 
+import Image from "next/image";
+
+import { LocalizedLink } from "@/components/shared/localized-link";
+import { useT } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 
 interface BrandMarkProps {
@@ -14,8 +17,10 @@ export function BrandMark({
   showTagline = false,
   inverted = false,
 }: BrandMarkProps) {
+  const { t } = useT("common");
+
   return (
-    <Link
+    <LocalizedLink
       href="/"
       className={cn(
         "inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap group",
@@ -26,7 +31,7 @@ export function BrandMark({
         {/* Both logos stay mounted so the swap can cross-fade */}
         <Image
           src="/logo.png"
-          alt="gCODE HRMS"
+          alt={t("site.brandName")}
           width={136}
           height={68}
           className={cn(
@@ -57,10 +62,7 @@ export function BrandMark({
               inverted ? "text-white" : "text-foreground",
             )}
           >
-            gCODE{" "}
-            <span className={inverted ? "text-[#f27c22]" : "text-[#f27c22]"}>
-              HRMS
-            </span>
+            gCODE <span className="text-[#f27c22]">HRMS</span>
           </span>
           <span
             className={cn(
@@ -68,10 +70,10 @@ export function BrandMark({
               inverted ? "text-white/75" : "text-muted-foreground",
             )}
           >
-            Human Resource Information Management System
+            {t("site.subtitle")}
           </span>
         </div>
       ) : null}
-    </Link>
+    </LocalizedLink>
   );
 }

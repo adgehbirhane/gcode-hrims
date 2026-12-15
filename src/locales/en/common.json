@@ -1,0 +1,99 @@
+{
+  "site": {
+    "brandName": "gCODE HRMS",
+    "companyName": "gCODE Technologies",
+    "tagline": "Less Paperwork. More Efficiency. Better Governance.",
+    "description": "From headquarters to branch, campus, and department—gCODE HRMS unifies recruitment, biometric & face-recognition attendance, employee request desks, finance, and payroll across multi-tier institutions.",
+    "location": "Addis Ababa & Debre Birhan, Ethiopia",
+    "subtitle": "Human Resource Information Management System",
+    "keywords": [
+      "gCODE HRMS",
+      "gCODE Technologies",
+      "Civil Service HRM",
+      "Enterprise HRMS Ethiopia",
+      "Biometric Attendance Payroll",
+      "Dual Calendar HR System",
+      "Multilayer HR Management"
+    ]
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "mainNav": "Main Navigation",
+    "mobileNav": "Mobile Navigation",
+    "openMenu": "Open navigation menu",
+    "mobileMenuDescription": "Site navigation menu for gCODE HRMS.",
+    "toggleTheme": "Toggle color theme",
+    "backToTopLabel": "Back to top ({{percent}}% scrolled)",
+    "backToTopTitle": "Back to top · {{percent}}%",
+    "languageSwitcher": "Change language",
+    "currentLanguage": "Current language: {{language}}"
+  },
+  "nav": {
+    "home": "Home",
+    "company": "Company",
+    "aboutUs": "About Us",
+    "aboutDescription": "Learn about gCODE Technologies and our institutional HRMS mission.",
+    "contactUs": "Contact Us",
+    "contactDescription": "Schedule a live demonstration or speak directly with our specialists.",
+    "pricing": "Pricing",
+    "blogs": "Blogs",
+    "requestDemo": "Request a Demo"
+  },
+  "footer": {
+    "description": "Institutional HR, biometric attendance, staff self-service, and statutory payroll built to streamline multi-branch operations.",
+    "platformTitle": "Platform",
+    "companyTitle": "Company",
+    "contactTitle": "Contact Us",
+    "links": {
+      "lifecycle": "Employee Lifecycle",
+      "capabilities": "Platform Capabilities",
+      "methodology": "Onboarding Path",
+      "pricing": "Pricing Plans",
+      "blogs": "Blog & Insights",
+      "security": "Security & Sovereignty",
+      "about": "About Us",
+      "principles": "Our Principles",
+      "faq": "Frequently Asked Questions",
+      "contact": "Contact Us",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
+    },
+    "connect": {
+      "email": "Email gCODE Technologies",
+      "whatsapp": "Message gCODE Technologies on WhatsApp",
+      "telegram": "Join gCODE Technologies on Telegram",
+      "linkedin": "Follow gCODE Technologies on LinkedIn"
+    },
+    "copyright": "© {{year}} <company>{{company}}</company>. All rights reserved."
+  },
+  "ctaBanner": {
+    "title": "Ready to modernize your institution's HR & payroll?",
+    "description": "Schedule a live walkthrough with gCODE Technologies to see your organizational hierarchy, biometric attendance, request desks, and payroll in action.",
+    "primaryCta": "Request a Demo",
+    "secondaryCta": "Contact Sales Team"
+  },
+  "demoModal": {
+    "badge": "gCODE HRMS · Guided Walkthrough",
+    "title": "Request an Institutional Demo",
+    "description": "See how gCODE Technologies HRMS brings employee records, biometric attendance, approvals, and payroll together in one unified system."
+  },
+  "language": {
+    "label": "Language",
+    "select": "Select Language"
+  },
+  "notFound": {
+    "metaTitle": "Page Not Found",
+    "eyebrow": "Error 404",
+    "title": "Page Not Found",
+    "description": "The requested gCODE HRMS page does not exist or may have moved. Explore our platform overview, pricing plans, or schedule a live demo.",
+    "returnHome": "Return Home",
+    "requestDemo": "Request a Demo"
+  },
+  "error": {
+    "eyebrow": "Unexpected Error",
+    "title": "Something went wrong while loading this view",
+    "description": "Please try reloading the page or return to the homepage to continue exploring gCODE HRMS.",
+    "tryAgain": "Try Again",
+    "returnHome": "Return to Homepage"
+  }
+}

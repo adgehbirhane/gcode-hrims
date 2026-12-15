@@ -8,6 +8,7 @@ import { EASE_ORGANIC, Reveal } from "@/components/shared/motion";
 import { SectionCurve } from "@/components/shared/section-curve";
 import { Button } from "@/components/ui/button";
 import { TRUSTED_CUSTOMERS } from "@/data/site";
+import { useT } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 
 const AUTO_ADVANCE_MS = 5500;
@@ -18,6 +19,7 @@ function formatSlideNumber(index: number): string {
 }
 
 export function CustomersMarqueeSection() {
+  const { t } = useT("home");
   const shouldReduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -40,11 +42,14 @@ export function CustomersMarqueeSection() {
   }, [isPaused, shouldReduceMotion]);
 
   const activeCustomer = TRUSTED_CUSTOMERS[activeIndex];
+  const activeName = t(`testimonials.items.${activeCustomer.id}.name`);
+  const activeLogoAlt = t(`testimonials.items.${activeCustomer.id}.logoAlt`);
+  const activeQuote = t(`testimonials.items.${activeCustomer.id}.quote`);
 
   return (
     <section
       id="testimonials"
-      aria-label="Client Testimonials"
+      aria-label={t("testimonials.ariaLabel")}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
@@ -89,14 +94,14 @@ export function CustomersMarqueeSection() {
           {/* Centered Header */}
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-white sm:text-[2.6rem] sm:leading-[1.12]">
-              Client Testimonials
+              {t("testimonials.title")}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-white/75">
-              Reviews from Our Customers
+              {t("testimonials.subtitle")}
             </p>
           </div>
 
-          {/* 3-Zone Carousel matching ienetworksolutions.com: Left Vertical Rail | Center Logo | Right Copy */}
+          {/* 3-Zone Carousel: Left Vertical Rail | Center Logo | Right Copy */}
           <div
             onTouchStart={(e) => {
               touchStartXRef.current = e.touches[0]?.clientX ?? null;
@@ -115,19 +120,22 @@ export function CustomersMarqueeSection() {
             {/* Left Vertical Numbered Pagination on Desktop / Centered Horizontal Row on Mobile */}
             <div
               role="tablist"
-              aria-label="Select client organization"
+              aria-label={t("testimonials.selectLabel")}
               className="order-2 mt-7 flex items-center justify-center gap-6 sm:gap-8 lg:absolute lg:top-1/2 lg:left-0 lg:z-10 lg:mt-0 lg:-translate-y-1/2 lg:flex-col lg:items-start lg:gap-[32px]"
             >
               {TRUSTED_CUSTOMERS.map((customer, idx) => {
                 const isActive = idx === activeIndex;
                 const numLabel = `${formatSlideNumber(idx)}.`;
+                const customerName = t(
+                  `testimonials.items.${customer.id}.name`,
+                );
                 return (
                   <button
                     key={customer.id}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    aria-label={`${numLabel} ${customer.name}`}
+                    aria-label={`${numLabel} ${customerName}`}
                     onClick={() => selectIndex(idx)}
                     className={cn(
                       "border-b pb-1.5 font-sans font-bold leading-none transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f27c22] lg:origin-left",
@@ -159,12 +167,14 @@ export function CustomersMarqueeSection() {
                       href={activeCustomer.websiteUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Visit ${activeCustomer.name} website`}
+                      aria-label={t("testimonials.visitWebsiteLabel", {
+                        name: activeName,
+                      })}
                       className="relative block h-28 w-52 transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f27c22] sm:h-36 sm:w-64 lg:h-40 lg:w-72"
                     >
                       <Image
                         src={activeCustomer.logoSrc}
-                        alt={activeCustomer.logoAlt}
+                        alt={activeLogoAlt}
                         fill
                         sizes="(max-width: 640px) 208px, (max-width: 1024px) 256px, 288px"
                         className="object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.35)]"
@@ -181,7 +191,7 @@ export function CustomersMarqueeSection() {
                         rel="noopener noreferrer"
                         className="group inline-block transition-colors duration-300 hover:text-[#fdba74] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f27c22]"
                       >
-                        <span>{activeCustomer.name}</span>
+                        <span>{activeName}</span>
                         <span
                           aria-hidden="true"
                           className="mt-1 block h-[2px] w-0 bg-[#f27c22] transition-all duration-300 group-hover:w-full"
@@ -190,7 +200,7 @@ export function CustomersMarqueeSection() {
                     </h3>
 
                     <p className="mt-3 text-sm font-light leading-[1.8] text-blue-100/90 sm:text-[15px] sm:leading-[1.87]">
-                      “{activeCustomer.quote}”
+                      “{activeQuote}”
                     </p>
                   </div>
                 </motion.div>
@@ -203,7 +213,7 @@ export function CustomersMarqueeSection() {
                 type="button"
                 variant="outline"
                 size="icon"
-                aria-label="Previous testimonial"
+                aria-label={t("testimonials.prevLabel")}
                 onClick={() => selectIndex(activeIndex - 1)}
                 className="border-white/30 bg-white/10 text-white hover:border-white/50 hover:bg-white/20 hover:text-white"
               >
@@ -213,7 +223,7 @@ export function CustomersMarqueeSection() {
                 type="button"
                 variant="outline"
                 size="icon"
-                aria-label="Next testimonial"
+                aria-label={t("testimonials.nextLabel")}
                 onClick={() => selectIndex(activeIndex + 1)}
                 className="border-white/30 bg-white/10 text-white hover:border-white/50 hover:bg-white/20 hover:text-white"
               >

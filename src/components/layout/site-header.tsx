@@ -7,23 +7,42 @@ import {
   CalendarCheckIcon,
   ChevronDownIcon,
 } from "lucide-react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { BrandMark } from "@/components/shared/brand-mark";
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
+import { LanguageSwitcher } from "@/components/shared/language-switcher";
+import { LocalizedLink } from "@/components/shared/localized-link";
 import { EASE_ORGANIC } from "@/components/shared/motion";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/ui/button";
 
 import { TOP_NAV_ITEMS } from "@/data/site";
+import { useT } from "@/i18n/client";
+import { isActiveLocalizedPath } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
 import { MobileNav } from "./mobile-nav";
 
+const NAV_LABEL_KEYS: Record<string, string> = {
+  home: "nav.home",
+  company: "nav.company",
+  pricing: "nav.pricing",
+  blogs: "nav.blogs",
+};
+
+const SUBNAV_KEYS: Record<string, { labelKey: string; descKey: string }> = {
+  "/about": { labelKey: "nav.aboutUs", descKey: "nav.aboutDescription" },
+  "/contact": {
+    labelKey: "nav.contactUs",
+    descKey: "nav.contactDescription",
+  },
+};
+
 export function SiteHeader() {
-  const pathname = usePathname() ?? "";
+  const { t } = useT("common");
+  const pathname = usePathname() ?? "/";
   const { openDemoModal } = useDemoModal();
   const [isScrolled, setIsScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -130,17 +149,18 @@ export function SiteHeader() {
         {/* Center: Clean Inline Navigation */}
         <nav
           ref={navRef}
-          aria-label="Main Navigation"
+          aria-label={t("a11y.mainNav")}
           className="relative z-20 hidden items-center gap-1 lg:flex"
         >
           {TOP_NAV_ITEMS.map((item) => {
+            const navLabel = NAV_LABEL_KEYS[item.id]
+              ? t(NAV_LABEL_KEYS[item.id])
+              : item.label;
+
             if (item.href && !item.columns) {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+              const isActive = isActiveLocalizedPath(pathname, item.href);
               return (
-                <Link
+                <LocalizedLink
                   key={item.id}
                   href={item.href}
                   onMouseEnter={() => handleMenuHover(null)}
@@ -174,15 +194,15 @@ export function SiteHeader() {
                       />
                     </>
                   ) : null}
-                  <span className="relative z-10">{item.label}</span>
-                </Link>
+                  <span className="relative z-10">{navLabel}</span>
+                </LocalizedLink>
               );
             }
 
             const isOpen = openMenuId === item.id;
             const isGroupActive =
               item.columns?.[0]?.items.some((sub) =>
-                pathname.startsWith(sub.href),
+                isActiveLocalizedPath(pathname, sub.href),
               ) ?? false;
 
             return (
@@ -227,7 +247,7 @@ export function SiteHeader() {
                       />
                     </>
                   ) : null}
-                  <span className="relative z-10">{item.label}</span>
+                  <span className="relative z-10">{navLabel}</span>
                   <ChevronDownIcon
                     className={cn(
                       "relative z-10 size-3.5 shrink-0 transition-transform duration-300",
@@ -257,10 +277,21 @@ export function SiteHeader() {
                               link.href === "/contact"
                                 ? CalendarCheckIcon
                                 : Building2Icon;
-                            const isSubActive = pathname.startsWith(link.href);
+                            const isSubActive = isActiveLocalizedPath(
+                              pathname,
+                              link.href,
+                            );
+                            const subKeys = SUBNAV_KEYS[link.href];
+                            const linkLabel = subKeys
+                              ? t(subKeys.labelKey)
+                              : link.label;
+                            const linkDescription = subKeys
+                              ? t(subKeys.descKey)
+                              : link.description;
+
                             return (
-                              <li key={link.label}>
-                                <Link
+                              <li key={link.href}>
+                                <LocalizedLink
                                   href={link.href}
                                   onClick={() => setOpenMenuId(null)}
                                   className={cn(
@@ -276,17 +307,17 @@ export function SiteHeader() {
                                     </span>
                                     <div>
                                       <span className="block text-sm font-semibold text-foreground group-hover:text-[#030359] dark:group-hover:text-[#f27c22]">
-                                        {link.label}
+                                        {linkLabel}
                                       </span>
-                                      {link.description ? (
+                                      {linkDescription ? (
                                         <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
-                                          {link.description}
+                                          {linkDescription}
                                         </span>
                                       ) : null}
                                     </div>
                                   </div>
                                   <ArrowRightIcon className="mt-1 size-3.5 shrink-0 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-[#f27c22] group-hover:opacity-100" />
-                                </Link>
+                                </LocalizedLink>
                               </li>
                             );
                           })}
@@ -300,7 +331,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Right: Primary Demo CTA + Theme Toggle (+ mobile menu trigger) */}
+        {/* Right: Primary Demo CTA + Language Switcher + Theme Toggle (+ mobile menu trigger) */}
         <div className="relative z-20 flex shrink-0 items-center gap-2">
           <Button
             type="button"
@@ -308,9 +339,10 @@ export function SiteHeader() {
             onClick={() => openDemoModal()}
             className="hidden font-semibold lg:inline-flex"
           >
-            <span>Request a Demo</span>
+            <span>{t("nav.requestDemo")}</span>
             <ArrowRightIcon aria-hidden="true" className="size-3.5" />
           </Button>
+          <LanguageSwitcher inverted={onHero} />
           <ThemeToggle inverted={onHero} />
           <MobileNav inverted={onHero} />
         </div>

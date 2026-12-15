@@ -9,9 +9,9 @@ import {
   XIcon,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 
+import { LocalizedLink } from "@/components/shared/localized-link";
 import { EASE_ORGANIC, Reveal } from "@/components/shared/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,9 +19,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
 import { BLOG_CATEGORIES, BLOG_POSTS } from "@/data/blogs";
+import { useT } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 
 export function BlogsExplorer() {
+  const { t } = useT("blogs");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [query, setQuery] = useState("");
 
@@ -31,12 +33,27 @@ export function BlogsExplorer() {
       selectedCategory === "All" || post.category === selectedCategory;
     if (!matchesCategory) return false;
     if (!normalizedQuery) return true;
+
+    const localizedTitle = t(`posts.${post.slug}.title`).toLowerCase();
+    const localizedExcerpt = t(`posts.${post.slug}.excerpt`).toLowerCase();
+    const localizedCategory = t(
+      `posts.${post.slug}.categoryLabel`,
+    ).toLowerCase();
+    const localizedAuthor = t(`posts.${post.slug}.author`).toLowerCase();
+    const localizedHighlights = t(`posts.${post.slug}.highlights`, {
+      returnObjects: true,
+    }) as string[];
+
     return (
-      post.title.toLowerCase().includes(normalizedQuery) ||
-      post.excerpt.toLowerCase().includes(normalizedQuery) ||
-      post.category.toLowerCase().includes(normalizedQuery) ||
-      post.author.toLowerCase().includes(normalizedQuery) ||
-      post.highlights.some((h) => h.toLowerCase().includes(normalizedQuery))
+      localizedTitle.includes(normalizedQuery) ||
+      localizedExcerpt.includes(normalizedQuery) ||
+      localizedCategory.includes(normalizedQuery) ||
+      localizedAuthor.includes(normalizedQuery) ||
+      (Array.isArray(localizedHighlights) &&
+        localizedHighlights.some((h) =>
+          h.toLowerCase().includes(normalizedQuery),
+        )) ||
+      post.title.toLowerCase().includes(normalizedQuery)
     );
   });
 
@@ -75,7 +92,9 @@ export function BlogsExplorer() {
                       />
                     </>
                   ) : null}
-                  <span className="relative z-10">{category}</span>
+                  <span className="relative z-10">
+                    {t(`explorer.categories.${category}`)}
+                  </span>
                 </button>
               );
             })}
@@ -93,14 +112,14 @@ export function BlogsExplorer() {
                 role="searchbox"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search articles..."
-                aria-label="Search blog articles"
+                placeholder={t("explorer.searchPlaceholder")}
+                aria-label={t("explorer.searchAriaLabel")}
                 className="h-9 pr-8 pl-8 text-xs"
               />
               {query ? (
                 <button
                   type="button"
-                  aria-label="Clear search"
+                  aria-label={t("explorer.clearSearch")}
                   onClick={() => setQuery("")}
                   className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
                 >
@@ -109,8 +128,7 @@ export function BlogsExplorer() {
               ) : null}
             </div>
             <p className="text-xs font-medium text-muted-foreground">
-              Showing {filteredPosts.length}{" "}
-              {filteredPosts.length === 1 ? "article" : "articles"}
+              {t("explorer.showing", { count: filteredPosts.length })}
             </p>
           </div>
         </Reveal>
@@ -119,10 +137,10 @@ export function BlogsExplorer() {
         {filteredPosts.length === 0 ? (
           <div className="mt-10 rounded-xl border border-border bg-card p-10 text-center">
             <p className="text-base font-bold text-foreground">
-              No matching articles found
+              {t("explorer.emptyTitle")}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Try clearing your search term or switching back to all categories.
+              {t("explorer.emptyDescription")}
             </p>
             <Button
               type="button"
@@ -134,14 +152,14 @@ export function BlogsExplorer() {
                 setQuery("");
               }}
             >
-              Reset Filters
+              {t("explorer.resetFilters")}
             </Button>
           </div>
         ) : (
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredPosts.map((post, idx) => (
               <Reveal key={post.slug} delay={idx * 0.05}>
-                <Link
+                <LocalizedLink
                   href={`/blogs/${post.slug}`}
                   className="group block h-full"
                 >
@@ -149,7 +167,7 @@ export function BlogsExplorer() {
                     <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-surface-container">
                       <Image
                         src={post.coverImage}
-                        alt={post.coverAlt}
+                        alt={t(`posts.${post.slug}.coverAlt`)}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -161,18 +179,22 @@ export function BlogsExplorer() {
                           {idx === 0 &&
                           selectedCategory === "All" &&
                           normalizedQuery.length === 0 ? (
-                            <Badge variant="solid">Featured</Badge>
+                            <Badge variant="solid">
+                              {t("explorer.featuredBadge")}
+                            </Badge>
                           ) : null}
-                          <Badge variant="gold">{post.category}</Badge>
+                          <Badge variant="gold">
+                            {t(`posts.${post.slug}.categoryLabel`)}
+                          </Badge>
                         </div>
                         <span className="inline-flex items-center gap-3 text-[11px] font-medium text-muted-foreground">
                           <span className="inline-flex items-center gap-1">
                             <CalendarIcon className="size-3 text-[#030359] dark:text-white" />
-                            {post.publishedAt}
+                            {t(`posts.${post.slug}.publishedAt`)}
                           </span>
                           <span className="inline-flex items-center gap-1">
                             <ClockIcon className="size-3 text-[#f27c22]" />
-                            {post.readTime}
+                            {t(`posts.${post.slug}.readTime`)}
                           </span>
                         </span>
                       </div>
@@ -180,23 +202,23 @@ export function BlogsExplorer() {
                         as="h2"
                         className="text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-[#030359] dark:group-hover:text-[#f27c22]"
                       >
-                        {post.title}
+                        {t(`posts.${post.slug}.title`)}
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="flex flex-1 flex-col justify-between gap-6 pt-0">
                       <p className="text-sm text-muted-foreground leading-relaxed">
-                        {post.excerpt}
+                        {t(`posts.${post.slug}.excerpt`)}
                       </p>
                       <div className="flex items-center justify-between border-t border-border pt-4 text-xs font-semibold text-[#030359] dark:text-white">
-                        <span>{post.author}</span>
+                        <span>{t(`posts.${post.slug}.author`)}</span>
                         <span className="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-0.5">
-                          <span>Read Article</span>
+                          <span>{t("explorer.readArticle")}</span>
                           <ArrowRightIcon className="size-3.5 text-[#f27c22]" />
                         </span>
                       </div>
                     </CardContent>
                   </Card>
-                </Link>
+                </LocalizedLink>
               </Reveal>
             ))}
           </div>

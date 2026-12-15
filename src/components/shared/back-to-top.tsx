@@ -10,6 +10,7 @@ import { ArrowUpIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { EASE_ORGANIC } from "@/components/shared/motion";
+import { useT } from "@/i18n/client";
 
 const PIE_RADIUS = 12;
 const PIE_CIRCUMFERENCE = 2 * Math.PI * PIE_RADIUS;
@@ -17,6 +18,7 @@ const RING_RADIUS = 22.5;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 export function BackToTop() {
+  const { t } = useT("common");
   const { scrollY, scrollYProgress } = useScroll();
   const [visible, setVisible] = useState(false);
   const [percent, setPercent] = useState(0);
@@ -54,8 +56,8 @@ export function BackToTop() {
         <motion.button
           type="button"
           onClick={scrollToTop}
-          aria-label={`Back to top (${percent}% scrolled)`}
-          title={`Back to top · ${percent}%`}
+          aria-label={t("a11y.backToTopLabel", { percent })}
+          title={t("a11y.backToTopTitle", { percent })}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
