@@ -2,7 +2,17 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import i18next from "i18next";
 import { initReactI18next } from "react-i18next";
-import { afterEach } from "vitest";
+import { afterEach, vi } from "vitest";
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+  useRouter: () => ({
+    push: vi.fn(),
+    replace: vi.fn(),
+    refresh: vi.fn(),
+  }),
+  useParams: () => ({}),
+}));
 
 import amBlogs from "@/locales/am/blogs.json";
 import amCommon from "@/locales/am/common.json";

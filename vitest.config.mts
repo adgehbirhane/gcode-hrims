@@ -15,5 +15,10 @@ export default defineConfig({
     setupFiles: ["./test/setup.ts"],
     include: ["test/**/*.test.{ts,tsx}", "src/**/*.test.{ts,tsx}"],
     globals: false,
+    server: {
+      deps: {
+        inline: ["next-i18next"],
+      },
+    },
   },
 });
