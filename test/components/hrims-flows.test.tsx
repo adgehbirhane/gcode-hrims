@@ -1,6 +1,12 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { BlogsExplorer } from "@/components/blogs/blogs-explorer";
@@ -14,6 +20,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { LifecycleModuleWorkbench } from "@/components/lifecycle/lifecycle-module-workbench";
 import { LifecycleScreenShowcase } from "@/components/lifecycle/lifecycle-screen-showcase";
 import { PricingEstimator } from "@/components/pricing/pricing-estimator";
+import { IMPLEMENTATION_PHASES } from "@/data/company";
 import { LIFECYCLE_SCREENSHOTS, LIFECYCLE_STAGES } from "@/data/lifecycle";
 
 describe("HRMS product website interactive flows", () => {
@@ -70,12 +77,33 @@ describe("HRMS product website interactive flows", () => {
     expect(
       screen.getByText("Institutional Discovery & Mapping"),
     ).toBeInTheDocument();
+    expect(
+      screen.getByAltText("Institutional Discovery & Mapping"),
+    ).toHaveAttribute(
+      "src",
+      expect.stringContaining("phase-01-discovery-mapping.jpg"),
+    );
+
+    for (const item of IMPLEMENTATION_PHASES) {
+      const assetPath = path.join(
+        process.cwd(),
+        "public",
+        item.image.replace(/^\//, ""),
+      );
+      expect(existsSync(assetPath)).toBe(true);
+    }
 
     fireEvent.click(screen.getByRole("button", { name: "Next phase" }));
     expect(await screen.findByText("Phase 02")).toBeInTheDocument();
     expect(
       screen.getByText("Data Migration & Verification"),
     ).toBeInTheDocument();
+    expect(
+      await screen.findByAltText("Data Migration & Verification"),
+    ).toHaveAttribute(
+      "src",
+      expect.stringContaining("phase-02-data-migration.jpg"),
+    );
   });
 
   it("renders gCODE HRMS navigation, opens Company dropdown, and aligns pricing estimator bands", async () => {

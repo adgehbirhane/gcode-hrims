@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 
 import { LocalizedLink } from "@/components/shared/localized-link";
@@ -88,7 +89,7 @@ export function DeliveryMethodologySection() {
 
           <div
             aria-live="polite"
-            className="mt-4 border border-border bg-card p-7 sm:p-8"
+            className="mt-4 overflow-hidden border border-border bg-card p-6 sm:p-8 lg:p-10"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -97,26 +98,45 @@ export function DeliveryMethodologySection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2, ease: EASE_ORGANIC }}
-                className="grid gap-6 lg:min-h-16 lg:grid-cols-12 lg:items-center lg:gap-8"
+                className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10"
               >
-                <div className="flex items-start gap-4 lg:col-span-5">
-                  <div className="flex size-14 shrink-0 items-center justify-center bg-brand-secondary text-brand-primary">
-                    <ModuleIcon name={activeIcon} className="size-7" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-brand-ink">
-                      {t("methodology.phasePrefix", {
-                        phase: activePhase.phase,
-                      })}
-                    </p>
-                    <h3 className="mt-1 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                      {activePhaseTitle}
-                    </h3>
-                  </div>
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border bg-surface-container-low shadow-[var(--elevation-1)] lg:col-span-6">
+                  <Image
+                    src={activePhase.image}
+                    alt={activePhaseTitle}
+                    fill
+                    sizes="(min-width: 1024px) 560px, 100vw"
+                    className="object-cover"
+                  />
+                  <span className="absolute top-3 left-3 rounded-md bg-brand-secondary/90 px-2.5 py-1 font-mono text-xs font-bold text-brand-primary backdrop-blur-sm">
+                    {activePhase.phase}
+                  </span>
                 </div>
-                <p className="text-lg leading-relaxed text-muted-foreground lg:col-span-7">
-                  {t(`methodology.phases.${activePhase.phase}.description`)}
-                </p>
+
+                <div className="flex flex-col justify-center lg:col-span-6">
+                  <div className="flex items-start gap-4">
+                    <div className="flex size-12 shrink-0 items-center justify-center bg-brand-secondary text-brand-primary sm:size-14">
+                      <ModuleIcon
+                        name={activeIcon}
+                        className="size-6 sm:size-7"
+                      />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-brand-ink">
+                        {t("methodology.phasePrefix", {
+                          phase: activePhase.phase,
+                        })}
+                      </p>
+                      <h3 className="mt-1 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                        {activePhaseTitle}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    {t(`methodology.phases.${activePhase.phase}.description`)}
+                  </p>
+                </div>
               </motion.div>
             </AnimatePresence>
 

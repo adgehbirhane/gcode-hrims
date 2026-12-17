@@ -69,24 +69,28 @@ export const IMPLEMENTATION_PHASES: ImplementationPhase[] = [
     title: "Institutional Discovery & Mapping",
     description:
       "We align HRMS to your organizational hierarchy, departments, job grades, and regional governance structure.",
+    image: "/images/onboarding-path/phase-01-discovery-mapping.jpg",
   },
   {
     phase: "02",
     title: "Data Migration & Verification",
     description:
       "Our specialists cleanse and import active staff records, leave balances, and payroll structures with complete accuracy.",
+    image: "/images/onboarding-path/phase-02-data-migration.jpg",
   },
   {
     phase: "03",
     title: "Policy, Workflow & Device Setup",
     description:
       "Configure approval chains, tax and pension rules, bilingual preferences, and connect institutional attendance terminals.",
+    image: "/images/onboarding-path/phase-03-policy-device-setup.jpg",
   },
   {
     phase: "04",
     title: "Team Training & Dedicated Support",
     description:
       "Hands-on onboarding for HR officers, finance teams, and leadership backed by responsive ongoing support from gCODE Technologies.",
+    image: "/images/onboarding-path/phase-04-training-support.jpg",
   },
 ];
 

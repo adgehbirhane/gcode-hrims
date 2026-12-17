@@ -58,6 +58,7 @@ export interface ImplementationPhase {
   phase: string;
   title: string;
   description: string;
+  image: string;
 }
 
 export interface PricingFeatureGroup {
