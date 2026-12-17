@@ -1,10 +1,15 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { POST as postDemoRequest } from "@/app/api/demo-request/route";
 import { resetDemoRateLimits } from "@/lib/demo-delivery";
 import { demoRequestSchema } from "@/lib/validations/demo-request";
 
 describe("demoRequestSchema & /api/demo-request", () => {
+  beforeEach(() => {
+    // Keep the server-log fallback from polluting test output.
+    vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+  });
+
   afterEach(() => {
     resetDemoRateLimits();
     vi.unstubAllEnvs();
@@ -137,5 +142,32 @@ describe("demoRequestSchema & /api/demo-request", () => {
     );
     expect(blockedRes.status).toBe(429);
     expect(blockedRes.headers.get("Retry-After")).toBeTruthy();
+  });
+
+  it("can't dodge the rate limit by spoofing the left side of x-forwarded-for", async () => {
+    const validPayload = {
+      fullName: "Dawit Bekele",
+      workEmail: "dawit@ministry.gov.et",
+      organizationName: "Ministry of Finance",
+      sectorType: "civil-service",
+      employeeScale: "500-2500",
+      deploymentPreference: "on-premise",
+    };
+    const send = (forwarded: string) =>
+      postDemoRequest(
+        new Request("http://localhost/api/demo-request", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-forwarded-for": forwarded,
+          },
+          body: JSON.stringify(validPayload),
+        }),
+      );
+
+    for (let i = 0; i < 5; i++) {
+      expect((await send(`10.0.0.${i}, 203.0.113.99`)).status).toBe(201);
+    }
+    expect((await send("10.9.9.9, 203.0.113.99")).status).toBe(429);
   });
 });

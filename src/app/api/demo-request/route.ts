@@ -5,11 +5,27 @@ import { demoRequestSchema } from "@/lib/validations/demo-request";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store" } as const;
 
+/**
+ * Resolves the client key used for rate limiting.
+ *
+ * Clients can put anything in the left side of `x-forwarded-for`; each proxy
+ * appends the address it actually saw to the right. The right-most entry is
+ * therefore the one added by our own edge proxy and can't be spoofed by the
+ * caller. Set TRUSTED_PROXY_HOPS if more than one proxy sits in front.
+ */
 function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
+    const parts = forwarded
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const hops = Math.max(
+      1,
+      Number.parseInt(process.env.TRUSTED_PROXY_HOPS ?? "1", 10) || 1,
+    );
+    const picked = parts[Math.max(0, parts.length - hops)];
+    if (picked) return picked;
   }
   return request.headers.get("x-real-ip")?.trim() || "unknown";
 }

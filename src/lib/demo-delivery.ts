@@ -12,6 +12,9 @@ const rateBuckets = new Map<string, number[]>();
 
 /**
  * Sliding-window IP rate limiter to protect /api/demo-request from bursts.
+ * State is per server instance (in memory): it resets on restart and is not
+ * shared across replicas. Use a shared store (e.g. Redis) for multi-instance
+ * deployments.
  */
 export function checkDemoRateLimit(
   clientKey: string,
