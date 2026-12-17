@@ -167,8 +167,8 @@ export function SiteHeader() {
                   className={cn(
                     "relative shrink-0 whitespace-nowrap rounded-[6px] px-4 py-1.5 text-sm font-medium transition-colors duration-200",
                     isActive
-                      ? "font-semibold text-[#030359] dark:text-white"
-                      : "text-foreground/80 hover:bg-surface-container-high/80 hover:text-[#030359] dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white",
+                      ? "font-semibold text-brand-secondary dark:text-white"
+                      : "text-foreground/80 hover:bg-surface-container-high/80 hover:text-brand-secondary dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white",
                     onHero &&
                       (isActive
                         ? "text-white"
@@ -184,13 +184,13 @@ export function SiteHeader() {
                           "absolute inset-0 rounded-[6px]",
                           onHero
                             ? "bg-white/10"
-                            : "bg-[#030359]/[0.08] dark:bg-white/10",
+                            : "bg-brand-secondary/[0.08] dark:bg-white/10",
                         )}
                       />
                       <motion.span
                         layoutId="header-nav-active-line"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-x-2.5 bottom-0 h-[2px] bg-[#f27c22]"
+                        className="absolute inset-x-2.5 bottom-0 h-[2px] bg-brand-primary"
                       />
                     </>
                   ) : null}
@@ -216,10 +216,10 @@ export function SiteHeader() {
                   className={cn(
                     "relative inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[6px] px-4 py-1.5 text-sm font-medium transition-colors duration-200",
                     isGroupActive
-                      ? "font-semibold text-[#030359] dark:text-white"
+                      ? "font-semibold text-brand-secondary dark:text-white"
                       : isOpen
-                        ? "bg-surface-container-high/80 text-[#030359] dark:bg-white/10 dark:text-white"
-                        : "text-foreground/80 hover:bg-surface-container-high/80 hover:text-[#030359] dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white",
+                        ? "bg-surface-container-high/80 text-brand-secondary dark:bg-white/10 dark:text-white"
+                        : "text-foreground/80 hover:bg-surface-container-high/80 hover:text-brand-secondary dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white",
                     onHero &&
                       (isGroupActive
                         ? "text-white"
@@ -237,13 +237,13 @@ export function SiteHeader() {
                           "absolute inset-0 rounded-[6px]",
                           onHero
                             ? "bg-white/10"
-                            : "bg-[#030359]/[0.08] dark:bg-white/10",
+                            : "bg-brand-secondary/[0.08] dark:bg-white/10",
                         )}
                       />
                       <motion.span
                         layoutId="header-nav-active-line"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-x-2.5 bottom-0 h-[2px] bg-[#f27c22]"
+                        className="absolute inset-x-2.5 bottom-0 h-[2px] bg-brand-primary"
                       />
                     </>
                   ) : null}
@@ -254,7 +254,7 @@ export function SiteHeader() {
                       isOpen &&
                         (isGroupActive
                           ? "rotate-180 text-current"
-                          : "rotate-180 text-[#f27c22]"),
+                          : "rotate-180 text-brand-primary"),
                     )}
                   />
                 </button>
@@ -295,18 +295,18 @@ export function SiteHeader() {
                                   href={link.href}
                                   onClick={() => setOpenMenuId(null)}
                                   className={cn(
-                                    "group flex items-start justify-between gap-3 rounded-[6px] border-l-2 px-3 py-2.5 transition-colors hover:border-l-[#f27c22] hover:bg-surface-container-low",
+                                    "group flex items-start justify-between gap-3 rounded-[6px] border-l-2 px-3 py-2.5 transition-colors hover:border-l-brand-primary hover:bg-surface-container-low",
                                     isSubActive
-                                      ? "border-l-[#f27c22] bg-surface-container-low"
+                                      ? "border-l-brand-primary bg-surface-container-low"
                                       : "border-transparent",
                                   )}
                                 >
                                   <div className="flex items-start gap-2.5">
-                                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-[6px] bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#f27c22]">
+                                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-[6px] bg-brand-secondary/10 text-brand-secondary dark:bg-brand-primary/15 dark:text-brand-primary">
                                       <Icon className="size-3.5" />
                                     </span>
                                     <div>
-                                      <span className="block text-sm font-semibold text-foreground group-hover:text-[#030359] dark:group-hover:text-[#f27c22]">
+                                      <span className="block text-sm font-semibold text-foreground group-hover:text-brand-ink">
                                         {linkLabel}
                                       </span>
                                       {linkDescription ? (
@@ -316,7 +316,7 @@ export function SiteHeader() {
                                       ) : null}
                                     </div>
                                   </div>
-                                  <ArrowRightIcon className="mt-1 size-3.5 shrink-0 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-[#f27c22] group-hover:opacity-100" />
+                                  <ArrowRightIcon className="mt-1 size-3.5 shrink-0 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-brand-primary group-hover:opacity-100" />
                                 </LocalizedLink>
                               </li>
                             );
@@ -350,7 +350,7 @@ export function SiteHeader() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: scrollYProgress }}
-        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-[#f27c22]"
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-brand-primary"
       />
     </header>
   );

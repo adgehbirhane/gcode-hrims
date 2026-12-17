@@ -40,7 +40,7 @@ export default function GlobalError({
             asChild
             variant="outline"
             size="lg"
-            className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#030359] dark:hover:bg-white dark:hover:text-[#030359]"
+            className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white hover:text-brand-secondary dark:hover:bg-white dark:hover:text-brand-secondary"
           >
             <LocalizedLink href="/">
               <ArrowLeftIcon className="size-4" />

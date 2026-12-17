@@ -20,7 +20,7 @@ export function CapabilitiesSection() {
   return (
     <section
       id="capabilities"
-      className="bg-[#030359] py-20 text-white lg:py-28"
+      className="bg-brand-secondary py-20 text-white lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -33,14 +33,14 @@ export function CapabilitiesSection() {
         <div className="mt-14 border border-white/15">
           <StaggerGrid className="grid gap-px bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
             {PLATFORM_CAPABILITIES.map((item) => (
-              <StaggerItem key={item.id} className="bg-[#030359]">
+              <StaggerItem key={item.id} className="bg-brand-secondary">
                 <div
                   id={item.id}
                   className="group h-full scroll-mt-24 p-8 transition-colors hover:bg-white/[0.06]"
                 >
                   <ModuleIcon
                     name={item.iconName}
-                    className="size-7 text-[#f27c22]"
+                    className="size-7 text-brand-primary"
                   />
                   <h3 className="mt-6 text-lg font-bold tracking-tight text-white">
                     {t(`capabilities.items.${item.id}.title`)}
@@ -53,10 +53,10 @@ export function CapabilitiesSection() {
             ))}
           </StaggerGrid>
 
-          <div className="grid divide-y divide-white/15 border-t-2 border-[#f27c22] bg-white/[0.06] md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="grid divide-y divide-white/15 border-t-2 border-brand-primary bg-white/[0.06] md:grid-cols-3 md:divide-x md:divide-y-0">
             {ROI_METRICS.map((metric, index) => (
               <Reveal key={metric.id} delay={index * 0.1} className="p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#f27c22]">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-primary">
                   {t(`capabilities.roiMetrics.${metric.id}.category`)}
                 </p>
                 <h3 className="mt-3 text-xl font-bold tracking-tight text-white">
@@ -88,7 +88,7 @@ export function CapabilitiesSection() {
             asChild
             variant="outline"
             size="lg"
-            className="border-white/30 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#030359] dark:hover:bg-white dark:hover:text-[#030359]"
+            className="border-white/30 bg-transparent text-white hover:border-white hover:bg-white hover:text-brand-secondary dark:hover:bg-white dark:hover:text-brand-secondary"
           >
             <LocalizedLink href="/pricing">
               {t("capabilities.secondaryCta")}

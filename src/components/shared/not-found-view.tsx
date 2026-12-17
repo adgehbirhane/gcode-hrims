@@ -35,11 +35,11 @@ export function NotFoundView() {
             asChild
             variant="outline"
             size="lg"
-            className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#030359] dark:hover:bg-white dark:hover:text-[#030359]"
+            className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white hover:text-brand-secondary dark:hover:bg-white dark:hover:text-brand-secondary"
           >
             <LocalizedLink href="/contact">
               <span>{t("notFound.requestDemo")}</span>
-              <ArrowRightIcon className="size-4 text-[#f27c22]" />
+              <ArrowRightIcon className="size-4 text-brand-primary" />
             </LocalizedLink>
           </Button>
         </div>

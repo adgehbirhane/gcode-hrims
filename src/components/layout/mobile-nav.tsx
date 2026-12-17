@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { useDemoModal } from "@/components/shared/demo-modal-provider";
+import { headerControlClass } from "@/components/shared/header-control";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { LocalizedLink } from "@/components/shared/localized-link";
 import { Button } from "@/components/ui/button";
@@ -44,16 +45,11 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
     <div className="lg:hidden">
       <Button
         type="button"
-        variant="outline"
+        variant="ghost"
         size="icon"
         aria-label={t("a11y.openMenu")}
         onClick={() => setOpen(true)}
-        className={cn(
-          "rounded-[6px] size-9 transition-colors duration-200",
-          inverted
-            ? "border-white/25 bg-white/10 text-white hover:border-white/50 hover:bg-white/20"
-            : "border-border/60 bg-transparent hover:bg-surface-container-high",
-        )}
+        className={headerControlClass(inverted)}
       >
         <MenuIcon className="size-4" />
       </Button>
@@ -100,7 +96,7 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                     className={cn(
                       "py-3 text-sm font-semibold transition-colors hover:text-primary",
                       isActive
-                        ? "border-l-2 border-primary bg-primary/[0.07] pl-3 font-bold text-[#030359] dark:bg-primary/20 dark:text-white"
+                        ? "border-l-2 border-primary bg-primary/[0.07] pl-3 font-bold text-brand-secondary dark:bg-primary/20 dark:text-white"
                         : "text-foreground",
                     )}
                   >
@@ -132,7 +128,7 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                       {item.columns.map((col) => (
                         <div key={col.heading} className="space-y-1">
                           {col.heading !== item.label ? (
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#030359] dark:text-[#f27c22]">
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-brand-ink">
                               {navLabel}
                             </p>
                           ) : null}
@@ -153,7 +149,7 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
                                     className={cn(
                                       "block py-1 text-xs transition-colors hover:text-primary",
                                       isSubActive
-                                        ? "border-l-2 border-primary bg-primary/[0.07] pl-2 font-semibold text-[#030359] dark:text-white"
+                                        ? "border-l-2 border-primary bg-primary/[0.07] pl-2 font-semibold text-brand-secondary dark:text-white"
                                         : "text-muted-foreground",
                                     )}
                                   >

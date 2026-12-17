@@ -70,9 +70,11 @@ export function DeliveryMethodologySection() {
                   onClick={() => setActiveIndex(idx)}
                   className={cn(
                     "border-t-4 py-4 text-left text-sm font-semibold transition-colors",
-                    idx <= activeIndex ? "border-[#f27c22]" : "border-border",
+                    idx <= activeIndex
+                      ? "border-brand-primary"
+                      : "border-border",
                     isActive
-                      ? "text-[#030359] dark:text-white"
+                      ? "text-brand-secondary dark:text-white"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
@@ -99,11 +101,11 @@ export function DeliveryMethodologySection() {
                 className="grid gap-6 lg:min-h-16 lg:grid-cols-12 lg:items-center lg:gap-8"
               >
                 <div className="flex items-start gap-4 lg:col-span-5">
-                  <div className="flex size-14 shrink-0 items-center justify-center bg-[#030359] text-[#f27c22]">
+                  <div className="flex size-14 shrink-0 items-center justify-center bg-brand-secondary text-brand-primary">
                     <ModuleIcon name={activeIcon} className="size-7" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-[#030359] dark:text-[#f27c22]">
+                    <p className="text-sm font-bold text-brand-ink">
                       {t("methodology.phasePrefix", {
                         phase: activePhase.phase,
                       })}

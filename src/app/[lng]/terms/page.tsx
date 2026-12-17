@@ -83,13 +83,13 @@ export default async function TermsPage({
                 privacy: (
                   <LocalizedLink
                     href="/privacy"
-                    className="font-semibold text-[#030359] hover:underline dark:text-[#f27c22]"
+                    className="font-semibold text-brand-ink hover:underline"
                   />
                 ),
                 security: (
                   <LocalizedLink
                     href="/security"
-                    className="font-semibold text-[#030359] hover:underline dark:text-[#f27c22]"
+                    className="font-semibold text-brand-ink hover:underline"
                   />
                 ),
               }}

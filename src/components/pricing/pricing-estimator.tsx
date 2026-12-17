@@ -81,7 +81,7 @@ export function PricingEstimator() {
                 className={cn(
                   "flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-[var(--elevation-1)] transition-transform duration-200 hover:-translate-y-1",
                   isMatch
-                    ? "border-2 border-[#f27c22] shadow-[var(--elevation-3)]"
+                    ? "border-2 border-brand-primary shadow-[var(--elevation-3)]"
                     : "border-border",
                 )}
               >
@@ -97,7 +97,7 @@ export function PricingEstimator() {
                       </Badge>
                     ) : null}
                   </div>
-                  <p className="mt-2 text-lg font-bold text-[#030359] dark:text-white">
+                  <p className="mt-2 text-lg font-bold text-brand-secondary dark:text-white">
                     {t(`pricing.tiers.${tier.id}.scopeLabel`)}
                   </p>
                   <p className="mt-1 text-xs font-medium text-muted-foreground">
@@ -126,7 +126,7 @@ export function PricingEstimator() {
 
                 {/* Concise Key Deliverables */}
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#030359] dark:text-[#f27c22]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-brand-ink">
                     {t(`pricing.tiers.${tier.id}.includesHeader`)}
                   </p>
                   <ul className="mt-4 space-y-2.5 text-sm text-foreground">
@@ -135,7 +135,7 @@ export function PricingEstimator() {
                       : tier.features
                     ).map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5">
-                        <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
+                        <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-brand-primary" />
                         <span className="leading-snug">{feat}</span>
                       </li>
                     ))}
@@ -152,7 +152,7 @@ export function PricingEstimator() {
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
           <div className="space-y-4 lg:col-span-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#030359] dark:text-[#f27c22]">
+              <p className="text-xs font-bold uppercase tracking-widest text-brand-ink">
                 {t("pricing.estimator.recommenderEyebrow")}
               </p>
               <button
@@ -162,7 +162,7 @@ export function PricingEstimator() {
                   setHosting("on-premise");
                   setSelectedAddOns(DEFAULT_ADD_ONS);
                 }}
-                className="text-xs font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-[#030359] hover:underline dark:hover:text-[#f27c22]"
+                className="text-xs font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-brand-ink hover:underline"
               >
                 {t("pricing.estimator.resetDefaults")}
               </button>
@@ -187,8 +187,8 @@ export function PricingEstimator() {
                       className={cn(
                         "relative overflow-hidden rounded-lg border px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98]",
                         isActive
-                          ? "border-[#030359]/35 text-[#030359] dark:border-[#f27c22]/50 dark:text-white"
-                          : "border-border bg-card text-foreground hover:border-[#030359]/40 hover:text-[#030359] dark:hover:text-[#f27c22]",
+                          ? "border-brand-secondary/35 text-brand-secondary dark:border-brand-primary/50 dark:text-white"
+                          : "border-border bg-card text-foreground hover:border-brand-secondary/40 hover:text-brand-ink",
                       )}
                     >
                       {isActive ? (
@@ -196,12 +196,12 @@ export function PricingEstimator() {
                           <motion.span
                             layoutId="pricing-headcount-bg"
                             transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                            className="absolute inset-0 bg-[#030359]/[0.08] dark:bg-white/10"
+                            className="absolute inset-0 bg-brand-secondary/[0.08] dark:bg-white/10"
                           />
                           <motion.span
                             layoutId="pricing-headcount-line"
                             transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                            className="absolute inset-x-0 bottom-0 h-[2px] bg-[#f27c22]"
+                            className="absolute inset-x-0 bottom-0 h-[2px] bg-brand-primary"
                           />
                         </>
                       ) : null}
@@ -231,8 +231,8 @@ export function PricingEstimator() {
                         className={cn(
                           "relative overflow-hidden rounded-lg border px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98]",
                           isActive
-                            ? "border-[#030359]/35 text-[#030359] dark:border-[#f27c22]/50 dark:text-white"
-                            : "border-border bg-card text-foreground hover:border-[#030359]/40 hover:text-[#030359] dark:hover:text-[#f27c22]",
+                            ? "border-brand-secondary/35 text-brand-secondary dark:border-brand-primary/50 dark:text-white"
+                            : "border-border bg-card text-foreground hover:border-brand-secondary/40 hover:text-brand-ink",
                         )}
                       >
                         {isActive ? (
@@ -243,7 +243,7 @@ export function PricingEstimator() {
                                 duration: 0.25,
                                 ease: EASE_ORGANIC,
                               }}
-                              className="absolute inset-0 bg-[#030359]/[0.08] dark:bg-white/10"
+                              className="absolute inset-0 bg-brand-secondary/[0.08] dark:bg-white/10"
                             />
                             <motion.span
                               layoutId="pricing-hosting-line"
@@ -251,7 +251,7 @@ export function PricingEstimator() {
                                 duration: 0.25,
                                 ease: EASE_ORGANIC,
                               }}
-                              className="absolute inset-x-0 bottom-0 h-[2px] bg-[#f27c22]"
+                              className="absolute inset-x-0 bottom-0 h-[2px] bg-brand-primary"
                             />
                           </>
                         ) : null}
@@ -281,8 +281,8 @@ export function PricingEstimator() {
                         className={cn(
                           "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
                           active
-                            ? "border-[#030359] border-b-2 border-b-[#f27c22] bg-[#030359]/[0.08] font-semibold text-[#030359] dark:border-[#f27c22] dark:bg-[#f27c22]/20 dark:text-white"
-                            : "border-border bg-card text-muted-foreground hover:border-[#030359]/40 hover:text-foreground",
+                            ? "border-brand-secondary border-b-2 border-b-brand-primary bg-brand-secondary/[0.08] font-semibold text-brand-secondary dark:border-brand-primary dark:bg-brand-primary/20 dark:text-white"
+                            : "border-border bg-card text-muted-foreground hover:border-brand-secondary/40 hover:text-foreground",
                         )}
                       >
                         {active ? "✓ " : "+ "}
@@ -295,7 +295,7 @@ export function PricingEstimator() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-border border-t-4 border-t-[#f27c22] bg-card p-6 lg:col-span-4">
+          <div className="rounded-xl border border-border border-t-4 border-t-brand-primary bg-card p-6 lg:col-span-4">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${headcount}-${hosting}-${selectedAddOns.length}`}
@@ -329,7 +329,7 @@ export function PricingEstimator() {
                         key={addonLabel}
                         className="flex items-center gap-1.5"
                       >
-                        <CheckCircle2Icon className="size-3 shrink-0 text-[#f27c22]" />
+                        <CheckCircle2Icon className="size-3 shrink-0 text-brand-primary" />
                         <span>{addonLabel}</span>
                       </li>
                     ))}

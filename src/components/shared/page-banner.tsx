@@ -11,7 +11,7 @@ interface PageBannerProps {
 
 export function PageBanner({ eyebrow, title, description }: PageBannerProps) {
   return (
-    <section className="bg-[#030359] pt-36 pb-16 text-white lg:pt-44 lg:pb-20">
+    <section className="bg-brand-secondary pt-36 pb-16 text-white lg:pt-44 lg:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal
           immediate

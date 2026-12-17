@@ -80,7 +80,7 @@ export function BackToTop() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.2, ease: EASE_ORGANIC }}
-          className="group fixed right-3 bottom-3 z-40 flex size-11 sm:right-5 sm:bottom-5 sm:size-13 items-center justify-center overflow-hidden rounded-full border border-border bg-card/95 text-[#030359] shadow-[var(--elevation-3)] backdrop-blur-md transition-[border-color,box-shadow,transform] duration-200 hover:scale-105 hover:border-[#f27c22] hover:shadow-[var(--elevation-4)] dark:text-[#f27c22]"
+          className="group fixed right-3 bottom-3 z-40 flex size-11 sm:right-5 sm:bottom-5 sm:size-13 items-center justify-center overflow-hidden rounded-full border border-border bg-card/95 text-brand-secondary shadow-[var(--elevation-3)] backdrop-blur-md transition-[border-color,box-shadow,transform] duration-200 hover:scale-105 hover:border-brand-primary hover:shadow-[var(--elevation-4)] dark:text-brand-primary"
         >
           <svg
             viewBox="0 0 48 48"
@@ -102,7 +102,7 @@ export function BackToTop() {
               strokeWidth="24.5"
               strokeDasharray={PIE_CIRCUMFERENCE}
               strokeDashoffset={pieOffset}
-              className="text-[#f27c22]/18 transition-[stroke-dashoffset] duration-150 ease-out dark:text-[#f27c22]/25"
+              className="text-brand-primary/18 transition-[stroke-dashoffset] duration-150 ease-out dark:text-brand-primary/25"
             />
             <circle
               cx="24"
@@ -113,12 +113,12 @@ export function BackToTop() {
               strokeWidth="3"
               strokeDasharray={RING_CIRCUMFERENCE}
               strokeDashoffset={ringOffset}
-              className="text-[#f27c22] transition-[stroke-dashoffset] duration-150 ease-out"
+              className="text-brand-primary transition-[stroke-dashoffset] duration-150 ease-out"
             />
           </svg>
 
           <span className="relative z-10 flex flex-col items-center justify-center leading-none">
-            <ArrowUpIcon className="size-3.5 text-[#030359] transition-transform duration-200 group-hover:-translate-y-0.5 dark:text-[#f27c22]" />
+            <ArrowUpIcon className="size-3.5 text-brand-ink transition-transform duration-200 group-hover:-translate-y-0.5" />
             <span className="mt-0.5 text-[10px] font-bold tabular-nums text-foreground">
               {percent}%
             </span>

@@ -67,12 +67,12 @@ export function CustomersMarqueeSection() {
           selectIndex(activeIndex + 1);
         }
       }}
-      className="relative overflow-hidden bg-[#030359] text-white"
+      className="relative overflow-hidden bg-brand-secondary text-white"
     >
       {/* Diagonal top section curve consistent with A Structured 4-Phase Onboarding Path */}
       <SectionCurve fillClassName="fill-surface-container" flip />
 
-      {/* Subtle organic wave shapes across full-width #030359 backdrop */}
+      {/* Subtle organic wave shapes across full-width brand-secondary backdrop */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 360"
@@ -85,7 +85,7 @@ export function CustomersMarqueeSection() {
         />
         <path
           d="M0,220 C380,290 760,90 1160,210 C1310,255 1390,225 1440,210 L1440,360 L0,360 Z"
-          className="fill-[#f27c22]/[0.06]"
+          className="fill-brand-primary/[0.06]"
         />
       </svg>
 
@@ -138,10 +138,10 @@ export function CustomersMarqueeSection() {
                     aria-label={`${numLabel} ${customerName}`}
                     onClick={() => selectIndex(idx)}
                     className={cn(
-                      "border-b pb-1.5 font-sans font-bold leading-none transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f27c22] lg:origin-left",
+                      "border-b pb-1.5 font-sans font-bold leading-none transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary lg:origin-left",
                       isActive
-                        ? "border-[#f27c22] text-xl text-[#f27c22] lg:scale-[2.45] lg:text-[15px]"
-                        : "border-white/25 text-sm text-blue-200/75 hover:border-[#f27c22] hover:text-white lg:text-[15px] lg:hover:scale-[1.25]",
+                        ? "border-brand-primary text-xl text-brand-primary lg:scale-[2.45] lg:text-[15px]"
+                        : "border-white/25 text-sm text-blue-200/75 hover:border-brand-primary hover:text-white lg:text-[15px] lg:hover:scale-[1.25]",
                     )}
                   >
                     {numLabel}
@@ -170,7 +170,7 @@ export function CustomersMarqueeSection() {
                       aria-label={t("testimonials.visitWebsiteLabel", {
                         name: activeName,
                       })}
-                      className="relative block h-28 w-52 transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f27c22] sm:h-36 sm:w-64 lg:h-40 lg:w-72"
+                      className="relative block h-28 w-52 transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:h-36 sm:w-64 lg:h-40 lg:w-72"
                     >
                       <Image
                         src={activeCustomer.logoSrc}
@@ -189,12 +189,12 @@ export function CustomersMarqueeSection() {
                         href={activeCustomer.websiteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-block transition-colors duration-300 hover:text-[#fdba74] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f27c22]"
+                        className="group inline-block transition-colors duration-300 hover:text-orange-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
                       >
                         <span>{activeName}</span>
                         <span
                           aria-hidden="true"
-                          className="mt-1 block h-[2px] w-0 bg-[#f27c22] transition-all duration-300 group-hover:w-full"
+                          className="mt-1 block h-[2px] w-0 bg-brand-primary transition-all duration-300 group-hover:w-full"
                         />
                       </a>
                     </h3>

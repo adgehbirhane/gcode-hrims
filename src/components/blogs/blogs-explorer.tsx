@@ -74,8 +74,8 @@ export function BlogsExplorer() {
                   className={cn(
                     "relative overflow-hidden rounded-full border px-4 py-2 text-xs font-semibold transition-colors active:scale-[0.98]",
                     isActive
-                      ? "border-[#030359]/35 text-[#030359] dark:border-[#f27c22]/50 dark:text-white"
-                      : "border-border bg-card text-foreground/80 hover:border-[#030359]/40 hover:bg-surface-container-low hover:text-[#030359] dark:hover:text-[#f27c22]",
+                      ? "border-brand-secondary/35 text-brand-secondary dark:border-brand-primary/50 dark:text-white"
+                      : "border-border bg-card text-foreground/80 hover:border-brand-secondary/40 hover:bg-surface-container-low hover:text-brand-ink",
                   )}
                 >
                   {isActive ? (
@@ -83,12 +83,12 @@ export function BlogsExplorer() {
                       <motion.span
                         layoutId="blogs-category-bg"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-0 bg-[#030359]/[0.08] dark:bg-white/10"
+                        className="absolute inset-0 bg-brand-secondary/[0.08] dark:bg-white/10"
                       />
                       <motion.span
                         layoutId="blogs-category-line"
                         transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-                        className="absolute inset-x-0 bottom-0 h-[2px] bg-[#f27c22]"
+                        className="absolute inset-x-0 bottom-0 h-[2px] bg-brand-primary"
                       />
                     </>
                   ) : null}
@@ -163,7 +163,7 @@ export function BlogsExplorer() {
                   href={`/blogs/${post.slug}`}
                   className="group block h-full"
                 >
-                  <Card className="flex h-full flex-col justify-between overflow-hidden border-t-4 border-t-[#030359] bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-t-[#f27c22] hover:shadow-[var(--elevation-3)] dark:border-t-[#f27c22]">
+                  <Card className="flex h-full flex-col justify-between overflow-hidden border-t-4 border-t-brand-secondary bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-t-brand-primary hover:shadow-[var(--elevation-3)] dark:border-t-brand-primary">
                     <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-surface-container">
                       <Image
                         src={post.coverImage}
@@ -189,18 +189,18 @@ export function BlogsExplorer() {
                         </div>
                         <span className="inline-flex items-center gap-3 text-[11px] font-medium text-muted-foreground">
                           <span className="inline-flex items-center gap-1">
-                            <CalendarIcon className="size-3 text-[#030359] dark:text-white" />
+                            <CalendarIcon className="size-3 text-brand-secondary dark:text-white" />
                             {t(`posts.${post.slug}.publishedAt`)}
                           </span>
                           <span className="inline-flex items-center gap-1">
-                            <ClockIcon className="size-3 text-[#f27c22]" />
+                            <ClockIcon className="size-3 text-brand-primary" />
                             {t(`posts.${post.slug}.readTime`)}
                           </span>
                         </span>
                       </div>
                       <CardTitle
                         as="h2"
-                        className="text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-[#030359] dark:group-hover:text-[#f27c22]"
+                        className="text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-brand-ink"
                       >
                         {t(`posts.${post.slug}.title`)}
                       </CardTitle>
@@ -209,11 +209,11 @@ export function BlogsExplorer() {
                       <p className="text-sm text-muted-foreground leading-relaxed">
                         {t(`posts.${post.slug}.excerpt`)}
                       </p>
-                      <div className="flex items-center justify-between border-t border-border pt-4 text-xs font-semibold text-[#030359] dark:text-white">
+                      <div className="flex items-center justify-between border-t border-border pt-4 text-xs font-semibold text-brand-secondary dark:text-white">
                         <span>{t(`posts.${post.slug}.author`)}</span>
                         <span className="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-0.5">
                           <span>{t("explorer.readArticle")}</span>
-                          <ArrowRightIcon className="size-3.5 text-[#f27c22]" />
+                          <ArrowRightIcon className="size-3.5 text-brand-primary" />
                         </span>
                       </div>
                     </CardContent>

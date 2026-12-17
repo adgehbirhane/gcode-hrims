@@ -4,6 +4,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Orange for TEXT on the current surface: AA-safe in both schemes. */
+  --color-brand-accent: var(--brand-accent);
+  /* Emphasis ink for links/labels: navy on light, orange on dark. */
+  --color-brand-ink: var(--brand-ink);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -244,6 +248,9 @@
  * secondary is #030359 (deep institutional indigo).
  */
 :root {
+  /* #f27c22 is only ~2.7:1 on white; orange-700 is ~6:1 (WCAG AA). */
+  --brand-accent: var(--color-orange-700);
+  --brand-ink: var(--color-brand-secondary);
   --background: var(--surface-container-low);
   --card: var(--surface-container-lowest);
   --popover: var(--surface-container-lowest);
@@ -308,6 +315,8 @@
  * lavender/indigo foreground accents and vibrant #f27c22 primary CTAs.
  */
 .dark {
+  --brand-accent: var(--color-brand-primary);
+  --brand-ink: var(--color-brand-primary);
   --background: var(--surface);
   --card: var(--surface-container-low);
   --popover: var(--surface-container);

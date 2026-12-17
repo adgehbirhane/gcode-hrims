@@ -10,14 +10,14 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[#f27c22] text-[#030359] hover:bg-[#f27c22]/90 shadow-[var(--elevation-1)]",
+          "bg-brand-primary text-brand-secondary hover:bg-brand-primary/90 shadow-[var(--elevation-1)]",
         secondary:
-          "bg-[#030359] text-white hover:bg-[#030359]/90 dark:bg-white dark:text-[#030359] dark:hover:bg-white/90 shadow-[var(--elevation-1)]",
+          "bg-brand-secondary text-white hover:bg-brand-secondary/90 dark:bg-white dark:text-brand-secondary dark:hover:bg-white/90 shadow-[var(--elevation-1)]",
         outline:
-          "border border-border bg-card text-foreground hover:border-[#030359]/50 hover:bg-[#030359]/[0.05] hover:text-[#030359] dark:hover:border-blue-300/50 dark:hover:bg-white/10 dark:hover:text-white",
+          "border border-border bg-card text-foreground hover:border-brand-secondary/50 hover:bg-brand-secondary/[0.05] hover:text-brand-secondary dark:hover:border-blue-300/50 dark:hover:bg-white/10 dark:hover:text-white",
         ghost:
-          "text-foreground hover:bg-[#030359]/[0.06] hover:text-[#030359] dark:hover:bg-white/10 dark:hover:text-white",
-        link: "text-[#030359] dark:text-[#f27c22] underline-offset-4 hover:underline",
+          "text-foreground hover:bg-brand-secondary/[0.06] hover:text-brand-secondary dark:hover:bg-white/10 dark:hover:text-white",
+        link: "text-brand-ink underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-6 py-2",

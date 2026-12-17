@@ -83,13 +83,13 @@ export default async function PrivacyPage({
                 security: (
                   <LocalizedLink
                     href="/security"
-                    className="font-semibold text-[#030359] hover:underline dark:text-[#f27c22]"
+                    className="font-semibold text-brand-ink hover:underline"
                   />
                 ),
                 terms: (
                   <LocalizedLink
                     href="/terms"
-                    className="font-semibold text-[#030359] hover:underline dark:text-[#f27c22]"
+                    className="font-semibold text-brand-ink hover:underline"
                   />
                 ),
               }}

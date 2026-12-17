@@ -161,25 +161,25 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           <Reveal immediate y={12} className="space-y-4">
             <LocalizedLink
               href="/blogs"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white/85 transition-colors hover:text-[#f27c22]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white/85 transition-colors hover:text-brand-primary"
             >
-              <ArrowLeftIcon className="size-3.5 text-[#f27c22]" />
+              <ArrowLeftIcon className="size-3.5 text-brand-primary" />
               <span>{t("detail.backToBlogs")}</span>
             </LocalizedLink>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Badge
                 variant="gold"
-                className="border-[#f27c22] bg-[#f27c22] text-[#030359] dark:bg-[#f27c22] dark:text-[#030359]"
+                className="border-brand-primary bg-brand-primary text-brand-secondary dark:bg-brand-primary dark:text-brand-secondary"
               >
                 {localizedCategory}
               </Badge>
               <span className="inline-flex items-center gap-1 text-xs text-white/85">
-                <CalendarIcon className="size-3.5 text-[#f27c22]" />
+                <CalendarIcon className="size-3.5 text-brand-primary" />
                 {localizedPublishedAt}
               </span>
               <span className="inline-flex items-center gap-1 text-xs text-white/85">
-                <ClockIcon className="size-3.5 text-[#f27c22]" />
+                <ClockIcon className="size-3.5 text-brand-primary" />
                 {localizedReadTime}
               </span>
             </div>
@@ -213,8 +213,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
               </div>
             </Reveal>
 
-            <Reveal className="rounded-xl border border-[#030359]/20 bg-surface-container-low p-6 dark:border-blue-300/20">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-[#030359] dark:text-[#f27c22]">
+            <Reveal className="rounded-xl border border-brand-secondary/20 bg-surface-container-low p-6 dark:border-blue-300/20">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-brand-ink">
                 {t("detail.keyTakeaways")}
               </h2>
               <ul className="mt-3 space-y-2.5">
@@ -226,7 +226,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     key={point}
                     className="flex items-start gap-2.5 text-sm text-foreground"
                   >
-                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
+                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-brand-primary" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -279,19 +279,19 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     <StaggerItem key={related.slug} interactive>
                       <LocalizedLink
                         href={`/blogs/${related.slug}`}
-                        className="group flex h-full flex-col justify-between rounded-xl border border-border bg-card p-5 transition-colors hover:border-[#030359]/45 dark:hover:border-[#f27c22]/50"
+                        className="group flex h-full flex-col justify-between rounded-xl border border-border bg-card p-5 transition-colors hover:border-brand-secondary/45 dark:hover:border-brand-primary/50"
                       >
                         <div className="space-y-2">
                           <Badge variant="gold">
                             {t(`posts.${related.slug}.categoryLabel`)}
                           </Badge>
-                          <h3 className="text-base font-bold leading-snug text-foreground group-hover:text-[#030359] dark:group-hover:text-[#f27c22]">
+                          <h3 className="text-base font-bold leading-snug text-foreground group-hover:text-brand-ink">
                             {t(`posts.${related.slug}.title`)}
                           </h3>
                         </div>
-                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#030359] dark:text-white">
+                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-secondary dark:text-white">
                           <span>{t("detail.readArticle")}</span>
-                          <ArrowRightIcon className="size-3.5 text-[#f27c22] transition-transform group-hover:translate-x-0.5" />
+                          <ArrowRightIcon className="size-3.5 text-brand-primary transition-transform group-hover:translate-x-0.5" />
                         </span>
                       </LocalizedLink>
                     </StaggerItem>

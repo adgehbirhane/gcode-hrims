@@ -73,7 +73,7 @@ export function HeroDeviceShowcase() {
           d="M-40 310C80 260 150 380 290 340C430 300 500 120 710 150"
           stroke="currentColor"
           strokeWidth="1.2"
-          className="text-[#f27c22]"
+          className="text-brand-primary"
           initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 1 }}
           transition={{ duration: 1.4, ease: EASE_ORGANIC }}
@@ -82,7 +82,7 @@ export function HeroDeviceShowcase() {
           d="M-30 345C110 295 190 405 335 355C480 305 530 150 720 185"
           stroke="currentColor"
           strokeWidth="1"
-          className="text-[#030359]/45 dark:text-white"
+          className="text-brand-secondary/45 dark:text-white"
           initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 0.75 }}
           transition={{ duration: 1.6, delay: 0.15, ease: EASE_ORGANIC }}
@@ -91,7 +91,7 @@ export function HeroDeviceShowcase() {
           d="M-20 380C140 330 230 430 380 370C530 310 560 180 730 220"
           stroke="currentColor"
           strokeWidth="0.9"
-          className="text-[#030359]/30 dark:text-white/60"
+          className="text-brand-secondary/30 dark:text-white/60"
           initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 0.55 }}
           transition={{ duration: 1.8, delay: 0.25, ease: EASE_ORGANIC }}

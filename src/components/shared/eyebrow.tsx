@@ -15,11 +15,14 @@ export function Eyebrow({ children, className, onDark }: EyebrowProps) {
     <p
       className={cn(
         "flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em]",
-        onDark ? "text-[#f27c22]" : "text-[#030359] dark:text-[#f27c22]",
+        onDark ? "text-brand-primary" : "text-brand-ink",
         className,
       )}
     >
-      <span aria-hidden="true" className="h-0.5 w-8 shrink-0 bg-[#f27c22]" />
+      <span
+        aria-hidden="true"
+        className="h-0.5 w-8 shrink-0 bg-brand-primary"
+      />
       <span>{children}</span>
     </p>
   );

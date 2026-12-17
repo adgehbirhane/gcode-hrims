@@ -76,10 +76,10 @@ export default async function AboutPage({
               delay={0.08}
               className="lg:col-span-5"
             >
-              <Card className="border-t-4 border-t-[#030359] p-7 sm:p-8 dark:border-t-[#f27c22]">
+              <Card className="border-t-4 border-t-brand-secondary p-7 sm:p-8 dark:border-t-brand-primary">
                 <ul className="space-y-3.5 text-sm text-muted-foreground">
                   <li className="flex items-start gap-3">
-                    <MapPinIcon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
+                    <MapPinIcon className="mt-0.5 size-4 shrink-0 text-brand-primary" />
                     <span>
                       <Trans
                         t={t}
@@ -91,7 +91,7 @@ export default async function AboutPage({
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <CalendarIcon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
+                    <CalendarIcon className="mt-0.5 size-4 shrink-0 text-brand-primary" />
                     <span>
                       <Trans
                         t={t}
@@ -103,11 +103,11 @@ export default async function AboutPage({
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Building2Icon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
+                    <Building2Icon className="mt-0.5 size-4 shrink-0 text-brand-primary" />
                     <span>{t("about.facts.sectors")}</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
+                    <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-brand-primary" />
                     <span>{t("about.facts.services")}</span>
                   </li>
                 </ul>
@@ -121,7 +121,7 @@ export default async function AboutPage({
               className="space-y-4 lg:col-span-7"
             >
               <Eyebrow>{t("about.story.eyebrow")}</Eyebrow>
-              <h2 className="text-3xl font-bold tracking-tight text-[#030359] dark:text-white">
+              <h2 className="text-3xl font-bold tracking-tight text-brand-secondary dark:text-white">
                 {t("about.story.title")}
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground">
@@ -150,10 +150,10 @@ export default async function AboutPage({
             <StaggerGrid className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {COMPANY_PILLARS.map((pillar, index) => (
                 <StaggerItem key={pillar.id} interactive>
-                  <Card className="flex h-full flex-col justify-between p-6 transition-colors hover:border-[#030359]/45 dark:hover:border-[#f27c22]/50">
+                  <Card className="flex h-full flex-col justify-between p-6 transition-colors hover:border-brand-secondary/45 dark:hover:border-brand-primary/50">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-3">
-                        <div className="flex size-11 items-center justify-center rounded-lg bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#f27c22]">
+                        <div className="flex size-11 items-center justify-center rounded-lg bg-brand-secondary/10 text-brand-secondary dark:bg-brand-primary/15 dark:text-brand-primary">
                           <ModuleIcon
                             name={pillar.iconName}
                             className="size-5"

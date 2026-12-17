@@ -30,7 +30,7 @@ export function SectionHeader({
         <h2
           className={cn(
             "mt-4 max-w-xl text-3xl font-bold tracking-tight text-balance sm:text-[2.6rem] sm:leading-[1.12]",
-            onDark ? "text-white" : "text-[#030359] dark:text-white",
+            onDark ? "text-white" : "text-brand-secondary dark:text-white",
           )}
         >
           {title}

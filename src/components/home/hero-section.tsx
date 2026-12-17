@@ -45,7 +45,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={heroRef}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#030359] pt-[68px] text-white sm:pt-[76px]"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-brand-secondary pt-[68px] text-white sm:pt-[76px]"
     >
       <div className="mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -57,7 +57,9 @@ export function HeroSection() {
               </Eyebrow>
               <h1 className="mt-5 text-[2.3rem] font-bold leading-[1.08] tracking-tight text-balance text-white sm:text-5xl lg:text-[3.5rem]">
                 {t("hero.titlePrefix")}{" "}
-                <span className="text-[#f27c22]">{t("hero.titleAccent")}</span>
+                <span className="text-brand-primary">
+                  {t("hero.titleAccent")}
+                </span>
               </h1>
             </Reveal>
 
@@ -77,7 +79,7 @@ export function HeroSection() {
                   asChild
                   variant="outline"
                   size="lg"
-                  className="border-white/30 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#030359] dark:hover:bg-white dark:hover:text-[#030359]"
+                  className="border-white/30 bg-transparent text-white hover:border-white hover:bg-white hover:text-brand-secondary dark:hover:bg-white dark:hover:text-brand-secondary"
                 >
                   <LocalizedLink
                     href="/#lifecycle-workflow"
@@ -111,7 +113,7 @@ export function HeroSection() {
               key={point}
               className="flex items-center gap-3 py-5 text-sm font-medium sm:justify-center sm:px-4"
             >
-              <CheckCircle2Icon className="size-4 shrink-0 text-[#f27c22]" />
+              <CheckCircle2Icon className="size-4 shrink-0 text-brand-primary" />
               <span>{point}</span>
             </li>
           ))}

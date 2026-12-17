@@ -62,7 +62,12 @@ export function BrandMark({
               inverted ? "text-white" : "text-foreground",
             )}
           >
-            gCODE <span className="text-[#f27c22]">HRMS</span>
+            gCODE{" "}
+            <span
+              className={inverted ? "text-brand-primary" : "text-brand-accent"}
+            >
+              HRMS
+            </span>
           </span>
           <span
             className={cn(

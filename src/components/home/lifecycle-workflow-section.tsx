@@ -77,16 +77,16 @@ export function LifecycleWorkflowSection() {
                 delay={((stage.step - 1) % 3) * 0.08}
                 className="flex"
               >
-                <article className="group relative flex flex-1 flex-col border border-border bg-card p-6 transition-[border-color,box-shadow] duration-300 hover:border-[#f27c22]/50 hover:shadow-[var(--elevation-3)]">
+                <article className="group relative flex flex-1 flex-col border border-border bg-card p-6 transition-[border-color,box-shadow] duration-300 hover:border-brand-primary/50 hover:shadow-[var(--elevation-3)]">
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-[#f27c22] transition-transform duration-300 group-hover:scale-x-100"
+                    className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-brand-primary transition-transform duration-300 group-hover:scale-x-100"
                   />
                   <div className="flex items-center gap-3">
-                    <span className="flex size-9 shrink-0 items-center justify-center bg-[#030359] text-[#f27c22] dark:bg-[#f27c22]/15">
+                    <span className="flex size-9 shrink-0 items-center justify-center bg-brand-secondary text-brand-primary dark:bg-brand-primary/15">
                       <Icon aria-hidden="true" className="size-4.5" />
                     </span>
-                    <h3 className="flex-1 text-base font-bold leading-snug tracking-tight text-[#030359] dark:text-white">
+                    <h3 className="flex-1 text-base font-bold leading-snug tracking-tight text-brand-secondary dark:text-white">
                       {t(`lifecycle.stages.${stage.id}.title`)}
                     </h3>
                     <span
@@ -105,7 +105,7 @@ export function LifecycleWorkflowSection() {
                         <li key={item} className="flex items-start gap-2">
                           <span
                             aria-hidden="true"
-                            className="mt-1.5 size-1 shrink-0 bg-[#f27c22]"
+                            className="mt-1.5 size-1 shrink-0 bg-brand-primary"
                           />
                           <span>{item}</span>
                         </li>

@@ -84,9 +84,9 @@ export default async function SecurityPage({
               const Icon = CONTROL_ICONS[index] ?? ServerIcon;
               return (
                 <StaggerItem key={control.title} interactive>
-                  <Card className="flex h-full flex-col justify-between p-7 transition-colors hover:border-[#030359]/45 dark:hover:border-[#f27c22]/50">
+                  <Card className="flex h-full flex-col justify-between p-7 transition-colors hover:border-brand-secondary/45 dark:hover:border-brand-primary/50">
                     <div className="space-y-3.5">
-                      <div className="flex size-11 items-center justify-center rounded-lg bg-[#030359]/10 text-[#030359] dark:bg-[#f27c22]/15 dark:text-[#f27c22]">
+                      <div className="flex size-11 items-center justify-center rounded-lg bg-brand-secondary/10 text-brand-secondary dark:bg-brand-primary/15 dark:text-brand-primary">
                         <Icon className="size-5" />
                       </div>
                       <CardTitle>{control.title}</CardTitle>
@@ -115,7 +115,7 @@ export default async function SecurityPage({
                     key={item}
                     className="flex items-start gap-2.5 rounded-lg border border-border/80 bg-surface-container-low p-3 text-xs font-medium text-foreground"
                   >
-                    <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
+                    <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-brand-primary" />
                     <span>{item}</span>
                   </li>
                 ))}

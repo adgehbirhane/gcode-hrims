@@ -87,7 +87,7 @@ export function SiteFooter() {
   ] as const;
 
   return (
-    <footer className="relative border-t-4 border-[#f27c22] bg-card text-foreground dark:bg-surface-container-lowest">
+    <footer className="relative border-t-4 border-brand-primary bg-card text-foreground dark:bg-surface-container-lowest">
       <div className="relative z-20 mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">
         <Reveal className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Company Logo + Subtitle Description */}
@@ -101,7 +101,7 @@ export function SiteFooter() {
           {/* Columns 2 & 3: Platform & Company Navigation */}
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title} className="space-y-4 lg:col-span-2">
-              <h2 className="text-xs font-bold tracking-wider uppercase text-[#030359] dark:text-white">
+              <h2 className="text-xs font-bold tracking-wider uppercase text-brand-secondary dark:text-white">
                 {FOOTER_COLUMN_TITLE_KEYS[col.title]
                   ? t(FOOTER_COLUMN_TITLE_KEYS[col.title])
                   : col.title}
@@ -111,7 +111,7 @@ export function SiteFooter() {
                   <li key={link.href}>
                     <LocalizedLink
                       href={link.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-[#030359] dark:hover:text-[#f27c22]"
+                      className="text-sm text-muted-foreground transition-colors hover:text-brand-ink"
                     >
                       {FOOTER_LINK_KEYS[link.href]
                         ? t(FOOTER_LINK_KEYS[link.href])
@@ -125,33 +125,33 @@ export function SiteFooter() {
 
           {/* Column 4: Direct Contact Details + Connect Icons */}
           <div className="space-y-4 lg:col-span-4">
-            <h2 className="text-xs font-bold tracking-wider uppercase text-[#030359] dark:text-white">
+            <h2 className="text-xs font-bold tracking-wider uppercase text-brand-secondary dark:text-white">
               {t("footer.contactTitle")}
             </h2>
             <address className="not-italic space-y-2.5 text-sm text-muted-foreground">
               <a
                 href={`mailto:${SITE_CONFIG.salesEmail}`}
-                className="flex items-center gap-2 break-words transition-colors hover:text-[#030359] dark:hover:text-[#f27c22]"
+                className="flex items-center gap-2 break-words transition-colors hover:text-brand-ink"
               >
-                <MailIcon className="size-4 shrink-0 text-[#f27c22]" />
+                <MailIcon className="size-4 shrink-0 text-brand-primary" />
                 <span>{SITE_CONFIG.salesEmail}</span>
               </a>
               <a
                 href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
-                className="flex items-center gap-2 transition-colors hover:text-[#030359] dark:hover:text-[#f27c22]"
+                className="flex items-center gap-2 transition-colors hover:text-brand-ink"
               >
-                <PhoneIcon className="size-4 shrink-0 text-[#f27c22]" />
+                <PhoneIcon className="size-4 shrink-0 text-brand-primary" />
                 <span>{SITE_CONFIG.phone}</span>
               </a>
               <a
                 href={`tel:${SITE_CONFIG.secondaryPhone.replace(/\s+/g, "")}`}
-                className="flex items-center gap-2 transition-colors hover:text-[#030359] dark:hover:text-[#f27c22]"
+                className="flex items-center gap-2 transition-colors hover:text-brand-ink"
               >
-                <PhoneIcon className="size-4 shrink-0 text-[#f27c22]" />
+                <PhoneIcon className="size-4 shrink-0 text-brand-primary" />
                 <span>{SITE_CONFIG.secondaryPhone}</span>
               </a>
               <div className="flex items-start gap-2">
-                <MapPinIcon className="mt-0.5 size-4 shrink-0 text-[#f27c22]" />
+                <MapPinIcon className="mt-0.5 size-4 shrink-0 text-brand-primary" />
                 <span>{t("site.location")}</span>
               </div>
             </address>
@@ -167,7 +167,7 @@ export function SiteFooter() {
                     {...(item.external
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
-                    className="flex size-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-[#f27c22]/40 hover:bg-[#f27c22] hover:text-[#030359]"
+                    className="flex size-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-brand-primary/40 hover:bg-brand-primary hover:text-brand-secondary"
                   >
                     <Icon aria-hidden="true" className="size-4" />
                     <span className="sr-only">{item.label}</span>
@@ -194,7 +194,7 @@ export function SiteFooter() {
                     href={SITE_CONFIG.companyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-foreground transition-colors hover:text-[#030359] dark:hover:text-[#f27c22] hover:underline"
+                    className="font-medium text-foreground transition-colors hover:text-brand-ink hover:underline"
                   >
                     {SITE_CONFIG.companyName}
                   </a>

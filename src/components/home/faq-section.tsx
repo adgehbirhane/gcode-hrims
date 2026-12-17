@@ -25,7 +25,7 @@ export function FaqSection() {
         <div className="lg:col-span-4">
           <Reveal className="lg:sticky lg:top-28">
             <Eyebrow>{t("faq.eyebrow")}</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#030359] sm:text-[2.6rem] sm:leading-[1.12] dark:text-white">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-brand-secondary sm:text-[2.6rem] sm:leading-[1.12] dark:text-white">
               {t("faq.title")}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
@@ -64,7 +64,7 @@ export function FaqSection() {
                               key={bullet}
                               className="flex items-center gap-2 text-foreground"
                             >
-                              <CheckCircle2Icon className="size-4 shrink-0 text-[#f27c22]" />
+                              <CheckCircle2Icon className="size-4 shrink-0 text-brand-primary" />
                               <span>{bullet}</span>
                             </li>
                           ))}

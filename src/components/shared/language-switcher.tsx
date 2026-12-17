@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckIcon, ChevronDownIcon, GlobeIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-
+import { headerControlClass } from "@/components/shared/header-control";
 import { EASE_ORGANIC } from "@/components/shared/motion";
 import { Button } from "@/components/ui/button";
 import { useCurrentLocale, useSwitchLocale, useT } from "@/i18n/client";
@@ -64,7 +64,7 @@ export function LanguageSwitcher({
     return (
       <div className="space-y-2 py-3">
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          <GlobeIcon className="size-3.5 text-[#f27c22]" />
+          <GlobeIcon className="size-3.5 text-brand-primary" />
           <span>{t("language.label")}</span>
         </p>
         <fieldset
@@ -83,7 +83,7 @@ export function LanguageSwitcher({
                 className={cn(
                   "flex items-center justify-between rounded-[6px] border px-3 py-2 text-left text-xs transition-colors",
                   isActive
-                    ? "border-[#030359] border-b-2 border-b-[#f27c22] bg-[#030359]/[0.08] font-semibold text-[#030359] dark:border-[#f27c22] dark:bg-[#f27c22]/20 dark:text-white"
+                    ? "border-brand-secondary border-b-2 border-b-brand-primary bg-brand-secondary/[0.08] font-semibold text-brand-secondary dark:border-brand-primary dark:bg-brand-primary/20 dark:text-white"
                     : "border-border bg-card text-foreground hover:border-primary/40",
                 )}
               >
@@ -103,24 +103,22 @@ export function LanguageSwitcher({
     <div ref={containerRef} className="relative">
       <Button
         type="button"
-        variant="outline"
+        variant="ghost"
         size="sm"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`${t("a11y.languageSwitcher")} (${activeMeta.nativeName})`}
         onClick={() => setOpen((prev) => !prev)}
-        className={cn(
-          "h-9 gap-1.5 rounded-[6px] px-2.5 text-xs font-semibold transition-colors duration-200",
-          inverted
-            ? "border-white/25 bg-white/10 text-white hover:border-white/50 hover:bg-white/20 hover:text-white"
-            : "border-border/60 bg-transparent text-foreground hover:bg-surface-container-high",
+        className={headerControlClass(
+          inverted,
+          "gap-1.5 px-2.5 text-xs font-semibold",
         )}
       >
         <GlobeIcon
           aria-hidden="true"
           className={cn(
-            "size-3.5 shrink-0",
-            inverted ? "text-[#f27c22]" : "text-[#030359] dark:text-[#f27c22]",
+            "size-4 shrink-0",
+            inverted ? "text-brand-primary" : "text-brand-ink",
           )}
         />
         <span>{activeMeta.shortCode}</span>
@@ -158,7 +156,7 @@ export function LanguageSwitcher({
                   className={cn(
                     "flex w-full items-center justify-between gap-2 rounded-[6px] px-2.5 py-2 text-left text-xs transition-colors",
                     isActive
-                      ? "bg-[#030359]/[0.08] font-semibold text-[#030359] dark:bg-[#f27c22]/20 dark:text-white"
+                      ? "bg-brand-secondary/[0.08] font-semibold text-brand-secondary dark:bg-brand-primary/20 dark:text-white"
                       : "text-foreground hover:bg-surface-container-low",
                   )}
                 >
@@ -177,7 +175,7 @@ export function LanguageSwitcher({
                       {meta.shortCode}
                     </span>
                     {isActive ? (
-                      <CheckIcon className="size-3.5 text-[#f27c22]" />
+                      <CheckIcon className="size-3.5 text-brand-primary" />
                     ) : null}
                   </div>
                 </button>

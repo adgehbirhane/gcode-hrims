@@ -428,7 +428,7 @@ export function DemoRequestForm({
                               className={cn(
                                 "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
                                 active
-                                  ? "border-[#030359] border-b-2 border-b-[#f27c22] bg-[#030359]/[0.08] font-semibold text-[#030359] dark:border-[#f27c22] dark:bg-[#f27c22]/20 dark:text-white"
+                                  ? "border-brand-secondary border-b-2 border-b-brand-primary bg-brand-secondary/[0.08] font-semibold text-brand-secondary dark:border-brand-primary dark:bg-brand-primary/20 dark:text-white"
                                   : "border-border bg-surface-container-low text-muted-foreground hover:border-primary/40 hover:text-foreground",
                               )}
                             >
