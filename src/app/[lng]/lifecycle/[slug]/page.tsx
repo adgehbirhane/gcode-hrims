@@ -1,10 +1,4 @@
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ChevronRightIcon,
-  LayersIcon,
-  MonitorIcon,
-} from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -28,7 +22,6 @@ import { LOCALE_META, resolveLocale } from "@/i18n/config";
 import { localizeHref } from "@/i18n/routing";
 import { getT } from "@/i18n/server";
 import { buildDemoContactHref } from "@/lib/demo-link";
-import { LIFECYCLE_ICON_MAP } from "@/lib/lifecycle-icons";
 import { languageAlternates } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 import type {
@@ -115,9 +108,7 @@ export default async function LifecycleModulePage({
   const { t: tHome } = await getT("home", { lng: locale });
   const { t: tLifecycle } = await getT("lifecycle", { lng: locale });
 
-  const StageIcon = LIFECYCLE_ICON_MAP[stage.iconName];
   const stageTitle = tHome(`lifecycle.stages.${stage.id}.title`);
-  const stagePhase = tHome(`lifecycle.stages.${stage.id}.phase`);
   const stageSummary = tHome(`lifecycle.stages.${stage.id}.summary`);
   const analyticsFocus = tHome(`lifecycle.stages.${stage.id}.analyticsFocus`);
   const rawItems = tHome(`lifecycle.stages.${stage.id}.items`, {
@@ -182,14 +173,6 @@ export default async function LifecycleModulePage({
     { label: tLifecycle("ui.page.factReports"), value: analyticsFocus },
   ];
 
-  const sectionLinks = [
-    { href: "#overview", label: tLifecycle("ui.page.navOverview") },
-    { href: "#workflow", label: tLifecycle("ui.page.navWorkflow") },
-    { href: "#capabilities", label: tLifecycle("ui.page.navCapabilities") },
-    { href: "#policies", label: tLifecycle("ui.page.navPolicies") },
-    { href: "#roles", label: tLifecycle("ui.page.navRoles") },
-  ];
-
   const pagerEntries = [
     previousStage
       ? { stage: previousStage, direction: "previous" as const }
@@ -227,84 +210,40 @@ export default async function LifecycleModulePage({
     <>
       <JsonLd data={breadcrumbSchema} />
 
-      {/* Clean Editorial Navy Header (Aligned with Blog Detail Page) */}
-      <section className="relative overflow-hidden bg-institutional-hero pt-28 pb-24 text-white sm:pt-32 sm:pb-28 lg:pt-36 lg:pb-36">
+      {/* Title-only hero: same max-w-4xl measure as blogs details, screenshot below overlaps ~25% */}
+      <section className="relative overflow-hidden bg-institutional-hero pt-32 pb-36 text-white sm:pt-36 sm:pb-40 lg:pt-44 lg:pb-48">
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal immediate y={12} className="space-y-4">
-            <nav aria-label={tLifecycle("ui.page.breadcrumbAria")}>
-              <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-semibold uppercase tracking-wider text-white/85">
-                <li>
-                  <LocalizedLink
-                    href="/"
-                    className="transition-colors hover:text-brand-primary"
-                  >
-                    {tLifecycle("ui.page.breadcrumbHome")}
-                  </LocalizedLink>
-                </li>
-                <li aria-hidden="true">
-                  <ChevronRightIcon className="size-3.5 text-brand-primary" />
-                </li>
-                <li>
-                  <LocalizedLink
-                    href="/#lifecycle-workflow"
-                    className="transition-colors hover:text-brand-primary"
-                  >
-                    {tLifecycle("ui.page.breadcrumbLifecycle")}
-                  </LocalizedLink>
-                </li>
-                <li aria-hidden="true">
-                  <ChevronRightIcon className="size-3.5 text-brand-primary" />
-                </li>
-                <li aria-current="page" className="text-white">
-                  {stageTitle}
-                </li>
-              </ol>
-            </nav>
+            <LocalizedLink
+              href="/#lifecycle-workflow"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white/85 transition-colors hover:text-brand-primary"
+            >
+              <ArrowLeftIcon className="size-3.5 text-brand-primary" />
+              <span>{tLifecycle("ui.page.backToAll")}</span>
+            </LocalizedLink>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Badge
-                variant="gold"
-                className="border-brand-primary bg-brand-primary text-brand-secondary dark:bg-brand-primary dark:text-brand-secondary"
-              >
-                <StageIcon aria-hidden="true" className="size-3" />
-                <span>
-                  {tLifecycle("ui.page.moduleBadge", {
-                    step: String(stage.step).padStart(2, "0"),
-                    total: LIFECYCLE_STAGES.length,
-                  })}
-                </span>
-              </Badge>
-              <span className="inline-flex items-center gap-1 text-xs text-white/85">
-                <LayersIcon className="size-3.5 text-brand-primary" />
-                {stagePhase}
-              </span>
-              <span className="inline-flex items-center gap-1 text-xs text-white/85 tabular-nums">
-                <MonitorIcon className="size-3.5 text-brand-primary" />
-                {tLifecycle("ui.page.screensAvailable", {
-                  count: screenshots.length,
-                })}
-              </span>
-            </div>
-
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:leading-tight">
+            <p className="pt-1 text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">
+              {tLifecycle("ui.page.moduleBadge", {
+                step: String(stage.step).padStart(2, "0"),
+                total: LIFECYCLE_STAGES.length,
+              })}
+            </p>
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
               {stageTitle}
             </h1>
-            <p className="text-base leading-relaxed text-white/85">
+            <p className="max-w-2xl text-base leading-relaxed text-white/85">
               {stageSummary}
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* Single-Column Editorial Body Matching Blog Detail Proportions */}
+      {/* Single-Column Editorial Body Matching Blog Detail Width (max-w-4xl) */}
       <ScrollSectionBand>
         <article className="bg-surface pb-12 lg:pb-16">
-          <div className="mx-auto max-w-4xl space-y-10 px-4 sm:px-6 lg:px-8">
+          <div className="@container mx-auto max-w-4xl space-y-12 px-4 sm:px-6 lg:px-8">
             {/* Auto-Sliding Module Screen Showcase Overlapping Hero Boundary */}
-            <Reveal
-              immediate
-              className="relative z-10 -mt-14 sm:-mt-20 lg:-mt-24"
-            >
+            <Reveal immediate className="relative z-10 -mt-[12.7cqw]">
               <LifecycleScreenShowcase
                 stageTitle={stageTitle}
                 screenshots={screenshots}
@@ -333,25 +272,6 @@ export default async function LifecycleModulePage({
                 ))}
               </dl>
             </Reveal>
-
-            {/* In-page navigation */}
-            <nav
-              aria-label={tLifecycle("ui.page.onThisPage")}
-              className="flex flex-wrap items-center gap-2"
-            >
-              <span className="mr-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                {tLifecycle("ui.page.onThisPage")}
-              </span>
-              {sectionLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-secondary/50 hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:border-brand-primary/50"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
 
             {/* Operational Overview, Process Flow, Capabilities, Policies & Outputs */}
             <LifecycleModuleWorkbench
@@ -406,7 +326,7 @@ export default async function LifecycleModulePage({
                       <LocalizedLink
                         href={`/lifecycle/${target.id}`}
                         className={cn(
-                          "group flex h-full flex-col gap-2 rounded-xl border border-border bg-card p-5 transition-colors hover:border-brand-secondary/45 dark:hover:border-brand-primary/50",
+                          "group flex h-full flex-col gap-2 rounded-[6px] border border-border bg-card p-5 transition-colors hover:border-brand-secondary/45 dark:hover:border-brand-primary/50",
                           isNext ? "items-end text-right" : "items-start",
                         )}
                       >

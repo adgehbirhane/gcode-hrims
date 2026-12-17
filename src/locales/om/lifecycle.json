@@ -2,7 +2,6 @@
   "ui": {
     "exploreStage": "Adeemsa hojii fi seerota sakatta'i",
     "exploreStageAria": "Bal'ina guutuu {{title}} sakatta'i",
-    "interactiveHint": "Adeemsa hojii guutuu, karra mirkaneessaa, imaammataa fi bu'aa isaa ilaaluuf kaardii sadarkaa kamiyyuu cuqaasaa.",
     "page": {
       "moduleBadge": "Sadarkaa {{step}} kan {{total}}",
       "notFoundTitle": "Fuulli Moodulii Hin Argamne",
@@ -26,15 +25,8 @@
       "nextScreen": "Fuula itti aanu",
       "demoCta": "{{title}} Agarsiisa Kallattiin Ilaalaa",
       "continueExploring": "Mooduloota Marsaa Hojii Itti Aanan Ilaalaa",
-      "onThisPage": "Fuula kana irratti",
-      "navOverview": "Ibsa waliigalaa",
-      "navWorkflow": "Adeemsa hojii",
-      "navCapabilities": "Dandeettiiwwan",
-      "navPolicies": "Imaammatoota",
-      "navRoles": "Gaheewwan fi bu'aawwan",
       "prevStage": "Sadarkaa duraa",
       "nextStage": "Sadarkaa itti aanu",
-      "breadcrumbAria": "Daandii fuulaa",
       "factStage": "Sadarkaa",
       "factComponents": "Kutaalee",
       "factViews": "Mul'ata sirnaa",

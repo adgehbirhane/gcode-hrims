@@ -2,7 +2,6 @@
   "ui": {
     "exploreStage": "የሥራ ፍሰቱን እና ሕጎቹን ይመልከቱ",
     "exploreStageAria": "የ {{title}} ሙሉ ዝርዝሮችን ይመልከቱ",
-    "interactiveHint": "የእያንዳንዱን ደረጃ ሙሉ የሥራ ፍሰት፣ የማጽደቅ ደረጃዎች፣ ፖሊሲዎች እና ውጤቶች ለማየት ማንኛውንም ካርድ ይጫኑ።",
     "page": {
       "moduleBadge": "ደረጃ {{step}} ከ {{total}}",
       "notFoundTitle": "የሞጁል ገጽ አልተገኘም",
@@ -26,15 +25,8 @@
       "nextScreen": "ቀጣይ ገጽ",
       "demoCta": "{{title}}ን በቀጥታ ማሳያ ይመልከቱ",
       "continueExploring": "ቀጣይ የሥራ ዑደት ሞጁሎችን ይመልከቱ",
-      "onThisPage": "በዚህ ገጽ ላይ",
-      "navOverview": "አጠቃላይ እይታ",
-      "navWorkflow": "የሥራ ፍሰት",
-      "navCapabilities": "አቅሞች",
-      "navPolicies": "ፖሊሲዎች",
-      "navRoles": "ሚናዎች እና ውጤቶች",
       "prevStage": "ቀዳሚ ደረጃ",
       "nextStage": "ቀጣይ ደረጃ",
-      "breadcrumbAria": "የገጽ መንገድ",
       "factStage": "ደረጃ",
       "factComponents": "ክፍሎች",
       "factViews": "የሥርዓት ገጾች",

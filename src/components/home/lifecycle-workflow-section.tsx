@@ -31,18 +31,8 @@ export function LifecycleWorkflowSection() {
           })}
         />
 
-        <Reveal delay={0.04} className="mt-5">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
-            <span
-              aria-hidden="true"
-              className="size-2 rounded-full bg-brand-primary"
-            />
-            <span>{tLifecycle("ui.interactiveHint")}</span>
-          </p>
-        </Reveal>
-
         {/* Interactive architectural cards linking to dedicated lifecycle module pages */}
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {LIFECYCLE_STAGES.map((stage) => {
             const Icon = LIFECYCLE_ICON_MAP[stage.iconName];
             const stageTitle = t(`lifecycle.stages.${stage.id}.title`);

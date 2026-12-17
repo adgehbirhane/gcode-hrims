@@ -2,7 +2,6 @@
   "ui": {
     "exploreStage": "Explore workflow & rules",
     "exploreStageAria": "Explore full details for {{title}}",
-    "interactiveHint": "Click any stage card to inspect its end-to-end workflow, approval gates, policies, and outputs.",
     "page": {
       "moduleBadge": "Stage {{step}} of {{total}}",
       "notFoundTitle": "Lifecycle Module Not Found",
@@ -26,15 +25,8 @@
       "nextScreen": "Next screen",
       "demoCta": "See {{title}} in a Live Demo",
       "continueExploring": "Continue Exploring Lifecycle",
-      "onThisPage": "On this page",
-      "navOverview": "Overview",
-      "navWorkflow": "Process flow",
-      "navCapabilities": "Capabilities",
-      "navPolicies": "Policies",
-      "navRoles": "Roles & outputs",
       "prevStage": "Previous stage",
       "nextStage": "Next stage",
-      "breadcrumbAria": "Breadcrumb",
       "factStage": "Stage",
       "factComponents": "Components",
       "factViews": "System views",

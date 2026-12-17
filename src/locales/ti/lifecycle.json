@@ -2,7 +2,6 @@
   "ui": {
     "exploreStage": "መስርሕ ስራሕን ሕግታትን ርኣዩ",
     "exploreStageAria": "ምሉእ ዝርዝራት {{title}} ርኣዩ",
-    "interactiveHint": "ናይ ነፍሲ ወከፍ ብርኪ ምሉእ መስርሕ ስራሕ፣ መስርሕ ምጽዳቕ፣ ፖሊሲታትን ውጽኢታትን ንምርኣይ ዝኾነ ካርድ ጠውቑ።",
     "page": {
       "moduleBadge": "ብርኪ {{step}} ካብ {{total}}",
       "notFoundTitle": "ገጽ ሞጁል ኣይተረኽበን",
@@ -26,15 +25,8 @@
       "nextScreen": "ዝቕጽል ገጽ",
       "demoCta": "{{title}} ብቀጥታዊ መርኣዪ ርኣዩ",
       "continueExploring": "ዝቕጽሉ ሞጁላት ዑደት ስራሕ ርኣዩ",
-      "onThisPage": "ኣብዚ ገጽ",
-      "navOverview": "ሓፈሻዊ ትሕዝቶ",
-      "navWorkflow": "መስርሕ ስራሕ",
-      "navCapabilities": "ዓቕምታት",
-      "navPolicies": "ፖሊሲታት",
-      "navRoles": "ተራታትን ውጽኢታትን",
       "prevStage": "ዝሓለፈ ብርኪ",
       "nextStage": "ዝቕጽል ብርኪ",
-      "breadcrumbAria": "መንገዲ ገጽ",
       "factStage": "ብርኪ",
       "factComponents": "ክፍልታት",
       "factViews": "ገጻት ስርዓት",

@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { BlogsExplorer } from "@/components/blogs/blogs-explorer";
@@ -193,7 +193,18 @@ describe("HRMS product website interactive flows", () => {
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Expand view" }));
-    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog).toBeInTheDocument();
+    expect(within(dialog).getByRole("status")).toBeInTheDocument();
+    const lightboxImg = within(dialog).getByAltText(
+      "Payroll Management — Itemized Employee Payslip",
+    );
+    expect(lightboxImg).toHaveClass("opacity-0");
+    fireEvent.load(lightboxImg);
+    await waitFor(() => {
+      expect(within(dialog).queryByRole("status")).not.toBeInTheDocument();
+    });
+    expect(lightboxImg).toHaveClass("opacity-100");
     fireEvent.click(
       screen.getByRole("button", { name: /Exit expanded view/i }),
     );
