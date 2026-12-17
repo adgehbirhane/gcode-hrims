@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { useState } from "react";
 
-import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { LocalizedLink } from "@/components/shared/localized-link";
 import { ModuleIcon } from "@/components/shared/module-icon";
 import { EASE_ORGANIC, Reveal } from "@/components/shared/motion";
@@ -13,6 +12,7 @@ import { Button } from "@/components/ui/button";
 
 import { IMPLEMENTATION_PHASES } from "@/data/company";
 import { useT } from "@/i18n/client";
+import { buildDemoContactHref } from "@/lib/demo-link";
 import { cn } from "@/lib/utils";
 import type { IconName } from "@/types/hrims";
 
@@ -25,7 +25,6 @@ const PHASE_ICONS: Record<string, IconName> = {
 
 export function DeliveryMethodologySection() {
   const { t } = useT("home");
-  const { openDemoModal } = useDemoModal();
   const [activeIndex, setActiveIndex] = useState(0);
 
   function stepSlide(delta: -1 | 1) {
@@ -122,12 +121,13 @@ export function DeliveryMethodologySection() {
             </AnimatePresence>
 
             <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-border pt-6">
-              <Button
-                type="button"
-                onClick={() => openDemoModal([activePhaseTitle])}
-              >
-                {t("methodology.primaryCta")}
-                <ArrowRightIcon className="size-4" />
+              <Button asChild>
+                <LocalizedLink
+                  href={buildDemoContactHref({ focus: [activePhaseTitle] })}
+                >
+                  {t("methodology.primaryCta")}
+                  <ArrowRightIcon className="size-4" />
+                </LocalizedLink>
               </Button>
               <Button asChild variant="outline">
                 <LocalizedLink href="/about">

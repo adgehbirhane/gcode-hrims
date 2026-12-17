@@ -6,6 +6,7 @@ import { DemoRequestForm } from "@/components/forms/demo-request-form";
 describe("DemoRequestForm", () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    window.history.replaceState(null, "", "/");
   });
 
   it("shows validation feedback when submitted empty", async () => {
@@ -98,5 +99,21 @@ describe("DemoRequestForm", () => {
     await waitFor(() => {
       expect(screen.getByText("Quote Request Received")).toBeInTheDocument();
     });
+  });
+
+  it("reads focus scope and quote mode from URL query parameters on the contact page", async () => {
+    window.history.replaceState(
+      null,
+      "",
+      "/contact?mode=quote&focus=Payroll+Management&focus=Pro+Plan#demo-request-form",
+    );
+
+    render(<DemoRequestForm />);
+
+    expect(await screen.findByText("Payroll Management")).toBeInTheDocument();
+    expect(screen.getByText("Pro Plan")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Request Custom Quote/i }),
+    ).toBeInTheDocument();
   });
 });

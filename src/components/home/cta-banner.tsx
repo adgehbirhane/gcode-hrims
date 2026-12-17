@@ -2,11 +2,11 @@
 
 import { ArrowRightIcon } from "lucide-react";
 
-import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { LocalizedLink } from "@/components/shared/localized-link";
 import { Reveal } from "@/components/shared/motion";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/i18n/client";
+import { DEMO_CONTACT_HREF } from "@/lib/demo-link";
 
 interface CtaBannerProps {
   secondaryHref?: string;
@@ -18,7 +18,6 @@ export function CtaBanner({
   secondaryLabel,
 }: CtaBannerProps) {
   const { t } = useT("common");
-  const { openDemoModal } = useDemoModal();
 
   return (
     <section className="bg-surface px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
@@ -32,9 +31,11 @@ export function CtaBanner({
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
-          <Button type="button" size="lg" onClick={() => openDemoModal()}>
-            {t("ctaBanner.primaryCta")}
-            <ArrowRightIcon className="size-4" />
+          <Button asChild size="lg">
+            <LocalizedLink href={DEMO_CONTACT_HREF}>
+              {t("ctaBanner.primaryCta")}
+              <ArrowRightIcon className="size-4" />
+            </LocalizedLink>
           </Button>
           <Button
             asChild

@@ -5,18 +5,17 @@ import { ArrowDownIcon, ArrowRightIcon, CheckCircle2Icon } from "lucide-react";
 import { type MouseEvent, useRef } from "react";
 
 import { HeroDeviceShowcase } from "@/components/home/hero-device-showcase";
-import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { Eyebrow } from "@/components/shared/eyebrow";
 import { LocalizedLink } from "@/components/shared/localized-link";
 import { EASE_ORGANIC, Reveal } from "@/components/shared/motion";
 import { Button } from "@/components/ui/button";
 import { useCurrentLocale, useT } from "@/i18n/client";
 import { localizeHref } from "@/i18n/routing";
+import { DEMO_CONTACT_HREF } from "@/lib/demo-link";
 
 export function HeroSection() {
   const { t } = useT("home");
   const locale = useCurrentLocale();
-  const { openDemoModal } = useDemoModal();
   const heroRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -71,9 +70,11 @@ export function HeroSection() {
 
             <Reveal immediate delay={0.15} y={10}>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button type="button" size="lg" onClick={() => openDemoModal()}>
-                  {t("hero.primaryCta")}
-                  <ArrowRightIcon className="size-4" />
+                <Button asChild size="lg">
+                  <LocalizedLink href={DEMO_CONTACT_HREF}>
+                    {t("hero.primaryCta")}
+                    <ArrowRightIcon className="size-4" />
+                  </LocalizedLink>
                 </Button>
                 <Button
                   asChild

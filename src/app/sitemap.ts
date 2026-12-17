@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { BLOG_POSTS } from "@/data/blogs";
+import { LIFECYCLE_STAGES } from "@/data/lifecycle";
 import { SITE_URL } from "@/data/site";
 import { LOCALE_META, SUPPORTED_LNGS } from "@/i18n/config";
 import { localizeHref } from "@/i18n/routing";
@@ -61,5 +62,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
   });
 
-  return [...staticEntries, ...blogEntries];
+  const lifecycleEntries: MetadataRoute.Sitemap = LIFECYCLE_STAGES.flatMap(
+    (stage) => {
+      const path = `/lifecycle/${stage.id}`;
+      return SUPPORTED_LNGS.map((lng) => ({
+        url: `${SITE_URL}${localizeHref(path, lng)}`,
+        lastModified,
+        changeFrequency: "monthly" as const,
+        priority: lng === "en" ? 0.8 : 0.72,
+        alternates: {
+          languages: localizedUrlMap(path),
+        },
+      }));
+    },
+  );
+
+  return [...staticEntries, ...lifecycleEntries, ...blogEntries];
 }

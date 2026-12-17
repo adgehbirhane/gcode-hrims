@@ -1,0 +1,799 @@
+{
+  "ui": {
+    "exploreStage": "Explore workflow & rules",
+    "exploreStageAria": "Explore full details for {{title}}",
+    "interactiveHint": "Click any stage card to inspect its end-to-end workflow, approval gates, policies, and outputs.",
+    "page": {
+      "moduleBadge": "Stage {{step}} of {{total}}",
+      "notFoundTitle": "Lifecycle Module Not Found",
+      "breadcrumbHome": "Home",
+      "breadcrumbLifecycle": "Employee Lifecycle",
+      "backToAll": "All Lifecycle Modules",
+      "subModulesCount": "{{count}} Components",
+      "screensAvailable": "{{count}} System Views",
+      "overviewHeading": "Operational Overview",
+      "subModulesHeading": "Included Components",
+      "galleryHeading": "Live System Screens",
+      "workflowHeading": "End-to-End Process Flow",
+      "stepLabel": "Step {{num}}",
+      "capabilitiesHeading": "Core Architectural Capabilities",
+      "governanceHeading": "Institutional Policies & Safeguards",
+      "rolesHeading": "Roles & Approval Gates",
+      "outputsHeading": "Generated Outputs & Reports",
+      "inspectFullscreen": "Expand view",
+      "closeFullscreen": "Exit expanded view",
+      "prevScreen": "Previous screen",
+      "nextScreen": "Next screen",
+      "demoCta": "See {{title}} in a Live Demo",
+      "continueExploring": "Continue Exploring Lifecycle",
+      "onThisPage": "On this page",
+      "navOverview": "Overview",
+      "navWorkflow": "Process flow",
+      "navCapabilities": "Capabilities",
+      "navPolicies": "Policies",
+      "navRoles": "Roles & outputs",
+      "prevStage": "Previous stage",
+      "nextStage": "Next stage",
+      "breadcrumbAria": "Breadcrumb",
+      "factStage": "Stage",
+      "factComponents": "Components",
+      "factViews": "System views",
+      "factReports": "Reporting focus"
+    }
+  },
+  "stages": {
+    "recruitment": {
+      "overview": "Unifies annual manpower planning, vacancy consolidation, a public careers portal, merit-based auto-screening, exams, panel interviews, background checks, and probational onboarding into active employee dossiers without re-typing.",
+      "workflowSteps": [
+        "Manpower Request",
+        "Vacancy Consolidation",
+        "Public Portal Apply",
+        "Auto-Screening",
+        "Paper Exam",
+        "Panel Interview",
+        "Background Check",
+        "Onboarding & Hire"
+      ],
+      "capabilities": [
+        {
+          "title": "Manpower & Vacancy Consolidation",
+          "description": "Consolidate approved fiscal-year manpower requests into multi-position vacancies and publish directly to the public careers portal."
+        },
+        {
+          "title": "Public Careers Portal",
+          "description": "Publish verified openings online with 5 MB CV uploads, rate-limited intake, and masked applicant self-tracking via APP-###### codes."
+        },
+        {
+          "title": "Two-Stage Merit Scoring",
+          "description": "Automated initial screening (education 30%, experience 30%, CGPA 20%, field match 10%, completeness 10%) plus final weighted exam/interview ranking (40%/60%)."
+        },
+        {
+          "title": "Panel Interviews & Onboarding",
+          "description": "Route virtual, phone, or on-site interviews to isolated panelists, complete reference checks, and convert hires directly into probational employee dossiers."
+        }
+      ],
+      "governanceRules": [
+        "Consolidated position requirements must match the vacancy's exact approved openings count.",
+        "Paper exam pass threshold (50% default) automatically disqualifies failing candidates before interviews.",
+        "Panelists score only their assigned interviews, cannot re-submit scores, and auto-complete once all submit.",
+        "Immutable RecruitmentStatusHistory logs every status transition, acting user, and decision remark."
+      ],
+      "rolesAndApprovals": [
+        "Department & Sector Managers (Manpower Requisitions)",
+        "HR Recruitment Officers (Vacancy Consolidation & Publishing)",
+        "Assigned Interview Panelists (Isolated 100-Point Rubric Scoring)",
+        "Hiring Approvers (Final Hire Sign-Off & Appointment Issuance)"
+      ],
+      "outputsAndReports": [
+        "Official Appointment Letter PDF with probation terms",
+        "Public Application Tracking Code (APP-######)",
+        "Auto-Generated Employee Code & Probation Dossier",
+        "Recruitment Analytics Dashboard"
+      ],
+      "screenshots": [
+        {
+          "title": "Vacancies Registry"
+        },
+        {
+          "title": "Create Vacancy Workflow"
+        },
+        {
+          "title": "Applicant Pipeline & Screening"
+        },
+        {
+          "title": "Panel Interview Schedule"
+        },
+        {
+          "title": "Manpower Shortage Notifier"
+        }
+      ]
+    },
+    "attendance-management": {
+      "overview": "Connects physical workplaces, entrance zones, biometric fingerprint and facial recognition terminals, and self-service adjustments with shift windows, overtime policies, and automated monthly payroll inputs.",
+      "workflowSteps": [
+        "WorkPlace & Shift Setup",
+        "Biometric / Manual Punch",
+        "DayType & Grace Check",
+        "Self-Service Adjustment",
+        "Approval & Audit",
+        "Payroll & Comp-Off Sync"
+      ],
+      "capabilities": [
+        {
+          "title": "WorkPlace, Zone & Gate Mapping",
+          "description": "Model campuses, attendance vs. non-attendance entrance zones, and entry/exit/bidirectional gates with authenticated biometric device keys."
+        },
+        {
+          "title": "Fingerprint & Face Recognition",
+          "description": "Record informed biometric consent, 128-dimension facial descriptors with duplicate checks, and ZKFinger templates synced across institutional terminals."
+        },
+        {
+          "title": "Shift Windows & DayType Engine",
+          "description": "Enforce non-overlapping and overnight shifts with grace minutes, 1-minute duplicate-punch protection, and Ethiopian/Gregorian holiday resolution."
+        },
+        {
+          "title": "Adjustments & Overtime Integration",
+          "description": "Submit evidence-backed time corrections and individual or bulk overtime requests settled as payroll earnings or time-bounded compensatory off."
+        }
+      ],
+      "governanceRules": [
+        "Attendance adjustments are automatically blocked once the target payroll period is locked.",
+        "Tiered or proportional late and absence deductions respect the statutory 1/3 basic salary cap.",
+        "After-hours punches route to dedicated SHF-OT overtime shifts with configurable rounding (15-min default).",
+        "Every approved correction writes an immutable AttendanceRecordAudit trail."
+      ],
+      "rolesAndApprovals": [
+        "Employees (Biometric Check-In & Self-Service Adjustments)",
+        "Unit Supervisors (Adjustment & Overtime Workflow Approvals)",
+        "Workplace & Device Admins (Terminal Key & Sync Calibration)",
+        "HR & Payroll Officers (Period Lock & Overtime Rate Enforcement)"
+      ],
+      "outputsAndReports": [
+        "Live Attendance Overview Dashboard",
+        "Daily Normalized Attendance Logs (Present, Late, Holiday, Weekend)",
+        "Overtime Expense & Attendance Deduction HR Inputs",
+        "Compensatory Off Balance Ledger"
+      ],
+      "screenshots": [
+        {
+          "title": "Daily Attendance Logs"
+        },
+        {
+          "title": "Manual Punch & Exception Entry"
+        },
+        {
+          "title": "Shift Rules & Grace Periods"
+        },
+        {
+          "title": "Attendance Analytics Dashboard"
+        },
+        {
+          "title": "Working Calendar & Schedule Rules"
+        }
+      ]
+    },
+    "leave-management": {
+      "overview": "Automates annual, sick, maternity, study, and special leave entitlements per fiscal year with dual Ethiopian and Gregorian calendar support, balance validation, clearance triggers, and live employee status synchronization.",
+      "workflowSteps": [
+        "Fiscal Entitlement Setup",
+        "Leave Request",
+        "Overlap & Balance Check",
+        "Multi-Step Approval",
+        "Clearance (If Required)",
+        "Approved & Status Sync"
+      ],
+      "capabilities": [
+        {
+          "title": "Fiscal Entitlement & Carry-Forward",
+          "description": "Generate bulk or individual leave quotas per fiscal year with configurable carry-forward percentages and maximum accumulation caps."
+        },
+        {
+          "title": "Dual-Calendar Leave Planner",
+          "description": "Plan and submit leave requests across synchronized Ethiopian and Gregorian dates with automatic public holiday and weekend exclusion."
+        },
+        {
+          "title": "Eligibility & Certificate Checks",
+          "description": "Enforce minimum service months, mandatory supporting medical or official certificates, and real-time available balances before approval."
+        },
+        {
+          "title": "Automated Status Synchronization",
+          "description": "Daily scheduled jobs and instant approval hooks transition active leave takers to ON_LEAVE and restore ACTIVE or PROBATION status on return."
+        }
+      ],
+      "governanceRules": [
+        "Blocks overlapping leave dates across planned, submitted, under-review, and approved requests.",
+        "Back-dated leave creation is restricted strictly to authorized HR administrators.",
+        "Study leaves and absences of 30+ days automatically require inter-departmental clearance before approval.",
+        "Approved unpaid leave days feed directly into monthly payroll deduction calculations."
+      ],
+      "rolesAndApprovals": [
+        "Employees (Leave Planning & Self-Service Requests)",
+        "Immediate Supervisors & Unit Heads (Sequential Workflow Approvals)",
+        "Clearance Officers (Study & 30+ Day Extended Leave Sign-Off)",
+        "HR Administrators (Fiscal Quota Generation & Policy Rules)"
+      ],
+      "outputsAndReports": [
+        "Leave Summary Report (Quota, Used & Remaining Balance) in XLS & PDF",
+        "Official Clearance Certificate PDF for extended/study leaves",
+        "Leave Management Executive Dashboard",
+        "Unpaid Leave Payroll Deduction Feed"
+      ],
+      "screenshots": [
+        {
+          "title": "Leave Approvals Queue"
+        },
+        {
+          "title": "3-Tier Approval Detail View"
+        },
+        {
+          "title": "Leave Policies & Entitlements"
+        },
+        {
+          "title": "Leave Request Portal"
+        },
+        {
+          "title": "Approved Leave History"
+        }
+      ]
+    },
+    "performance-management": {
+      "overview": "Structures institutional appraisal cycles around cost-center evaluation criteria, multi-source feedback (Supervisor, Peer, and optional Student evaluation), timed evaluation windows, and locked historical scoring.",
+      "workflowSteps": [
+        "Criteria & Weight Setup",
+        "Evaluator Assignment",
+        "Active Eval Window",
+        "Component Scoring",
+        "HR Review & Calibration",
+        "Approved & Locked"
+      ],
+      "capabilities": [
+        {
+          "title": "Cost-Center Scoped Criteria",
+          "description": "Define weighted evaluation criteria with configurable min/max scoring scales tailored separately for peer and supervisor assessments."
+        },
+        {
+          "title": "360° Multi-Source Appraisals",
+          "description": "Combine reporting-line supervisor reviews, assigned peer evaluations (blocking self-evaluation), and optional student evaluations."
+        },
+        {
+          "title": "Configurable Evaluation Windows",
+          "description": "Control open submission windows across the entire fiscal period or strictly during the final days prior to period close."
+        },
+        {
+          "title": "Normalized Scoring & Performance Tiers",
+          "description": "Convert raw rubric scores into 0–100% and 5-point scales, classifying staff into High, Medium, Satisfactory, and Low bands."
+        }
+      ],
+      "governanceRules": [
+        "Default weights blend 50% student, 15% peer, and 35% supervisor (auto-normalizing to 30%/70% when student eval is disabled).",
+        "Closed evaluation windows automatically lock draft and component score submissions.",
+        "Final approval saves an immutable settings snapshot so future weight edits never alter historical scores.",
+        "Links directly with batch salary increment eligibility thresholds."
+      ],
+      "rolesAndApprovals": [
+        "Reporting Supervisors (Verified via Position Hierarchy)",
+        "Assigned Peer Evaluators (1 Active Peer Evaluator per Employee)",
+        "HR Performance Officers (Criteria Configuration, Review & Lock)",
+        "Authorized Academic Coordinators (Optional Student Evaluation Input)"
+      ],
+      "outputsAndReports": [
+        "Printable Hard-Copy Evaluation Sheet",
+        "Employee Performance Report with Tier Classification (XLS & PDF)",
+        "Organization-Tree Appraisal Overview",
+        "Performance Management Analytics Dashboard"
+      ],
+      "screenshots": [
+        {
+          "title": "Evaluation Cycle Overview"
+        },
+        {
+          "title": "Evaluator Completion Monitoring"
+        },
+        {
+          "title": "Evaluator Assignment Matrix"
+        },
+        {
+          "title": "Weighted Criteria Configuration"
+        },
+        {
+          "title": "Manager Appraisal Console"
+        }
+      ]
+    },
+    "transfer-management": {
+      "overview": "Manages employee-requested and management-initiated transfers across units, campuses, and external organizations alongside intra-org position changes, preserving complete service and salary scale history.",
+      "workflowSteps": [
+        "Transfer / Position Request",
+        "Policy & Attachment Check",
+        "Multi-Tier Approval",
+        "Clearance (If Enabled)",
+        "Effective-Date Execution",
+        "Transfer Letter & Archive"
+      ],
+      "capabilities": [
+        {
+          "title": "Internal, Inter-Unit & External Transfers",
+          "description": "Track unique TRF-YYYY-NNNNN requests across departments, sectors, workplaces, or external organizations."
+        },
+        {
+          "title": "Position & Salary Scale Changes",
+          "description": "Manage intra-org promotions and reassignments with side-by-side comparison of current vs. target position, department, and salary scale."
+        },
+        {
+          "title": "Policy-Driven Clearance",
+          "description": "Automatically generate departmental clearance checklists whenever institutional transfer policy requires handover verification."
+        },
+        {
+          "title": "Scheduled Effective-Date Execution",
+          "description": "Execute organization and position swaps immediately on final approval or automatically on future effective dates via hourly jobs."
+        }
+      ],
+      "governanceRules": [
+        "Position changes require active employment status and limit each employee to one pending request.",
+        "External transfers automatically mark staff TRANSFERRED, deactivate positions, and suspend system access.",
+        "Configurable policy flags enforce mandatory attachments and control automatic transfer letter generation.",
+        "Departmental and position headcount counters update atomically upon execution."
+      ],
+      "rolesAndApprovals": [
+        "Employees or Managers (Employee-Requested or Management-Initiated)",
+        "Source & Target Unit Supervisors (Multi-Tier Approval Workflow)",
+        "Clearance Sign-Off Desks (Supervisor, Property, IT, Finance, HR)",
+        "HR Mobility Officers (Final Verification & Scheduled Execution)"
+      ],
+      "outputsAndReports": [
+        "Official Transfer Letter PDF with embedded clearance table",
+        "Updated Employee Position & Career Mobility History",
+        "Transfer Management Analytics Dashboard",
+        "Automated Headcount & Cost-Center Realignment"
+      ],
+      "screenshots": [
+        {
+          "title": "Transfer Approval Console"
+        },
+        {
+          "title": "Mobility & Transfer Register"
+        },
+        {
+          "title": "Internal Inter-Unit Transfer"
+        },
+        {
+          "title": "External Agency Transfer Mode"
+        }
+      ]
+    },
+    "delegation-management": {
+      "overview": "Enables time-bounded acting leadership assignments without credential sharing, enforcing strict organizational eligibility, non-overlapping periods, optional acting allowances, and automated activation and expiry.",
+      "workflowSteps": [
+        "Delegate Selection",
+        "Eligibility & Overlap Check",
+        "Workflow Approval",
+        "Auto-Activation",
+        "Acting Allowance Sync",
+        "Auto-Expiry & Letter"
+      ],
+      "capabilities": [
+        {
+          "title": "Time-Bounded Acting Authority",
+          "description": "Assign a designated delegee to an active position with explicit start and end dates governed by institutional duration limits."
+        },
+        {
+          "title": "Acting Compensation Configuration",
+          "description": "Configure acting allowances, salary-difference eligibility flags, and official delegation reasons on each request."
+        },
+        {
+          "title": "Automated Lifecycle Job",
+          "description": "Hourly background scheduler activates acting position assignments on the start date and terminates them automatically on expiry."
+        },
+        {
+          "title": "Official Delegation Letter",
+          "description": "Generate downloadable Amharic-ready PDF delegation letters (DEL-XXXXXXXX.pdf) immediately upon final approval."
+        }
+      ],
+      "governanceRules": [
+        "Delegator must hold active employment status and currently occupy the delegated position.",
+        "Delegee must be an active employee in the same organization and cannot be the delegator.",
+        "Blocks overlapping active or pending delegations on either the same position or the same delegee.",
+        "Limits each delegator to one pending delegation request at a time within MAX_DELEGATION_DAYS."
+      ],
+      "rolesAndApprovals": [
+        "Position Holder / Delegator (Initiates Acting Assignment)",
+        "Designated Acting Delegee (Same-Organization Active Staff)",
+        "DELEGATION Workflow Approvers (Multi-Step Authorization)",
+        "HR Administration (Duration Policy & Official Letter Issuance)"
+      ],
+      "outputsAndReports": [
+        "Official Delegation Letter PDF (DEL-XXXXXXXX.pdf)",
+        "Time-Bounded Acting Position Assignment & Termination Log",
+        "Acting Allowance & Salary Difference Payroll Inputs",
+        "Delegation Request & Approval Audit History"
+      ],
+      "screenshots": [
+        {
+          "title": "Acting Delegation Register"
+        },
+        {
+          "title": "Assign Acting Authority"
+        },
+        {
+          "title": "Delegation Approvals Queue"
+        },
+        {
+          "title": "Acting Coverage Policies"
+        }
+      ]
+    },
+    "loan-management": {
+      "overview": "Administers institutional staff loans and salary advances from policy eligibility and guarantor confirmation through double-entry finance disbursement and automated monthly payroll recovery.",
+      "workflowSteps": [
+        "Policy & Eligibility Check",
+        "Guarantor Confirmation",
+        "Workflow Approval",
+        "Finance Disbursement",
+        "Amortization Schedule",
+        "Payroll / Manual Settlement"
+      ],
+      "capabilities": [
+        {
+          "title": "Loan Policies & Amortization Preview",
+          "description": "Configure salary multipliers (3× default), tenure caps (up to 24 months), and interest rates with live monthly installment previews."
+        },
+        {
+          "title": "Employee & Manual Guarantors",
+          "description": "Support internal employee guarantors (with mandatory portal confirmation before approver review) or external manual guarantors with ID uploads."
+        },
+        {
+          "title": "Salary Advances",
+          "description": "Manage short-term salary advances (SAR-YYYYMM-XXXX) with org-wide or position-specific percentage caps and single-period payroll recovery."
+        },
+        {
+          "title": "Automated & Manual Repayments",
+          "description": "Deduct monthly installments automatically during payroll runs or record manual repayments FIFO until the remaining balance settles."
+        }
+      ],
+      "governanceRules": [
+        "Excludes probation, suspended, and separated staff; defaults require 6+ months service and cap monthly installments at 33.33% of basic salary.",
+        "Unconfirmed employee guarantors block approval routing; self-guarantee is strictly prohibited.",
+        "Blocks concurrent active loans unless multi-loan or prior repayment percentage thresholds are met.",
+        "Every disbursement auto-provisions an employee SubsidiaryLedger and posts a balanced JournalEntry."
+      ],
+      "rolesAndApprovals": [
+        "Requesting Employee (Amortization Calculator & Submission)",
+        "Guarantor (Mandatory Confirmation Gate prior to Approval)",
+        "Loan & Advance Approvers (Policy & Workflow Review)",
+        "Finance Officers (Disbursement & Double-Entry Voucher Posting)"
+      ],
+      "outputsAndReports": [
+        "Persisted LoanRepaymentSchedule & LoanTransaction Ledger",
+        "Double-Entry Disbursement Vouchers (JE-LN-DISB & JE-SA)",
+        "Auto-Provisioned Employee SubsidiaryLedger (LOAN_RECEIVABLE)",
+        "Monthly LOAN_REPAYMENT & SALARY_ADVANCE Payroll Deductions"
+      ],
+      "screenshots": [
+        {
+          "title": "Loan Approvals Desk"
+        },
+        {
+          "title": "Active Loan Disbursements"
+        },
+        {
+          "title": "Installment & Recovery Progress"
+        },
+        {
+          "title": "Payroll Deduction Transactions"
+        },
+        {
+          "title": "Loan & Advance Application"
+        }
+      ]
+    },
+    "complaint-management": {
+      "overview": "Provides a confidential, role-scoped grievance channel allowing employees or authorized officers to file complaints, route impartial reviews, protect sensitive evidence, and issue official resolution letters.",
+      "workflowSteps": [
+        "Confidential Intake",
+        "Evidence Attachment",
+        "Workflow Routing",
+        "Impartial Review",
+        "Approval Decision",
+        "Official PDF Letter"
+      ],
+      "capabilities": [
+        {
+          "title": "Self & Third-Party Grievance Intake",
+          "description": "Employees file personal complaints while authorized officers can submit cases targeting specific staff or organizational units."
+        },
+        {
+          "title": "Protected Evidence Uploads",
+          "description": "Attach up to 10 MB PDF, image, or document evidence stored securely under controlled grievance attachment storage."
+        },
+        {
+          "title": "Discipline Context Integration",
+          "description": "Surfaces relevant employee disciplinary context inside the review workspace to support fair, informed mediation."
+        },
+        {
+          "title": "Official Confidential Resolution Letter",
+          "description": "Automatically generates an Amharic-ready Official_Complaint_Approval_Letter.pdf (CMP-XXXXXXXX.pdf) upon final approval."
+        }
+      ],
+      "governanceRules": [
+        "Strict visibility scoping restricts non-privileged users to their own submitted complaints within their workplace boundary.",
+        "Generated official complaint approval letters are marked Confidential.",
+        "Tamper protection explicitly blocks deletion of official generated complaint approval letters.",
+        "Soft-deletion preserves institutional audit history across resolved and cancelled cases."
+      ],
+      "rolesAndApprovals": [
+        "Complainant / Authorized Officer (Case Intake & Evidence)",
+        "Grievance & Mediation Reviewers (COMPLAINT Approval Workflow)",
+        "HR & Legal Oversight Officers (Scoped View & Case Management)"
+      ],
+      "outputsAndReports": [
+        "Confidential Official Complaint Approval Letter PDF (CMP-XXXXXXXX.pdf)",
+        "Secure Grievance Evidence Archive",
+        "Time-Stamped Workflow Review & Mediation Trail",
+        "Workplace-Scoped Case Resolution History"
+      ],
+      "screenshots": [
+        {
+          "title": "Employee Grievance Queue"
+        },
+        {
+          "title": "Case Dossier & Signed Resolution"
+        },
+        {
+          "title": "Resolved Grievance Archive"
+        },
+        {
+          "title": "Grievance Submission Form"
+        }
+      ]
+    },
+    "discipline-management": {
+      "overview": "Enforces civil service disciplinary due process through structured incident catalogs, committee approval workflows, warning management, administrative sanctions, and automated payroll penalty deductions.",
+      "workflowSteps": [
+        "Category & Case Selection",
+        "Incident Logging",
+        "Committee Review",
+        "Sanction / Warning",
+        "Payroll Penalty Dispatch",
+        "Compliance Archive"
+      ],
+      "capabilities": [
+        {
+          "title": "Configurable Penalty Catalog",
+          "description": "Map DisciplineCategory, DisciplineCase, and DisciplinePenalty tiers with configurable min/max deduction days and additional amounts."
+        },
+        {
+          "title": "Committee Workflow & Sibling Resolution",
+          "description": "Route DISCIPLINARY_ACTION requests through multi-step committee approvals with automated email approval and rejection notices."
+        },
+        {
+          "title": "Warnings & Administrative Sanctions",
+          "description": "Issue or formally revoke written warnings and enforce training, suspension, position change, or termination sanctions."
+        },
+        {
+          "title": "Automated Payroll Penalty Dispatch",
+          "description": "Approved salary deduction days (basicSalary / 30 × days) flow straight into payroll HR inputs and PENALTY_REVENUE ledgers."
+        }
+      ],
+      "governanceRules": [
+        "Rejecting a disciplinary action requires mandatory written justification comments.",
+        "Final approval automatically increments the employee's disciplineCount and logs penalty action records.",
+        "Employee discipline summaries exclude revoked warnings when surfacing active warning counts.",
+        "Payroll penalty deductions obey the statutory 1/3 basic salary deduction cap."
+      ],
+      "rolesAndApprovals": [
+        "Initiating Supervisor / HR Officer (Incident & Penalty Logging)",
+        "Disciplinary Committee Members (Multi-Step Workflow Review)",
+        "Payroll & Finance Officers (Penalty Deduction & Revenue Posting)"
+      ],
+      "outputsAndReports": [
+        "Employee Discipline Summary Card (Active Warnings & History)",
+        "Disciplinary Cases Analytics Dashboard (discipline-cases)",
+        "Automated Payroll Penalty Inputs & PENALTY_REVENUE Ledgers",
+        "Email Approval & Rejection Notice Trail"
+      ],
+      "screenshots": [
+        {
+          "title": "Disciplinary Approval Console"
+        },
+        {
+          "title": "Disciplinary Case Log"
+        },
+        {
+          "title": "Log Disciplinary Incident"
+        },
+        {
+          "title": "Statutory Penalty Tiers"
+        },
+        {
+          "title": "Infraction Case Catalog"
+        }
+      ]
+    },
+    "payroll-management": {
+      "overview": "Connects HR operational events—attendance, overtime, unpaid leave, loans, advances, discipline penalties, and prorated back-payments—with Ethiopian progressive tax, pension, bank disbursement sheets, and double-entry accounting vouchers.",
+      "workflowSteps": [
+        "COA & Policy Setup",
+        "HR Inputs & Back-Pay",
+        "Payroll Generation",
+        "Tax & Pension Calc",
+        "Approval Workflow",
+        "Atomic GL/SL Posting"
+      ],
+      "capabilities": [
+        {
+          "title": "5-Pillar COA & Position Accounts",
+          "description": "Map payroll fields and employment types to 13 system account keys, General Ledgers, and employee Subsidiary Ledgers."
+        },
+        {
+          "title": "Unified HR Inputs & Back-Pay",
+          "description": "Consolidate overtime, absences, loans, salary advances, discipline penalties, unpaid leave, and taxable/pensionable arrears."
+        },
+        {
+          "title": "Ethiopian Tax & Pension Engine",
+          "description": "Calculate 7-bracket progressive income tax (0%–35% per Proclamation 979/2016), 7%/11% employee/employer pension, and carry-forward balances."
+        },
+        {
+          "title": "Atomic Voucher Posting",
+          "description": "Final approval runs pre-post blocker checks and atomically posts balanced double-entry JE-PAY journal vouchers."
+        }
+      ],
+      "governanceRules": [
+        "Enforces statutory deduction caps (Proclamation 1064/2017 & 1156/2019): 1/3 basic salary for regular deductions and up to 50% for court-ordered deductions.",
+        "Once APPROVED, POSTED, or PAID, payroll regeneration or rollback is locked and PAYROLL vouchers cannot be manually reversed.",
+        "Pre-post journal blockers verify active GL/SL mappings and balanced debits/credits (< 0.01).",
+        "Back-payments apply tax always and pensionability strictly for qualifying arrears reasons."
+      ],
+      "rolesAndApprovals": [
+        "Payroll Officers (Generation, Back-Pay & HR Input Maintenance)",
+        "Payroll Approvers (PAYROLL_APPROVAL Workflow)",
+        "Finance & Accounting Officers (Journal Entry Posting & Sign-Off)",
+        "Executive & Treasury Auditors (Statutory Payroll Reports)"
+      ],
+      "outputsAndReports": [
+        "Payroll Sheet, Bank Payroll, Income Tax & Pension Reports (XLS & PDF)",
+        "Employee Payslip Dialog & Batch Period PDF Sheet",
+        "Double-Entry Journal Vouchers (JE-PAY & JE-BP) with Signers",
+        "Carried-Forward HRInputsPayrollRecord Balance Ledger"
+      ],
+      "screenshots": [
+        {
+          "title": "Monthly Payroll Generation"
+        },
+        {
+          "title": "Master Payroll Register"
+        },
+        {
+          "title": "Itemized Employee Payslip"
+        },
+        {
+          "title": "Unified HR-to-Payroll Inputs"
+        },
+        {
+          "title": "Executive Payroll Analytics"
+        }
+      ]
+    },
+    "clearance-management": {
+      "overview": "Coordinates sequential or parallel asset, IT, financial, and supervisory sign-offs whenever an employee separates, transfers, or takes extended/study leave—generating an official certificate before parent workflows finalize.",
+      "workflowSteps": [
+        "Parent Trigger",
+        "Checklist Generation",
+        "Department Verification",
+        "Flag / Waive Resolution",
+        "Certificate PDF",
+        "Parent Workflow Unlock"
+      ],
+      "capabilities": [
+        {
+          "title": "Cross-Module Triggering",
+          "description": "Automatically initiates CLR-... clearances from TERMINATION, TRANSFER, LEAVE_REQUEST (study or 30+ days), and DISCIPLINE workflows."
+        },
+        {
+          "title": "Default 5-Department Checklist",
+          "description": "Pre-configured sign-off steps across Immediate Supervisor, Property & Stores, IT & Infrastructure, Finance & Accounts, and HR."
+        },
+        {
+          "title": "Sequential & Parallel Enforcement",
+          "description": "Supports strict step-by-step ordering for terminations or parallel departmental clearing for transfers."
+        },
+        {
+          "title": "Auto-Unlock Parent Requests",
+          "description": "Completing every item as CLEARED or WAIVED automatically finalizes waiting terminations, transfers, or leave approvals."
+        }
+      ],
+      "governanceRules": [
+        "Self-clearance is strictly prohibited: employees cannot clear or waive any step on their own clearance request.",
+        "Sequential policies block step N until all preceding steps are marked CLEARED or WAIVED.",
+        "Server-side validation resolves eligible approvers and clear approver hints per department step.",
+        "Flagged items halt clearance completion until outstanding assets or balances are resolved."
+      ],
+      "rolesAndApprovals": [
+        "Immediate Supervisor (Work & Project Handover Verification)",
+        "Property & Stores Administration (Keys, Tools & Asset Return)",
+        "IT & Infrastructure Directorate (Laptop, Email & Domain Revocation)",
+        "Finance & HR Directorates (Advances, Travel Funds, ID Card & Archive)"
+      ],
+      "outputsAndReports": [
+        "Official Clearance Certificate PDF with departmental verification table",
+        "Itemized Asset & Financial Handover Checklist",
+        "Real-Time Clearance Scope & Bottleneck Tracker",
+        "Automated Completion Trigger for Parent Workflows"
+      ],
+      "screenshots": [
+        {
+          "title": "Exit Clearance Tracker"
+        },
+        {
+          "title": "Inter-Unit Transfer Clearance"
+        },
+        {
+          "title": "Study Leave Clearance"
+        },
+        {
+          "title": "Sequential Clearance Policies"
+        }
+      ]
+    },
+    "termination-management": {
+      "overview": "Handles resignations, retirements, contract expiries, probation failures, dismissals, and death separations through policy-validated initiation, dual-gate approval and clearance, final settlement math, and immediate security revocation.",
+      "workflowSteps": [
+        "Manual / System Trigger",
+        "Policy & Notice Check",
+        "Approval & Clearance",
+        "Dual Gate Cleared",
+        "Settlement Calculation",
+        "Deactivate & Revoke Access"
+      ],
+      "capabilities": [
+        {
+          "title": "Manual & Proactive System Triggers",
+          "description": "Supports SELF, MANAGER, and HR initiation plus automated schedulers scanning upcoming retirements (age 60, 90-day notice) and contract expiries (60-day lookahead)."
+        },
+        {
+          "title": "Dual-Gate Completion",
+          "description": "Runs the TERMINATION approval workflow alongside full 5-department clearance before permitting final APPROVED status."
+        },
+        {
+          "title": "Automated Final Settlement",
+          "description": "Computes years of service, leave encashment (monthlySalary / 30 × balance), notice pay, and policy-capped severance breakdowns."
+        },
+        {
+          "title": "Immediate Access & Position Closure",
+          "description": "On the effective last working day, atomically closes positions, suspends user accounts, and revokes all active sessions."
+        }
+      ],
+      "governanceRules": [
+        "Dynamic TERMINATION_REASON metadata enforces obligated-service locks, notice days (30–90 days), and required documents.",
+        "Termination cannot finalize until both workflow approvals and all clearance checklist items are complete.",
+        "Execution invalidates RBAC caches, suspends login credentials, and revokes all active auth sessions immediately.",
+        "Due separations process immediately when lastWorkingDay <= today or via scheduled background jobs."
+      ],
+      "rolesAndApprovals": [
+        "Initiator (Employee, Manager, HR Officer, or System Scheduler)",
+        "Termination Workflow Approvers (TERMINATION Approval Chain)",
+        "5-Department Clearance Officers (Sequential Handover Sign-Off)",
+        "Finance & HR Separation Officers (Final Settlement & Archive)"
+      ],
+      "outputsAndReports": [
+        "Itemized Final Settlement Breakdown (Leave Encashment, Severance & Notice Pay)",
+        "Employee Career Journal (Full Chronological Employment Timeline)",
+        "Official Clearance Certificate & Separation Archive",
+        "Instant User Session & RBAC Revocation Audit"
+      ],
+      "screenshots": [
+        {
+          "title": "Separation & Exit Requests"
+        },
+        {
+          "title": "Initiate Separation Workflow"
+        },
+        {
+          "title": "Separation Approval Pipeline"
+        },
+        {
+          "title": "Retirement & Severance Settings"
+        }
+      ]
+    }
+  }
+}

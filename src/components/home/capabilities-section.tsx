@@ -2,7 +2,6 @@
 
 import { ArrowRightIcon } from "lucide-react";
 
-import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { LocalizedLink } from "@/components/shared/localized-link";
 import { ModuleIcon } from "@/components/shared/module-icon";
 import { Reveal, StaggerGrid, StaggerItem } from "@/components/shared/motion";
@@ -12,10 +11,10 @@ import { Button } from "@/components/ui/button";
 import { ROI_METRICS } from "@/data/company";
 import { PLATFORM_CAPABILITIES } from "@/data/modules";
 import { useT } from "@/i18n/client";
+import { buildDemoContactHref } from "@/lib/demo-link";
 
 export function CapabilitiesSection() {
   const { t } = useT("home");
-  const { openDemoModal } = useDemoModal();
 
   return (
     <section
@@ -74,15 +73,15 @@ export function CapabilitiesSection() {
           delay={0.08}
           className="mt-10 flex flex-wrap justify-center gap-3"
         >
-          <Button
-            type="button"
-            size="lg"
-            onClick={() =>
-              openDemoModal([t("capabilities.walkthroughInterest")])
-            }
-          >
-            {t("capabilities.primaryCta")}
-            <ArrowRightIcon className="size-4" />
+          <Button asChild size="lg">
+            <LocalizedLink
+              href={buildDemoContactHref({
+                focus: [t("capabilities.walkthroughInterest")],
+              })}
+            >
+              {t("capabilities.primaryCta")}
+              <ArrowRightIcon className="size-4" />
+            </LocalizedLink>
           </Button>
           <Button
             asChild

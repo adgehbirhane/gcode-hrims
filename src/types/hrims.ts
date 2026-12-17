@@ -123,6 +123,25 @@ export type LifecycleIconName =
   | "DoorOpen"
   | "Archive";
 
+export interface LifecycleStageFeature {
+  title: string;
+  description: string;
+}
+
+export interface LifecycleStageScreenshot {
+  src: string;
+  title: string;
+}
+
+export interface LifecycleStageDetails {
+  overview: string;
+  workflowSteps: string[];
+  capabilities: LifecycleStageFeature[];
+  governanceRules: string[];
+  rolesAndApprovals: string[];
+  outputsAndReports: string[];
+}
+
 export interface LifecycleStage {
   step: number;
   id: string;

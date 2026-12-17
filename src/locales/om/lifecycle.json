@@ -1,0 +1,799 @@
+{
+  "ui": {
+    "exploreStage": "Adeemsa hojii fi seerota sakatta'i",
+    "exploreStageAria": "Bal'ina guutuu {{title}} sakatta'i",
+    "interactiveHint": "Adeemsa hojii guutuu, karra mirkaneessaa, imaammataa fi bu'aa isaa ilaaluuf kaardii sadarkaa kamiyyuu cuqaasaa.",
+    "page": {
+      "moduleBadge": "Sadarkaa {{step}} kan {{total}}",
+      "notFoundTitle": "Fuulli Moodulii Hin Argamne",
+      "breadcrumbHome": "Fuula Duraa",
+      "breadcrumbLifecycle": "Marsaa Hojii Hojjetaa",
+      "backToAll": "Mooduloota Marsaa Hojii Hunda",
+      "subModulesCount": "Kutaalee {{count}}",
+      "screensAvailable": "Mul'ata Sirnaa {{count}}",
+      "overviewHeading": "Ibsa Hojii Waliigalaa",
+      "subModulesHeading": "Kutaalee Hammataman",
+      "galleryHeading": "Fuulota Sirna Kallattii",
+      "workflowHeading": "Adeemsa Hojii Jalqabaa hanga Xumuraa",
+      "stepLabel": "Tarkaanfii {{num}}",
+      "capabilitiesHeading": "Dandeettiiwwan Ijoo Sirnaa",
+      "governanceHeading": "Imaammata Dhaabbataa fi Eegumsa",
+      "rolesHeading": "Gaheewwan fi Karra Mirkaneessaa",
+      "outputsHeading": "Bu'aawwan fi Gabaasota Oomishaman",
+      "inspectFullscreen": "Guutuu iskiriiniin ilaali",
+      "closeFullscreen": "Mul'ata bal'aa cufi",
+      "prevScreen": "Fuula duraa",
+      "nextScreen": "Fuula itti aanu",
+      "demoCta": "{{title}} Agarsiisa Kallattiin Ilaalaa",
+      "continueExploring": "Mooduloota Marsaa Hojii Itti Aanan Ilaalaa",
+      "onThisPage": "Fuula kana irratti",
+      "navOverview": "Ibsa waliigalaa",
+      "navWorkflow": "Adeemsa hojii",
+      "navCapabilities": "Dandeettiiwwan",
+      "navPolicies": "Imaammatoota",
+      "navRoles": "Gaheewwan fi bu'aawwan",
+      "prevStage": "Sadarkaa duraa",
+      "nextStage": "Sadarkaa itti aanu",
+      "breadcrumbAria": "Daandii fuulaa",
+      "factStage": "Sadarkaa",
+      "factComponents": "Kutaalee",
+      "factViews": "Mul'ata sirnaa",
+      "factReports": "Xiyyeeffannoo gabaasaa"
+    }
+  },
+  "stages": {
+    "recruitment": {
+      "overview": "Karoora humna namaa waggaa, walitti qabuu gita hojii banaa, poortaalii qacarrii uummataa, calallii ofumaan gahumsa irratti hundaa'e, qormaata, af-gaaffii koree, qulqulleessa seenaa fi hojii jalqabsiisuu yeroo yaalii irra deebii barreessuu malee galmee hojjetaa hojiirra jiru keessatti walitti fida.",
+      "workflowSteps": [
+        "Gaaffii Humna Namaa",
+        "Walitti Qabuu Gita Hojii",
+        "Iyyannoo Poortaalii Uummataa",
+        "Calallii Ofumaan",
+        "Qormaata Waraqaa",
+        "Af-Gaaffii Koree",
+        "Qulqulleessa Seenaa",
+        "Jalqabsiisuu fi Qacarrii"
+      ],
+      "capabilities": [
+        {
+          "title": "Humna Namaa fi Walitti Qabuu Gita Hojii",
+          "description": "Gaaffilee humna namaa bara baajataa mirkanaa'an gara gita hojii hedduutti walitti qabuun kallattiin poortaalii uummataa irratti maxxansaa."
+        },
+        {
+          "title": "Poortaalii Gita Hojii Uummataa",
+          "description": "Gita hojii mirkanaa'e fe'iinsa CV 5 MB, daangaa nageenyaa fi koodii hordoffii APP-###### kan iyyattoonni ittiin hordofan waliin beeksisaa."
+        },
+        {
+          "title": "Qabxii Gahumsaa Sadarkaa Lamaa",
+          "description": "Calallii jalqabaa ofumaan (barnoota 30%, muuxannoo 30%, CGPA 20%, walsimannaa damee 10%, guutummaa 10%) fi sadarkaa qormaataa/af-gaaffii (40%/60%)."
+        },
+        {
+          "title": "Af-Gaaffii Koree fi Jalqabsiisuu",
+          "description": "Af-gaaffii viidiyoo, bilbilaa ykn qaamaa miseensota koreetti ergaa, qulqulleessa wabii xumuraa fi warra qacaraman gara galmee yaaliitti jijjiiraa."
+        }
+      ],
+      "governanceRules": [
+        "Ulaagaaleen gita hojii walitti qabaman baay'ina banaa mirkanaa'e wajjin sirriitti walsimuu qabu.",
+        "Qabxiin darbinsa qormaata waraqaa (durtiidhaan 50%) iyyattoota hin darbine af-gaaffii dura ofumaan haqa.",
+        "Miseensonni koree af-gaaffii isaaniif ramadame qofa madaalu; irra deebi'anii erguu hin danda'an akkasumas hundi yoo xumure ofumaan cufama.",
+        "RecruitmentStatusHistory hin jijjiiramne jijjiirama haalaa, raawwataa fi yaada murtoo hundaa galmeessa."
+      ],
+      "rolesAndApprovals": [
+        "Hoggantoota Kutaa fi Damee (Gaaffii Humna Namaa)",
+        "Ogeeyyii Qacarrii HR (Walitti Qabuu fi Beeksisuu)",
+        "Miseensota Koree Af-Gaaffii (Madaallii Qabxii 100 Addaa)",
+        "Mirkaneessitoota Qacarrii (Mallattoo Xumuraa fi Xalayaa Qacarrii)"
+      ],
+      "outputsAndReports": [
+        "Xalayaa Qacarrii Seera Qabeessa PDF haala yeroo yaalii waliin",
+        "Koodii Hordoffii Iyyannoo Uummataa (APP-######)",
+        "Koodii Hojjetaa Ofumaan Uumamuu fi Galmee Yaalii",
+        "Daashboordii Xiinxala Qacarrii"
+      ],
+      "screenshots": [
+        {
+          "title": "Galmee Gita Hojii Banaa"
+        },
+        {
+          "title": "Adeemsa Uumuu Gita Hojii"
+        },
+        {
+          "title": "Adeemsa Iyyattootaa fi Calallii"
+        },
+        {
+          "title": "Sagantaa Af-gaaffii Koree"
+        },
+        {
+          "title": "Beeksisaa Hanqina Humna Namaa"
+        }
+      ]
+    },
+    "attendance-management": {
+      "overview": "Bakka hojii qabatamaa, zooniiwwan seensaa, meeshaalee baayoomeetrikii ashaaraa qubaa fi adda baafannaa fuulaa akkasumas sirreeffama ofiin-ofii sagantaa shifftii, imaammata sa'aatii dabalataa fi galteewwan mindaa ji'aa waliin walitti hidha.",
+      "workflowSteps": [
+        "Qophii Bakka Hojii fi Shifftii",
+        "Galmaa'insa Baayoomeetrikii / Harkaa",
+        "Sakatta'iinsa Guyyaa fi Eeyyama Yeroo",
+        "Sirreeffama Ofiin-Ofii",
+        "Mirkaneessaa fi Odiitii",
+        "Walsimsiisa Mindaa fi Boqonnaa"
+      ],
+      "capabilities": [
+        {
+          "title": "Caasaa Bakka Hojii, Zoonii fi Karraa",
+          "description": "Kaampasiiwwan, zooniiwwan hordoffii sa'aatii fi karrawwan seensaa/bahinsaa furtuu meeshaa baayoomeetrikii mirkanaa'een bocaa."
+        },
+        {
+          "title": "Ashaaraa Qubaa fi Adda Baafannaa Fuulaa",
+          "description": "Hayyama baayoomeetrikii, ibsitoota fuulaa 128-dimenshinii walfakkaatina sakatta'an fi moodeelota ZKFinger meeshaalee waliin walitti hidhaa."
+        },
+        {
+          "title": "Foddaa Shifftii fi Seera Guyyaa",
+          "description": "Shifftiiwwan wal hin tuqnee fi halkanii daqiiqaa dhiifamaa, ittisa tuqiinsa irra deebii daqiiqaa 1 fi ayyaanota Itoophiyaa/Girigooriyaanii waliin hojiirra oolchaa."
+        },
+        {
+          "title": "Sirreeffamaa fi Sa'aatii Dabalataa",
+          "description": "Sirreeffama sa'aatii ragaan deeggaramee fi gaaffii sa'aatii dabalataa kaffaltiidhaan ykn boqonnaa bakka bu'iinsaan (Comp-Off) xumuramu dhiyeessaa."
+        }
+      ],
+      "governanceRules": [
+        "Yeroon mindaa erga cufamee booda sirreeffamni sa'aatii ofumaan dhorkama.",
+        "Hir'ifamni barfachuu fi hafuu daangaa seeraa 1/3 mindaa bu'uuraa hin darbu.",
+        "Galmeen sa'aatii hojii boodaa gara shifftii sa'aatii dabalataa SHF-OTtti (naannessa daqiiqaa 15n) darba.",
+        "Sirreeffamni mirkanaa'e hunduu galmee odiitii AttendanceRecordAudit hin jijjiiramne barreessa."
+      ],
+      "rolesAndApprovals": [
+        "Hojjettoota (Galmaa'insa Baayoomeetrikii fi Gaaffii Sirreeffamaa)",
+        "Itti Gaafatamtoota Kutaa (Mirkaneessaa Sirreeffamaa fi Sa'aatii Dabalataa)",
+        "Bulchitoota Bakka Hojii fi Meeshaa (Furtuu Meeshaa fi Walsimsiisa)",
+        "Ogeeyyii HR fi Mindaa (Cufiinsa Yeroo fi Seera Sa'aatii Dabalataa)"
+      ],
+      "outputsAndReports": [
+        "Daashboordii Hordoffii Sa'aatii Kallattii",
+        "Galmeewwan Guyyaa Sirreeffaman (Argamera, Barfateera, Ayyaana, Sanbata)",
+        "Galteewwan Mindaa Sa'aatii Dabalataa fi Hir'ifama Hordoffii",
+        "Galmee Haftee Boqonnaa Bakka Bu'iinsaa (Comp-Off)"
+      ],
+      "screenshots": [
+        {
+          "title": "Galmee Hordoffii Guyyaa"
+        },
+        {
+          "title": "Galmeessa Harkaatiin Sirreessuu"
+        },
+        {
+          "title": "Seerota Shiftii fi Yeroo Dhiifamaa"
+        },
+        {
+          "title": "Daashboordii Xiinxala Hordoffii"
+        },
+        {
+          "title": "Kalendarii Hojii fi Seera Sagantaa"
+        }
+      ]
+    },
+    "leave-management": {
+      "overview": "Mirga hayyama waggaa, dhukkubaa, da'umsaa, barnootaa fi addaa bara baajataatiin deeggarsa kalaandarii Itoophiyaa fi Girigooriyaanii lamaa, mirkaneessa haftee, qulqullinaa fi jijjiirraa haala hojjetaa kallattiin ofumaan qindeessa.",
+      "workflowSteps": [
+        "Qophii Mirga Bara Baajataa",
+        "Gaaffii Hayyamaa",
+        "Sakatta'iinsa Walirra Bu'uu fi Haftee",
+        "Mirkaneessaa Sadarkaa Hedduu",
+        "Qulqullina (Yoo Barbaachise)",
+        "Mirkanaa'uu fi Haala Walsimsiisuu"
+      ],
+      "capabilities": [
+        {
+          "title": "Mirga Bara Baajataa fi Ce'umsa",
+          "description": "Kootaa hayyamaa bara baajataatiin jumlaan ykn dhuunfaan dhibbeentaa ce'umsaa fi daangaa kuusaa olaanaa waliin maddisiisaa."
+        },
+        {
+          "title": "Karooraa Hayyamaa Kalaandarii Lamaa",
+          "description": "Guyyoota ayyaana uummataa fi sanbataa ofumaan hambisuun guyyoota Itoophiyaa fi Girigooriyaanii walsiman irratti hayyama karoorsaa fi gaafadhaa."
+        },
+        {
+          "title": "Sakatta'iinsa Ulaagaa fi Waraqaa Ragaa",
+          "description": "Mirkaneessa dura baatii tajaajilaa xiqqaataa, waraqaa yaalaa ykn seeraa dirqamaa fi haftee hayyamaa yeroo qabatamaa mirkaneessaa."
+        },
+        {
+          "title": "Walsimsiisa Haala Hojjetaa Ofumaan",
+          "description": "Hojiiwwan guyyaa fi mirkaneessaan battalaa hojjettoota hayyama irra jiran gara ON_LEAVE jijjiiru; yeroo deebi'an immoo ACTIVE ykn PROBATION deebisu."
+        }
+      ],
+      "governanceRules": [
+        "Gaaffilee karoorfaman, dhihaatan, ilaalamaa jiranii fi mirkanaa'an gidduutti guyyoota walirra bu'an ni ittisa.",
+        "Hayyama guyyoota darbanii galmeessuun bulchitoota HR hayyamameef qofaaf daangeffama.",
+        "Hayyamni barnootaa fi hafuun guyyaa 30+ ofumaan mirkaneessa dura qulqullina kutaawwan hojii (Clearance) gaafata.",
+        "Guyyoonni hayyamaa kaffaltii malee mirkanaa'an kallattiin gara hir'ifama mindaa ji'aa seenu."
+      ],
+      "rolesAndApprovals": [
+        "Hojjettoota (Karoora Hayyamaa fi Gaaffii Ofiin-Ofii)",
+        "Itti Gaafatamtoota Dhiyoo fi Kutaa (Mirkaneessaa Tartiibaa)",
+        "Ogeeyyii Qulqullinaa (Mirkaneessaa Hayyama Barnootaa fi Guyyaa 30+)",
+        "Bulchitoota HR (Uumuu Kootaa fi Seera Imaammataa)"
+      ],
+      "outputsAndReports": [
+        "Gabaasa Cuunfaa Hayyamaa (Kootaa, Itti Fayyadama fi Haftee) XLS fi PDFn",
+        "Waraqaa Ragaa Qulqullinaa Seera Qabeessa PDF hayyama dheeraaf",
+        "Daashboordii Hoggansa Bulchiinsa Hayyamaa",
+        "Galtee Hir'ifama Mindaa Hayyama Kaffaltii Malee"
+      ],
+      "screenshots": [
+        {
+          "title": "Tarree Mirkaneessaa Boqonnaa"
+        },
+        {
+          "title": "Adeemsa Mirkaneessaa Sadarkaa-3"
+        },
+        {
+          "title": "Imaammataa fi Mirga Boqonnaa"
+        },
+        {
+          "title": "Poortaalii Gaaffii Boqonnaa"
+        },
+        {
+          "title": "Seenaa Boqonnaa Mirkanaa'e"
+        }
+      ]
+    },
+    "performance-management": {
+      "overview": "Marsaa madaallii dhaabbataa ulaagaalee giddugala baasii, duub-deebii madda hedduu (Itti Gaafatamaa, Hiriyyaa fi filannoodhaan Barataa), foddaa madaallii yeroon daangeffamee fi qabxii seenaa cufame irratti ijaara.",
+      "workflowSteps": [
+        "Qophii Ulaagaa fi Ulfaatinaa",
+        "Ramaddii Madaaltotaa",
+        "Foddaa Madaallii Banaa",
+        "Qabxii Kutaa Kennuu",
+        "Sakatta'iinsa fi Madaallii HR",
+        "Mirkanaa'uu fi Cufamuu"
+      ],
+      "capabilities": [
+        {
+          "title": "Ulaagaalee Giddugala Baasiin Daangeffaman",
+          "description": "Madaallii hiriyyaa fi itti gaafatamaaf kophaatti ulaagaalee ulfaatina qabanii fi sadarkaa qabxii xiqqaataa/ol'aanaa qindeessaa."
+        },
+        {
+          "title": "Madaallii Madda Hedduu 360°",
+          "description": "Gamaaggama itti gaafatamaa sarara gabaasaa, madaallii hiriyyaa ramadame (of-madaaluu dhorkuun) fi madaallii barataa filannoo walitti fidaa."
+        },
+        {
+          "title": "Foddaa Madaallii Qindaa'uu Danda'u",
+          "description": "Yeroo galmee qabxii bara baajataa guutuu keessatti ykn guyyoota dhumaa cufiinsa duraa qofaaf akka banamu to'adhaa."
+        },
+        {
+          "title": "Qabxii Sirreeffamee fi Sadarkaa Raawwii",
+          "description": "Qabxii gara 0–100% fi sadarkaa 5tti jijjiiruun hojjettoota gara Ol'aanaa, Giddugaleessa, Quubsaa fi Gadi aanaatti ramadaa."
+        }
+      ],
+      "governanceRules": [
+        "Ulfaatinni durtii barataa 50%, hiriyyaa 15% fi itti gaafatamaa 35% walitti fida (madaalliin barataa yoo cufame ofumaan gara 30%/70%tti jijjiirama).",
+        "Foddaan madaallii cufame galmee wixinee fi qabxii kutaa ofumaan cufa.",
+        "Mirkaneessaan xumuraa qindaa'ina yeroo sanaa waan kuusuuf jijjiiramni ulfaatinaa gara fuulduraa qabxii darbe hin jijjiiru.",
+        "Ulaagaa guddina mindaa jumlaa waliin kallattiin walitti hidhama."
+      ],
+      "rolesAndApprovals": [
+        "Itti Gaafatamtoota Gabaasaa (Tartiiba Gita Hojii Irratti Mirkanaa'an)",
+        "Madaaltota Hiriyyaa Ramadaman (Hojjetaa Tokkoof Madaalaa Hiriyyaa 1)",
+        "Ogeeyyii Raawwii HR (Qophii Ulaagaa, Sakatta'iinsaa fi Cufiinsa)",
+        "Qindeessitoota Akaadaamiksii (Galtee Madaallii Barataa Filannoo)"
+      ],
+      "outputsAndReports": [
+        "Waraqaa Madaallii Maxxanfamuu Danda'u",
+        "Gabaasa Raawwii Hojjetaa Sadarkaa Waliin (XLS fi PDF)",
+        "Mul'ata Madaallii Muka Caasaa Dhaabbataa",
+        "Daashboordii Xiinxala Bulchiinsa Raawwii"
+      ],
+      "screenshots": [
+        {
+          "title": "Ibsa Marsaa Madaallii"
+        },
+        {
+          "title": "Hordoffii Xumura Madaaltotaa"
+        },
+        {
+          "title": "Matrix Ramaddii Madaaltotaa"
+        },
+        {
+          "title": "Qindeessaa Ulaagaa Ulfaatina Qabuu"
+        },
+        {
+          "title": "Konsolii Madaallii Hogganaa"
+        }
+      ]
+    },
+    "transfer-management": {
+      "overview": "Jijjiirraa hojjetaan gaafatamee fi hoggansaan ajajame kutaawwan, kaampasiiwwanii fi dhaabbilee alaa gidduutti akkasumas jijjiirraa gita hojii keessoo seenaa tajaajilaa fi iskeelii mindaa guutuu eeguun bulcha.",
+      "workflowSteps": [
+        "Gaaffii Jijjiirraa / Gita Hojii",
+        "Sakatta'iinsa Imaammataa fi Ragaa",
+        "Mirkaneessaa Sadarkaa Hedduu",
+        "Qulqullina (Yoo Baname)",
+        "Raawwii Guyyaa Hojiirra Oolmaa",
+        "Xalayaa Jijjiirraa fi Kuusaa"
+      ],
+      "capabilities": [
+        {
+          "title": "Jijjiirraa Keessoo, Kutaawwanii fi Alaa",
+          "description": "Gaaffilee addaa TRF-YYYY-NNNNN kutaawwan, dameewwan, bakka hojii ykn dhaabbilee alaa gidduutti hordofaa."
+        },
+        {
+          "title": "Jijjiirraa Gita Hojii fi Iskeelii Mindaa",
+          "description": "Guddinaa fi ramaddii keessoo gita hojii, kutaa fi iskeelii mindaa ammaa fi barbaadamu walbira qabuun bulchaa."
+        },
+        {
+          "title": "Qulqullina Imaammataan Hoogganamu",
+          "description": "Yeroo imaammanni jijjiirraa mirkaneessaa walharkaa fuudhiinsaa gaafatu tarree qulqullinaa kutaawwanii ofumaan maddisiisaa."
+        },
+        {
+          "title": "Raawwii Sagantaa Guyyaa Hojiirra Oolmaa",
+          "description": "Jijjiirraa dhaabbataa fi gita hojii mirkaneessaa xumuraa irratti battalumatti ykn guyyaa fuulduraa irratti hojii sa'aatiin ofumaan raawwadhaa."
+        }
+      ],
+      "governanceRules": [
+        "Jijjiirraan gita hojii haala hojii hojiirra jiru kan barbaadu yoo ta'u hojjetaa tokkoof gaaffii eegaa jiru tokko qofa hayyama.",
+        "Jijjiirraan alaa hojjettoota ofumaan TRANSFERRED godha, gita hojii ni cufa akkasumas seensa sirnaa ni dhorka.",
+        "Mallattoowwan imaammataa qindaa'an ragaa dirqamaa ni ajaju akkasumas maxxansa xalayaa jijjiirraa ofumaan ni to'atu.",
+        "Lakkoofsi baay'ina hojjettootaa kutaa fi gita hojii yeroo raawwii ofumaan haaromfama."
+      ],
+      "rolesAndApprovals": [
+        "Hojjettoota ykn Hoggantoota (Gaaffii Hojjetaa ykn Ajaja Hoggansaa)",
+        "Itti Gaafatamtoota Kutaa Ergaa fi Fudhattuu (Mirkaneessaa Sadarkaa Hedduu)",
+        "Minjaala Qulqullinaa (Itti Gaafatamaa, Qabeenya, IT, Faayinaansii, HR)",
+        "Ogeeyyii Sochii Hojjettootaa HR (Mirkaneessaa Xumuraa fi Raawwii)"
+      ],
+      "outputsAndReports": [
+        "Xalayaa Jijjiirraa Seera Qabeessa PDF gabatee qulqullinaa waliin",
+        "Gita Hojii Hojjetaa fi Seenaa Sochii Haaromfame",
+        "Daashboordii Xiinxala Bulchiinsa Jijjiirraa",
+        "Sirreeffama Humna Namaa fi Giddugala Baasii Ofumaan"
+      ],
+      "screenshots": [
+        {
+          "title": "Konsolii Mirkaneessa Jijjiirraa"
+        },
+        {
+          "title": "Galmee Sochii fi Jijjiirraa"
+        },
+        {
+          "title": "Jijjiirraa Kutaa Keessoo"
+        },
+        {
+          "title": "Haala Jijjiirraa Dhaabbata Alaa"
+        }
+      ]
+    },
+    "delegation-management": {
+      "overview": "Jecha darbii qooduu malee ramaddii hoggansa yeroo kan ulaagaa dhaabbataa cimaa, guyyoota wal hin tuqne, durgoo bakka bu'insaa filannoo fi jalqabiinsa fi cufiinsa ofumaan hojjetu dandeessisa.",
+      "workflowSteps": [
+        "Filannoo Bakka Bu'aa",
+        "Sakatta'iinsa Ulaagaa fi Walirra Bu'uu",
+        "Mirkaneessaa Adeemsa Hojii",
+        "Jalqabiinsa Ofumaan",
+        "Walsimsiisa Durgoo Bakka Bu'insaa",
+        "Cufiinsa Ofumaan fi Xalayaa"
+      ],
+      "capabilities": [
+        {
+          "title": "Aangoo Bakka Bu'insaa Yeroon Daangeffame",
+          "description": "Guyyaa jalqabaa fi xumuraa ifaa daangaa yeroo dhaabbataatiin buluun bakka bu'aa filatame gita hojii hojiirra jiru irratti ramadaa."
+        },
+        {
+          "title": "Qindaa'ina Kaffaltii Bakka Bu'insaa",
+          "description": "Gaaffii hunduma irratti durgoo bakka bu'insaa, mallattoo garaagarummaa mindaa fi sababa bakka bu'insaa seera qabeessa qindeessaa."
+        },
+        {
+          "title": "Hojii Marsaa Ofumaan",
+          "description": "Sagantaan sa'aatii guyyaa jalqabaa irratti ramaddii gita hojii bakka bu'insaa bana akkasumas yeroo xumuramu ofumaan dhaaba."
+        },
+        {
+          "title": "Xalayaa Bakka Bu'insaa Seera Qabeessa",
+          "description": "Mirkaneessaa xumuraa irratti battalumatti xalayaa bakka bu'insaa PDF (DEL-XXXXXXXX.pdf) buufamu maddisiisa."
+        }
+      ],
+      "governanceRules": [
+        "Bakka buustichi hojjetaa hojiirra jiru ta'uu fi gita hojii bakka buusamu sana qabachuu qaba.",
+        "Bakka bu'aan dhaabbata tokko keessatti hojjetaa hojiirra jiru ta'uu qaba; ofii isaa bakka buusuu hin danda'u.",
+        "Gita hojii tokko ykn bakka bu'aa tokko irratti bakka bu'insi hojiirra jiru ykn eegaa jiru akka walirra hin buune ni ittisa.",
+        "Bakka buustichi tokko daangaa MAX_DELEGATION_DAYS keessatti gaaffii eegaa jiru tokko qofa akka qabaatu daangeessa."
+      ],
+      "rolesAndApprovals": [
+        "Abbaa Gita Hojii / Bakka Buusaa (Ramaddii Bakka Bu'insaa Jalqabsiisa)",
+        "Hojjetaa Bakka Bu'aa Filatame (Hojjetaa Dhaabbata Tokkoo)",
+        "Mirkaneessitoota Adeemsa DELEGATION (Hayyama Sadarkaa Hedduu)",
+        "Bulchiinsa HR (Imaammata Yeroo fi Kenniinsa Xalayaa)"
+      ],
+      "outputsAndReports": [
+        "Xalayaa Bakka Bu'insaa Seera Qabeessa PDF (DEL-XXXXXXXX.pdf)",
+        "Galmee Ramaddii fi Xumura Gita Hojii Bakka Bu'insaa",
+        "Galteewwan Mindaa Durgoo Bakka Bu'insaa fi Garaagarummaa Mindaa",
+        "Seenaa Odiitii Gaaffii fi Mirkaneessaa Bakka Bu'insaa"
+      ],
+      "screenshots": [
+        {
+          "title": "Galmee Bakka Bu'iinsa Hojii"
+        },
+        {
+          "title": "Aangoo Bakka Bu'iinsaa Kennuu"
+        },
+        {
+          "title": "Tarree Mirkaneessa Bakka Bu'iinsaa"
+        },
+        {
+          "title": "Imaammata Uwwisa Bakka Bu'iinsaa"
+        }
+      ]
+    },
+    "loan-management": {
+      "overview": "Liqii hojjettoota dhaabbataa fi kaffaltii dursaa mindaa ulaagaa imaammataa fi mirkaneessa wabii irraa kaasee hanga baasii faayinaansii galmee dachaa fi deebii mindaa ji'aa ofumaan hojjetutti bulcha.",
+      "workflowSteps": [
+        "Sakatta'iinsa Imaammataa fi Ulaagaa",
+        "Mirkaneessa Wabii",
+        "Mirkaneessaa Adeemsa Hojii",
+        "Baasii Faayinaansii",
+        "Sagantaa Deebii Liqii",
+        "Kaffaltii Mindaa / Harkaa"
+      ],
+      "capabilities": [
+        {
+          "title": "Imaammata Liqii fi Mul'ata Deebii",
+          "description": "Baay'istuu mindaa (durtii 3×), daangaa yeroo (hanga ji'a 24) fi dhala sagantaa kaffaltii ji'aa kallattii waliin qindeessaa."
+        },
+        {
+          "title": "Wabii Hojjetaa fi Wabii Harkaa",
+          "description": "Wabii hojjetaa keessoo (mirkaneessaa dura poortaalii irratti mirkaneessuun dirqama) ykn wabii alaa fe'iinsa waraqaa eenyummaa waliin deeggaraa."
+        },
+        {
+          "title": "Kaffaltii Dursaa Mindaa",
+          "description": "Kaffaltii dursaa mindaa yeroo gabaabaa (SAR-YYYYMM-XXXX) daangaa dhibbeentaa dhaabbataa ykn gita hojii fi deebii yeroo tokkoo waliin bulchaa."
+        },
+        {
+          "title": "Deebii Ofumaan fi Harkaa",
+          "description": "Kaffaltii ji'aa yeroo mindaa ofumaan hir'isaa ykn kaffaltii harkaa tartiiba FIFOtiinis hanga hafteen cufamutti galmeessaa."
+        }
+      ],
+      "governanceRules": [
+        "Hojjettoota yaalii, dhorkamanii fi gaggeeffaman ni hambisa; durtiin tajaajila ji'a 6+ fi hir'ifama ji'aa hanga 33.33% mindaa bu'uuraa gaafata.",
+        "Wabiin hojjetaa hin mirkanoofne adeemsa mirkaneessaa ni dhorka; ofumaaf wabii ta'uun dhorkaadha.",
+        "Hayyamni liqii hedduu yoo kennamuu baate ykn ulaagaan deebii duraanii guutamuu baate liqii walirra bu'u ni ittisa.",
+        "Baasiin hunduu ofumaan SubsidiaryLedger hojjetaa uumee JournalEntry madaalawaa galmeessa."
+      ],
+      "rolesAndApprovals": [
+        "Hojjetaa Gaafatu (Shallaggii Deebii Liqii fi Dhiyeessii)",
+        "Wabii (Karra Mirkaneessaa Dirqamaa Mirkaneessaa Dura)",
+        "Mirkaneessitoota Liqii fi Kaffaltii Dursaa (Sakatta'iinsa Imaammataa)",
+        "Ogeeyyii Faayinaansii (Baasii Maallaqaa fi Galmee Vawucharii)"
+      ],
+      "outputsAndReports": [
+        "LoanRepaymentSchedule fi Galmee LoanTransaction Kuufame",
+        "Vawucharoota Baasii Galmee Dachaa (JE-LN-DISB fi JE-SA)",
+        "SubsidiaryLedger Hojjetaa Ofumaan Uumame (LOAN_RECEIVABLE)",
+        "Hir'ifama Mindaa Ji'aa LOAN_REPAYMENT fi SALARY_ADVANCE"
+      ],
+      "screenshots": [
+        {
+          "title": "Minjaala Mirkaneessa Liqii"
+        },
+        {
+          "title": "Kaffaltii Liqii Hojiirra Jiru"
+        },
+        {
+          "title": "Sagantaa Kaffaltii fi Deebisuu"
+        },
+        {
+          "title": "Sochii Hir'isa Mindaa"
+        },
+        {
+          "title": "Iyyannoo Liqii fi Dursii Mindaa"
+        }
+      ]
+    },
+    "complaint-management": {
+      "overview": "Karaa komii iccitii fi gaheen daangeffame kan hojjettoonni ykn ogeeyyiin hayyamaman komii itti dhiyeessan, sakatta'iinsa loogii irraa bilisaa itti gaggeessan, ragaa eeganii fi xalayaa murtoo itti kennan dhiyeessa.",
+      "workflowSteps": [
+        "Simannaa Iccitii",
+        "Fe'iinsa Ragaa",
+        "Qajeelfama Adeemsa Hojii",
+        "Sakatta'iinsa Loogii Maleessa",
+        "Murtoo Mirkaneessaa",
+        "Xalayaa PDF Seera Qabeessa"
+      ],
+      "capabilities": [
+        {
+          "title": "Dhiyeessii Komii Ofii fi Qaama Sadaffaa",
+          "description": "Hojjettoonni komii dhuunfaa dhiyeessu, ogeeyyiin hayyamaman immoo maqaa hojjetaa biraa ykn kutaa hojiitiin dhiyeessuu danda'u."
+        },
+        {
+          "title": "Fe'iinsa Ragaa Eegumsa Qabu",
+          "description": "Ragaawwan PDF, suuraa ykn sanadaa hanga 10 MB kuusaa ragaa komii nageenya qabu keessatti maxxansaa."
+        },
+        {
+          "title": "Walitti Hidhamiinsa Haala Naamusaa",
+          "description": "Araara haqa qabeessaa fi odeeffannoo irratti hundaa'e deeggaruuf akeekkachiisa naamusaa hojjetaa bakka sakatta'iinsaa keessatti mul'isa."
+        },
+        {
+          "title": "Xalayaa Furmaataa Iccitii Seera Qabeessa",
+          "description": "Mirkaneessaa xumuraa irratti xalayaa Official_Complaint_Approval_Letter.pdf (CMP-XXXXXXXX.pdf) ofumaan maddisiisa."
+        }
+      ],
+      "governanceRules": [
+        "Daangaan mul'inaa cimaan fayyadamtoota hayyama addaa hin qabne daangaa bakka hojii keessatti komii ofii dhiyeessan qofatti daangeessa.",
+        "Xalayoonni mirkaneessaa komii oomishaman mallattoo Confidential (Iccitii) qabu.",
+        "Eegumsi jijjiiramaa xalayaa mirkaneessaa komii seera qabeessa haquu ifatti dhorka.",
+        "Haquun laafaan (Soft-deletion) dhimmoota furaman fi haqaman irratti seenaa odiitii dhaabbataa eega."
+      ],
+      "rolesAndApprovals": [
+        "Komii Dhiyeessaa / Ogeessa Hayyamame (Dhiyeessii Dhimmaa fi Ragaa)",
+        "Sakatta'oota Komii fi Araaraa (Adeemsa Mirkaneessaa COMPLAINT)",
+        "Ogeeyyii HR fi To'annoo Seeraa (Mul'ata Daangeffame fi Bulchiinsa)"
+      ],
+      "outputsAndReports": [
+        "Xalayaa Mirkaneessaa Komii Iccitii PDF (CMP-XXXXXXXX.pdf)",
+        "Kuusaa Ragaa Komii Nageenya Qabu",
+        "Hordoffii Sakatta'iinsaa fi Araaraa Yeroon Galmaa'e",
+        "Seenaa Furmaata Dhimmaa Bakka Hojiin Daangeffame"
+      ],
+      "screenshots": [
+        {
+          "title": "Tarree Komii Hojjettootaa"
+        },
+        {
+          "title": "Faayila Dhimmaa fi Furmaata Mallattaa'e"
+        },
+        {
+          "title": "Kuusaa Komii Furmaata Argatee"
+        },
+        {
+          "title": "Unka Dhiyeessii Komii"
+        }
+      ]
+    },
+    "discipline-management": {
+      "overview": "Adeemsa seera naamusaa tajaajila siiviilii kaataloogii taateewwanii qindaa'aa, adeemsa mirkaneessaa koree, bulchiinsa akeekkachiisaa, tarkaanfiiwwan bulchiinsaa fi hir'ifama adabbii mindaa ofumaan hojjetuun hojiirra oolcha.",
+      "workflowSteps": [
+        "Filannoo Gosa fi Dhimmaa",
+        "Galmeessa Taatee",
+        "Sakatta'iinsa Koree",
+        "Adabbii / Akeekkachiisa",
+        "Ergii Adabbii Mindaa",
+        "Kuusaa Seera Eegsisuu"
+      ],
+      "capabilities": [
+        {
+          "title": "Kaataloogii Adabbii Qindaa'uu Danda'u",
+          "description": "Gosa Naamusaa, Dhimma Naamusaa fi sadarkaa Adabbii daangaa guyyoota hir'ifamaa fi maallaqa dabalataa waliin walitti hidhaa."
+        },
+        {
+          "title": "Adeemsa Koree fi Murtoo Waliinii",
+          "description": "Gaaffilee DISCIPLINARY_ACTION mirkaneessaa koree sadarkaa hedduu fi beeksisa iimeelii ofumaan qabaniin qajeelchaa."
+        },
+        {
+          "title": "Akeekkachiisa fi Adabbiiwwan Bulchiinsaa",
+          "description": "Akeekkachiisa barreeffamaa kennaa ykn seeraan kaasaa akkasumas leenjii, dhorkaa, jijjiirraa gita hojii ykn gaggessaa hojiirra oolchaa."
+        },
+        {
+          "title": "Ergii Adabbii Mindaa Ofumaan",
+          "description": "Guyyoonni hir'ifama mindaa mirkanaa'an (basicSalary / 30 × guyyoota) kallattiin gara galtee mindaa fi galmee PENALTY_REVENUE seenu."
+        }
+      ],
+      "governanceRules": [
+        "Gaaffii naamusaa kufaa gochuun yaada sababa barreeffamaa dirqamaa gaafata.",
+        "Mirkaneessaan xumuraa lakkoofsa naamusaa hojjetaa ofumaan dabalee galmee tarkaanfii adabbii uuma.",
+        "Cuunfaan naamusaa hojjetaa lakkoofsa akeekkachiisa hojiirra jiruu yeroo agarsiisu warra kaafaman ni hambisa.",
+        "Hir'ifamni adabbii mindaa daangaa seeraa 1/3 mindaa bu'uuraa ni kabaja."
+      ],
+      "rolesAndApprovals": [
+        "Itti Gaafatamaa Jalqabsiisaa / Ogeessa HR (Galmeessa Taatee fi Adabbii)",
+        "Miseensota Koree Naamusaa (Sakatta'iinsa Sadarkaa Hedduu)",
+        "Ogeeyyii Mindaa fi Faayinaansii (Hir'ifama Adabbii fi Galii)"
+      ],
+      "outputsAndReports": [
+        "Kaardii Cuunfaa Naamusaa Hojjetaa (Akeekkachiisa Hojiirra Jiru fi Seenaa)",
+        "Daashboordii Xiinxala Dhimmoota Naamusaa (discipline-cases)",
+        "Galteewwan Adabbii Mindaa Ofumaan fi Galmee PENALTY_REVENUE",
+        "Seenaa Beeksisa Iimeelii Mirkaneessaa fi Kufaa Gochuu"
+      ],
+      "screenshots": [
+        {
+          "title": "Konsolii Mirkaneessa Naamusaa"
+        },
+        {
+          "title": "Galmee Dhimmoota Naamusaa"
+        },
+        {
+          "title": "Galmeessa Taatee Naamusaa"
+        },
+        {
+          "title": "Sadarkaalee Adabbii Seeraa"
+        },
+        {
+          "title": "Kaataalogii Dhimmoota Badii"
+        }
+      ]
+    },
+    "payroll-management": {
+      "overview": "Taateewwan hojii HR—hordoffii sa'aatii, sa'aatii dabalataa, hayyama kaffaltii malee, liqii, kaffaltii dursaa, adabbii naamusaa fi kaffaltii duubatti deebi'u—gibira galii Itoophiyaa, soorata, waraqaa baankii fi vawucharoota galmee dachaa waliin walitti hidha.",
+      "workflowSteps": [
+        "Qophii COA fi Imaammataa",
+        "Galtee HR fi Kaffaltii Duubatti Deebi'u",
+        "Oomisha Mindaa",
+        "Shallaggii Gibiraa fi Soorataa",
+        "Adeemsa Mirkaneessaa",
+        "Galmee GL/SL Ofumaan"
+      ],
+      "capabilities": [
+        {
+          "title": "COA Utubaa 5 fi Herrega Gita Hojii",
+          "description": "Dirreewwan mindaa fi gosa qacarrii furtuuwwan herrega sirnaa 13, Galmee Waliigalaa (GL) fi Galmee Xiqqaa (SL) hojjetaa waliin walitti hidhaa."
+        },
+        {
+          "title": "Galteewwan HR fi Kaffaltii Duubatti Deebi'u",
+          "description": "Sa'aatii dabalataa, hafuu, liqii, kaffaltii dursaa, adabbii naamusaa, hayyama kaffaltii malee fi kaffaltii duubatti deebi'u walitti qabaa."
+        },
+        {
+          "title": "Motora Gibiraa fi Soorataa Itoophiyaa",
+          "description": "Gibira galii sadarkaa 7 (0%–35% Labsii 979/2016), soorata hojjetaa/hojjechiisaa 7%/11% fi haftee darbu shallagaa."
+        },
+        {
+          "title": "Maxxansa Vawucharii Atoomikii",
+          "description": "Mirkaneessaan xumuraa sakatta'iinsa duraa raawwatee vawucharii galmee dachaa JE-PAY madaalawaa ofumaan galmeessa."
+        }
+      ],
+      "governanceRules": [
+        "Daangaa hir'ifama seeraa (Labsii 1064/2017 fi 1156/2019) hojiirra oolcha: hir'ifama idileef 1/3, ajaja mana murtiif hanga 50% mindaa bu'uuraa.",
+        "Erga APPROVED, POSTED ykn PAID ta'ee booda mindaa irra deebi'anii oomishuun ni cufama; vawucharri PAYROLL harkaan hin haqamu.",
+        "Sakatta'iinsi duraa walitti hidhamiinsa GL/SL hojiirra jiruu fi walqixxummaa debit/credit (< 0.01) mirkaneessa.",
+        "Kaffaltiin duubatti deebi'u yeroo hunda gibira ni kaffalchiisa; soorata garuu sababoota seera qabeessaaf qofa irratti hojjeta."
+      ],
+      "rolesAndApprovals": [
+        "Ogeeyyii Mindaa (Oomisha, Kaffaltii Duubatti Deebi'u fi Galtee HR)",
+        "Mirkaneessitoota Mindaa (Adeemsa PAYROLL_APPROVAL)",
+        "Ogeeyyii Faayinaansii fi Herregaa (Galmee Vawucharii fi Mallattoo)",
+        "Odiiteroota Hoggansaa fi Maallaqaa (Gabaasota Mindaa Seeraa)"
+      ],
+      "outputsAndReports": [
+        "Gabaasa Waraqaa Mindaa, Baankii, Gibira Galii fi Soorataa (XLS fi PDF)",
+        "Waraqaa Mindaa Hojjetaa fi PDF Guutuu Ji'aa",
+        "Vawucharoota Galmee Dachaa (JE-PAY fi JE-BP) Mallatteessitoota Waliin",
+        "Galmee Haftee Darbuu HRInputsPayrollRecord"
+      ],
+      "screenshots": [
+        {
+          "title": "Oomisha Mindaa Ji'aa"
+        },
+        {
+          "title": "Galmee Mindaa Guddaa"
+        },
+        {
+          "title": "Waraqaa Kaffaltii Hojjetaa"
+        },
+        {
+          "title": "Galteewwan HR gara Mindaa"
+        },
+        {
+          "title": "Xiinxala Mindaa Hojii Raawwachiiftuu"
+        }
+      ]
+    },
+    "clearance-management": {
+      "overview": "Yeroo hojjetaan hojii gadi lakkisu, jijjiiramu ykn hayyama dheeraa/barnootaa fudhatu mallattoo qabeenyaa, IT, faayinaansii fi itti gaafatamaa tartiibaan ykn walqixa qindeessuun adeemsi ijoon xumuramuu dura waraqaa ragaa maddisiisa.",
+      "workflowSteps": [
+        "Ka'umsa Adeemsa Ijoo",
+        "Uumuu Tarree Sakatta'iinsaa",
+        "Mirkaneessa Kutaa Hojii",
+        "Furmaata Qabxii Mallattoo / Dhiisuu",
+        "PDF Waraqaa Ragaa",
+        "Baniinsa Adeemsa Ijoo"
+      ],
+      "capabilities": [
+        {
+          "title": "Ka'umsa Mooduloota Gidduu Ofumaan",
+          "description": "Qulqullina CLR-... adeemsa TERMINATION, TRANSFER, LEAVE_REQUEST (barnoota ykn guyyaa 30+) fi DISCIPLINE irraa ofumaan jalqabsiisa."
+        },
+        {
+          "title": "Tarree Kutaawwan 5 Durtii",
+          "description": "Tarkaanfiiwwan qindaa'an Itti Gaafatamaa Dhiyoo, Qabeenya fi Kuusaa, IT fi Bu'uuraalee, Faayinaansii fi HRf."
+        },
+        {
+          "title": "Hojiirra Oolmaa Tartiibaa fi Walqixaa",
+          "description": "Gaggessaaaf tartiiba cimaa sadarkaa sadarkaan ykn jijjiirraaf qulqullina kutaawwan walqixaa ni deeggara."
+        },
+        {
+          "title": "Xumura Gaaffilee Ijoo Ofumaan",
+          "description": "Qabxiin hunduu CLEARED ykn WAIVED yoo ta'u gaggessaa, jijjiirraa ykn hayyama eegaa jiran ofumaan xumura."
+        }
+      ],
+      "governanceRules": [
+        "Ofuma of qulqulleessuun dhorkaadha: hojjettoonni gaaffii qulqullinaa ofii isaanii irratti tarkaanfii kamiyyuu mirkaneessuu hin danda'an.",
+        "Imaammanni tartiibaa tarkaanfiiwwan duraanii osoo hin xumuramin tarkaanfii itti aanu ni dhorka.",
+        "Mirkaneessi sarvaraa tarkaanfii kutaa hundumaaf mirkaneessitoota ulaagaa guutanii fi qajeelfama ifaa qopheessa.",
+        "Qabxiileen mallattoo qaban (FLAGGED) hanga qabeenyi ykn hafteen furamutti xumura ni dhaabu."
+      ],
+      "rolesAndApprovals": [
+        "Itti Gaafatamaa Dhiyoo (Mirkaneessaa Walharkaa Fuudhiinsa Hojii)",
+        "Bulchiinsa Qabeenyaa fi Kuusaa (Furtuu, Meeshaalee fi Deebii Qabeenyaa)",
+        "Daayirektoreetii IT fi Bu'uuraalee (Laaptooppii, Iimeelii fi Cufiinsa Herregaa)",
+        "Daayirektoreetii Faayinaansii fi HR (Kaffaltii Dursaa, Kaardii Eenyummaa fi Kuusaa)"
+      ],
+      "outputsAndReports": [
+        "Waraqaa Ragaa Qulqullinaa Seera Qabeessa PDF gabatee mirkaneessaa waliin",
+        "Tarree Walharkaa Fuudhiinsa Qabeenyaa fi Faayinaansii",
+        "Hordoffii Daangaa Qulqullinaa fi Gufuu Kallattii",
+        "Xumura Ofumaan Adeemsa Ijoo"
+      ],
+      "screenshots": [
+        {
+          "title": "Hordoffii Qulqulleessa Bahiinsaa"
+        },
+        {
+          "title": "Qulqulleessa Jijjiirraa Kutaalee"
+        },
+        {
+          "title": "Qulqulleessa Boqonnaa Barnootaa"
+        },
+        {
+          "title": "Imaammata Qulqulleessaa Tartiibaa"
+        }
+      ]
+    },
+    "termination-management": {
+      "overview": "Fedhiin gadi lakkisuu, soorata bahuu, xumura waliigaltee, kufaatii yaalii, ari'amuu fi addaan bahuu du'aa jalqabiinsa imaammataan mirkanaa'e, mirkaneessaa karra lamaa, shallaggii kaffaltii xumuraa fi cufiinsa nageenyaa battalaatiin bulcha.",
+      "workflowSteps": [
+        "Ka'umsa Harkaa / Sirnaa",
+        "Sakatta'iinsa Imaammataa fi Beeksisa",
+        "Mirkaneessaa fi Qulqullina",
+        "Darbiinsa Karra Lamaa",
+        "Shallaggii Kaffaltii Xumuraa",
+        "Dhaabuu fi Seensa Haquu"
+      ],
+      "capabilities": [
+        {
+          "title": "Ka'umsa Harkaa fi Sirna Dursaa",
+          "description": "Jalqabiinsa SELF, MANAGER fi HR dabalataan sagantaa ofumaan soorata dhiyaate (umrii 60, beeksisa guyyaa 90) fi xumura waliigaltee (guyyaa 60) sakatta'u qaba."
+        },
+        {
+          "title": "Xumura Karra Lamaa",
+          "description": "Haala APPROVED xumuraa hayyamuu dura adeemsa mirkaneessaa TERMINATION fi qulqullina kutaawwan 5 walqixa hojjechiisa."
+        },
+        {
+          "title": "Shallaggii Kaffaltii Xumuraa Ofumaan",
+          "description": "Waggoota tajaajilaa, kaffaltii haftee hayyamaa (mindaa ji'aa / 30 × haftee), kaffaltii beeksisa fi beenyaa imaammataan daangeffame shallaga."
+        },
+        {
+          "title": "Cufiinsa Seensaa fi Gita Hojii Battalaa",
+          "description": "Guyyaa hojii dhumaa irratti gita hojii ni cufa, herrega fayyadamaa ni dhorka akkasumas seeshiniiwwan hojiirra jiran hunda ni haqa."
+        }
+      ],
+      "governanceRules": [
+        "Metaadaataan TERMINATION_REASON dirqama tajaajilaa, guyyoota beeksisa (guyyaa 30–90) fi sanadoota barbaachisan ni ajaja.",
+        "Mirkaneessaan adeemsaa fi qabxiileen qulqullinaa hunduu osoo hin xumuramin gaggessaan hin raawwatamu.",
+        "Raawwiin kuusaa RBAC ni qulqulleessa, hayyama seenuu ni dhorka akkasumas seeshiniiwwan banaman hunda battalumatti ni haqa.",
+        "Gaggessaan yeroon isaa gahe guyyaa hojii dhumaa irratti battalumatti ykn sagantaa ofumaatiin xumurama."
+      ],
+      "rolesAndApprovals": [
+        "Jalqabsiisaa (Hojjetaa, Hogganaa, Ogeessa HR ykn Sagantaa Sirnaa)",
+        "Mirkaneessitoota Adeemsa Gaggessaa (Tartiiba TERMINATION)",
+        "Ogeeyyii Qulqullinaa Kutaawwan 5 (Mallattoo Walharkaa Fuudhiinsaa)",
+        "Ogeeyyii Gaggessaa Faayinaansii fi HR (Kaffaltii Xumuraa fi Kuusaa)"
+      ],
+      "outputsAndReports": [
+        "Ibsa Kaffaltii Xumuraa Tarreeffame (Kaffaltii Hayyamaa, Beenyaa fi Beeksisa)",
+        "Galmee Seenaa Hojii Hojjetaa (Employee Career Journal)",
+        "Waraqaa Ragaa Qulqullinaa fi Kuusaa Gaggessaa",
+        "Odiitii Haquinsa Seeshinii fi RBAC Battalaa"
+      ],
+      "screenshots": [
+        {
+          "title": "Gaaffiiwwan Addaan Bahiinsaa fi Sooramaa"
+        },
+        {
+          "title": "Adeemsa Addaan Bahiinsaa Jalqabsiisuu"
+        },
+        {
+          "title": "Adeemsa Mirkaneessa Addaan Bahiinsaa"
+        },
+        {
+          "title": "Qindaa'ina Sooramaa fi Beenyaa"
+        }
+      ]
+    }
+  }
+}

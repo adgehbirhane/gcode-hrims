@@ -5,7 +5,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { headerControlClass } from "@/components/shared/header-control";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { LocalizedLink } from "@/components/shared/localized-link";
@@ -20,6 +19,7 @@ import {
 import { TOP_NAV_ITEMS } from "@/data/site";
 import { useT } from "@/i18n/client";
 import { isActiveLocalizedPath } from "@/i18n/routing";
+import { DEMO_CONTACT_HREF } from "@/lib/demo-link";
 import { cn } from "@/lib/utils";
 
 const NAV_LABEL_KEYS: Record<string, string> = {
@@ -39,7 +39,6 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
   const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>("company");
-  const { openDemoModal } = useDemoModal();
 
   return (
     <div className="lg:hidden">
@@ -173,16 +172,14 @@ export function MobileNav({ inverted = false }: { inverted?: boolean }) {
             />
 
             <div className="pt-4">
-              <Button
-                type="button"
-                className="w-full"
-                onClick={() => {
-                  setOpen(false);
-                  openDemoModal();
-                }}
-              >
-                <span>{t("nav.requestDemo")}</span>
-                <ArrowRightIcon className="size-4" />
+              <Button asChild className="w-full">
+                <LocalizedLink
+                  href={DEMO_CONTACT_HREF}
+                  onClick={() => setOpen(false)}
+                >
+                  <span>{t("nav.requestDemo")}</span>
+                  <ArrowRightIcon className="size-4" />
+                </LocalizedLink>
               </Button>
             </div>
           </nav>

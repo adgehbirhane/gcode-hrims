@@ -5,7 +5,13 @@ export type AppLocale = (typeof SUPPORTED_LNGS)[number];
 
 export const FALLBACK_LNG: AppLocale = "en";
 export const DEFAULT_NS = "common";
-export const I18N_NAMESPACES = ["common", "home", "pages", "blogs"] as const;
+export const I18N_NAMESPACES = [
+  "common",
+  "home",
+  "lifecycle",
+  "pages",
+  "blogs",
+] as const;
 export type I18nNamespace = (typeof I18N_NAMESPACES)[number];
 
 export const I18N_COOKIE_NAME = "i18next";

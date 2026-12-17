@@ -15,25 +15,53 @@ import {
 import amBlogs from "@/locales/am/blogs.json";
 import amCommon from "@/locales/am/common.json";
 import amHome from "@/locales/am/home.json";
+import amLifecycle from "@/locales/am/lifecycle.json";
 import amPages from "@/locales/am/pages.json";
 import enBlogs from "@/locales/en/blogs.json";
 import enCommon from "@/locales/en/common.json";
 import enHome from "@/locales/en/home.json";
+import enLifecycle from "@/locales/en/lifecycle.json";
 import enPages from "@/locales/en/pages.json";
 import omBlogs from "@/locales/om/blogs.json";
 import omCommon from "@/locales/om/common.json";
 import omHome from "@/locales/om/home.json";
+import omLifecycle from "@/locales/om/lifecycle.json";
 import omPages from "@/locales/om/pages.json";
 import tiBlogs from "@/locales/ti/blogs.json";
 import tiCommon from "@/locales/ti/common.json";
 import tiHome from "@/locales/ti/home.json";
+import tiLifecycle from "@/locales/ti/lifecycle.json";
 import tiPages from "@/locales/ti/pages.json";
 
 const DICTIONARIES: Record<AppLocale, Record<I18nNamespace, unknown>> = {
-  en: { common: enCommon, home: enHome, pages: enPages, blogs: enBlogs },
-  am: { common: amCommon, home: amHome, pages: amPages, blogs: amBlogs },
-  om: { common: omCommon, home: omHome, pages: omPages, blogs: omBlogs },
-  ti: { common: tiCommon, home: tiHome, pages: tiPages, blogs: tiBlogs },
+  en: {
+    common: enCommon,
+    home: enHome,
+    lifecycle: enLifecycle,
+    pages: enPages,
+    blogs: enBlogs,
+  },
+  am: {
+    common: amCommon,
+    home: amHome,
+    lifecycle: amLifecycle,
+    pages: amPages,
+    blogs: amBlogs,
+  },
+  om: {
+    common: omCommon,
+    home: omHome,
+    lifecycle: omLifecycle,
+    pages: omPages,
+    blogs: omBlogs,
+  },
+  ti: {
+    common: tiCommon,
+    home: tiHome,
+    lifecycle: tiLifecycle,
+    pages: tiPages,
+    blogs: tiBlogs,
+  },
 };
 
 function collectLeafPaths(value: unknown, prefix = ""): string[] {

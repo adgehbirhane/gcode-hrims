@@ -72,11 +72,6 @@
     "primaryCta": "መርኣዪ ሕተቱ",
     "secondaryCta": "ጉጅለ መሸጣ ርኸቡ"
   },
-  "demoModal": {
-    "badge": "gCODE HRMS · ብኽኢላ ዝተደገፈ መርኣዪ",
-    "title": "ትካላዊ መርኣዪ ሕተቱ",
-    "description": "gCODE Technologies HRMS ማህደር ሰራሕተኛታት፣ ባዮሜትሪክ ሰዓት ስራሕ፣ መስርሕ ምጽዳቕን ክፍሊት ደመወዝን ከመይ ገይሩ ኣብ ሓደ ዝተዋሃሃደ ስርዓት ከም ዘራኽብ ተዓዘቡ።"
-  },
   "language": {
     "label": "ቋንቋ",
     "select": "ቋንቋ ምረጹ"

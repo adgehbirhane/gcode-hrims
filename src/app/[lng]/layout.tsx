@@ -6,7 +6,6 @@ import type * as React from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { BackToTop } from "@/components/shared/back-to-top";
-import { DemoModalProvider } from "@/components/shared/demo-modal-provider";
 import { JsonLd } from "@/components/shared/json-ld";
 import { MotionProvider } from "@/components/shared/motion";
 import { ThemeColorSync } from "@/components/shared/theme-color";
@@ -162,20 +161,18 @@ export default async function RootLayout({
           <ThemeProvider>
             <ThemeColorSync />
             <MotionProvider>
-              <DemoModalProvider>
-                <a
-                  href="#main-content"
-                  className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-[var(--elevation-3)]"
-                >
-                  {t("a11y.skipToContent")}
-                </a>
-                <SiteHeader />
-                <main id="main-content" className="flex-1">
-                  {children}
-                </main>
-                <SiteFooter />
-                <BackToTop />
-              </DemoModalProvider>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-[var(--elevation-3)]"
+              >
+                {t("a11y.skipToContent")}
+              </a>
+              <SiteHeader />
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
+              <SiteFooter />
+              <BackToTop />
             </MotionProvider>
           </ThemeProvider>
         </I18nProvider>

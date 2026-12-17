@@ -4,13 +4,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRightIcon, CheckCircle2Icon } from "lucide-react";
 import { useState } from "react";
 
-import { useDemoModal } from "@/components/shared/demo-modal-provider";
+import { LocalizedLink } from "@/components/shared/localized-link";
 import { EASE_ORGANIC, Reveal } from "@/components/shared/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 import { PRICING_TIERS } from "@/data/company";
 import { useT } from "@/i18n/client";
+import { buildDemoContactHref } from "@/lib/demo-link";
 import { cn } from "@/lib/utils";
 
 const HEADCOUNT_BAND_IDS = [
@@ -28,7 +29,6 @@ const DEFAULT_ADD_ONS: AddOnId[] = ["payroll", "biometrics"];
 
 export function PricingEstimator() {
   const { t } = useT("pages");
-  const { openDemoModal } = useDemoModal();
   const [headcount, setHeadcount] = useState<string>("500-2500");
   const [hosting, setHosting] = useState<"cloud" | "on-premise">("on-premise");
   const [selectedAddOns, setSelectedAddOns] =
@@ -109,18 +109,22 @@ export function PricingEstimator() {
                   </p>
 
                   <Button
-                    type="button"
+                    asChild
                     variant={isMatch ? "default" : "outline"}
                     className="mt-5 w-full"
-                    onClick={() =>
-                      openDemoModal([
-                        t("pricing.estimator.planSuffix", { name: tierName }),
-                        headcountLabel,
-                      ])
-                    }
                   >
-                    {t(`pricing.tiers.${tier.id}.ctaLabel`)}
-                    <ArrowRightIcon className="size-4" />
+                    <LocalizedLink
+                      href={buildDemoContactHref({
+                        mode: "quote",
+                        focus: [
+                          t("pricing.estimator.planSuffix", { name: tierName }),
+                          headcountLabel,
+                        ],
+                      })}
+                    >
+                      {t(`pricing.tiers.${tier.id}.ctaLabel`)}
+                      <ArrowRightIcon className="size-4" />
+                    </LocalizedLink>
                   </Button>
                 </div>
 
@@ -338,24 +342,25 @@ export function PricingEstimator() {
               </motion.div>
             </AnimatePresence>
 
-            <Button
-              type="button"
-              className="mt-5 w-full"
-              onClick={() =>
-                openDemoModal([
-                  t("pricing.estimator.planSuffix", {
-                    name: recommendedPlanName,
-                  }),
-                  headcountLabel,
-                  hosting === "on-premise"
-                    ? t("pricing.estimator.hostingTagOnPrem")
-                    : t("pricing.estimator.hostingTagCloud"),
-                  ...selectedAddOnLabels,
-                ])
-              }
-            >
-              {t("pricing.estimator.requestCustomQuote")}
-              <ArrowRightIcon className="size-4" />
+            <Button asChild className="mt-5 w-full">
+              <LocalizedLink
+                href={buildDemoContactHref({
+                  mode: "quote",
+                  focus: [
+                    t("pricing.estimator.planSuffix", {
+                      name: recommendedPlanName,
+                    }),
+                    headcountLabel,
+                    hosting === "on-premise"
+                      ? t("pricing.estimator.hostingTagOnPrem")
+                      : t("pricing.estimator.hostingTagCloud"),
+                    ...selectedAddOnLabels,
+                  ],
+                })}
+              >
+                {t("pricing.estimator.requestCustomQuote")}
+                <ArrowRightIcon className="size-4" />
+              </LocalizedLink>
             </Button>
           </div>
         </div>

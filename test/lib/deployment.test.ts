@@ -5,6 +5,7 @@ import manifest from "@/app/manifest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { BLOG_POSTS } from "@/data/blogs";
+import { LIFECYCLE_STAGES } from "@/data/lifecycle";
 
 describe("Deployment & SEO endpoints", () => {
   it("generates complete sitemap covering core pages and all blog articles", () => {
@@ -22,6 +23,12 @@ describe("Deployment & SEO endpoints", () => {
 
     for (const post of BLOG_POSTS) {
       expect(urls.some((u) => u.endsWith(`/blogs/${post.slug}`))).toBe(true);
+    }
+    for (const stage of LIFECYCLE_STAGES) {
+      expect(urls.some((u) => u.endsWith(`/lifecycle/${stage.id}`))).toBe(true);
+    }
+    for (const stage of LIFECYCLE_STAGES) {
+      expect(urls.some((u) => u.endsWith(`/lifecycle/${stage.id}`))).toBe(true);
     }
   });
 

@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
@@ -9,16 +11,14 @@ import { HeroSection } from "@/components/home/hero-section";
 import { LifecycleWorkflowSection } from "@/components/home/lifecycle-workflow-section";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { LifecycleModuleWorkbench } from "@/components/lifecycle/lifecycle-module-workbench";
+import { LifecycleScreenShowcase } from "@/components/lifecycle/lifecycle-screen-showcase";
 import { PricingEstimator } from "@/components/pricing/pricing-estimator";
-import { DemoModalProvider } from "@/components/shared/demo-modal-provider";
+import { LIFECYCLE_SCREENSHOTS, LIFECYCLE_STAGES } from "@/data/lifecycle";
 
 describe("HRMS product website interactive flows", () => {
-  it("displays desktop dashboard, tablet dashboard, and mobile employee profile screenshots and opens demo modal", async () => {
-    render(
-      <DemoModalProvider>
-        <HeroSection />
-      </DemoModalProvider>,
-    );
+  it("displays desktop dashboard, tablet dashboard, and mobile employee profile screenshots and links Request a Demo to contact form", () => {
+    render(<HeroSection />);
 
     expect(
       screen.getByAltText(
@@ -41,18 +41,13 @@ describe("HRMS product website interactive flows", () => {
       expect.stringContaining("hero-mobile-employee-profile.png"),
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /Request a Demo/i }));
     expect(
-      await screen.findByText("Request an Institutional Demo"),
-    ).toBeInTheDocument();
+      screen.getByRole("link", { name: /Request a Demo/i }),
+    ).toHaveAttribute("href", "/contact#demo-request-form");
   });
 
   it("renders concise platform capabilities and outcomes without exposing internal screens", () => {
-    render(
-      <DemoModalProvider>
-        <CapabilitiesSection />
-      </DemoModalProvider>,
-    );
+    render(<CapabilitiesSection />);
 
     expect(
       screen.getByRole("heading", {
@@ -64,11 +59,7 @@ describe("HRMS product website interactive flows", () => {
   });
 
   it("cycles through the 4-phase delivery methodology onboarding carousel", async () => {
-    render(
-      <DemoModalProvider>
-        <DeliveryMethodologySection />
-      </DemoModalProvider>,
-    );
+    render(<DeliveryMethodologySection />);
 
     expect(
       screen.getByRole("heading", {
@@ -89,10 +80,10 @@ describe("HRMS product website interactive flows", () => {
 
   it("renders gCODE HRMS navigation, opens Company dropdown, and aligns pricing estimator bands", async () => {
     render(
-      <DemoModalProvider>
+      <>
         <SiteHeader />
         <PricingEstimator />
-      </DemoModalProvider>,
+      </>,
     );
 
     expect(screen.getByRole("link", { name: /^Home$/i })).toBeInTheDocument();
@@ -109,8 +100,14 @@ describe("HRMS product website interactive flows", () => {
     expect(screen.getByText("Contact Us")).toBeInTheDocument();
 
     expect(
-      screen.getByRole("button", { name: /Request a Demo/i }),
-    ).toBeInTheDocument();
+      screen.getByRole("link", { name: /Request a Demo/i }),
+    ).toHaveAttribute("href", "/contact#demo-request-form");
+    expect(
+      screen.getByRole("link", { name: /Request Custom Quote/i }),
+    ).toHaveAttribute("href", expect.stringContaining("/contact?mode=quote"));
+    expect(
+      screen.getByRole("link", { name: /Request Custom Quote/i }),
+    ).toHaveAttribute("href", expect.stringContaining("#demo-request-form"));
     fireEvent.click(
       screen.getByRole("button", { name: "2,500 – 5,000 Staff" }),
     );
@@ -124,12 +121,8 @@ describe("HRMS product website interactive flows", () => {
     ).toBeInTheDocument();
   });
 
-  it("lists all 12 employee lifecycle stages as cards from Recruitment to Exit", () => {
-    render(
-      <DemoModalProvider>
-        <LifecycleWorkflowSection />
-      </DemoModalProvider>,
-    );
+  it("lists all 12 employee lifecycle stages linking directly to independent module pages and renders screen showcase", async () => {
+    render(<LifecycleWorkflowSection />);
 
     expect(
       screen.getByRole("heading", { name: "Employee Lifecycle" }),
@@ -144,6 +137,96 @@ describe("HRMS product website interactive flows", () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getByText("Benefits Settlement")).toBeInTheDocument();
+
+    const recruitmentLink = screen.getByRole("link", {
+      name: "Explore full details for Recruitment Management",
+    });
+    expect(recruitmentLink).toHaveAttribute("href", "/lifecycle/recruitment");
+
+    const payrollLink = screen.getByRole("link", {
+      name: "Explore full details for Payroll Management",
+    });
+    expect(payrollLink).toHaveAttribute(
+      "href",
+      "/lifecycle/payroll-management",
+    );
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    for (const stage of LIFECYCLE_STAGES) {
+      const shots = LIFECYCLE_SCREENSHOTS[stage.id] ?? [];
+      expect(shots.length).toBeGreaterThanOrEqual(4);
+      for (const shot of shots) {
+        const assetPath = path.join(
+          process.cwd(),
+          "public",
+          shot.src.replace(/^\//, ""),
+        );
+        expect(existsSync(assetPath)).toBe(true);
+      }
+    }
+
+    render(
+      <LifecycleScreenShowcase
+        stageTitle="Payroll Management"
+        screenshots={LIFECYCLE_SCREENSHOTS["payroll-management"]}
+        labels={{
+          galleryHeading: "Live System Screens",
+          inspectFullscreen: "Expand view",
+          closeFullscreen: "Exit expanded view",
+          prevScreen: "Previous screen",
+          nextScreen: "Next screen",
+        }}
+      />,
+    );
+
+    expect(
+      screen.getByAltText("Payroll Management — Monthly Payroll Generation"),
+    ).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Itemized Employee Payslip" }),
+    );
+    expect(
+      await screen.findByAltText(
+        "Payroll Management — Itemized Employee Payslip",
+      ),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Expand view" }));
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", { name: /Exit expanded view/i }),
+    );
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    render(
+      <LifecycleModuleWorkbench
+        overview="End-to-end Ethiopian civil service payroll automation."
+        workflowSteps={["Gather Attendance", "Compute Tax & Pension"]}
+        capabilities={[
+          {
+            title: "Proclamation No. 979/2016 Tax Engine",
+            description: "Progressive brackets calculated automatically.",
+          },
+        ]}
+        governanceRules={["Draft runs require HR & Finance sign-off."]}
+        rolesAndApprovals={["Payroll Officer", "Finance Director"]}
+        outputsAndReports={["Master Payroll Register PDF"]}
+        items={["Salary Processing", "Payslip Generation"]}
+      />,
+    );
+
+    expect(
+      screen.getByText("Proclamation No. 979/2016 Tax Engine"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Draft runs require HR & Finance sign-off."),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Finance Director")).toBeInTheDocument();
+    expect(screen.getByText("Master Payroll Register PDF")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /Policies & Approval Chain/i }),
+    ).not.toBeInTheDocument();
   });
 
   it("renders all 7 blogs with editorial cover images, filters categories, and renders the footer", async () => {

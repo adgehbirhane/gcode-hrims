@@ -72,11 +72,6 @@
     "primaryCta": "ማሳያ ይጠይቁ",
     "secondaryCta": "የሽያጭ ቡድኑን ያግኙ"
   },
-  "demoModal": {
-    "badge": "gCODE HRMS · የባለሙያ ማሳያ",
-    "title": "ተቋማዊ የቀጥታ ማሳያ ይጠይቁ",
-    "description": "gCODE Technologies HRMS የሠራተኛ ማህደሮችን፣ የባዮሜትሪክ ሰዓት ቁጥጥርን፣ የማጽደቅ ሂደቶችን እና የደመወዝ ክፍያን እንዴት በአንድ የተዋሃደ ሥርዓት እንደሚያገናኝ ይመልከቱ።"
-  },
   "language": {
     "label": "ቋንቋ",
     "select": "ቋንቋ ይምረጡ"

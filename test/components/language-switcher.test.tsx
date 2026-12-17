@@ -2,7 +2,6 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HeroSection } from "@/components/home/hero-section";
-import { DemoModalProvider } from "@/components/shared/demo-modal-provider";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { I18nProvider } from "@/i18n/client";
 import { DEFAULT_NS, FALLBACK_LNG, SUPPORTED_LNGS } from "@/i18n/config";
@@ -109,13 +108,15 @@ describe("LanguageSwitcher & localized rendering", () => {
         fallbackLng={FALLBACK_LNG}
         defaultNS={DEFAULT_NS}
       >
-        <DemoModalProvider>
-          <HeroSection />
-        </DemoModalProvider>
+        <HeroSection />
       </I18nProvider>,
     );
 
     expect(screen.getByText(/ለኢትዮጵያ ሲቪል ሰርቪስ የተገነባ/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /ማሳያ ይጠይቁ/ })).toHaveAttribute(
+      "href",
+      "/am/contact#demo-request-form",
+    );
 
     rerender(
       <I18nProvider
@@ -125,9 +126,7 @@ describe("LanguageSwitcher & localized rendering", () => {
         fallbackLng={FALLBACK_LNG}
         defaultNS={DEFAULT_NS}
       >
-        <DemoModalProvider>
-          <HeroSection />
-        </DemoModalProvider>
+        <HeroSection />
       </I18nProvider>,
     );
 
@@ -143,9 +142,7 @@ describe("LanguageSwitcher & localized rendering", () => {
         fallbackLng={FALLBACK_LNG}
         defaultNS={DEFAULT_NS}
       >
-        <DemoModalProvider>
-          <HeroSection />
-        </DemoModalProvider>
+        <HeroSection />
       </I18nProvider>,
     );
 

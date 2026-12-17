@@ -7,6 +7,7 @@ import { LocalizedLink } from "@/components/shared/localized-link";
 import { Reveal } from "@/components/shared/motion";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/i18n/client";
+import { DEMO_CONTACT_HREF } from "@/lib/demo-link";
 
 export function NotFoundView() {
   const { t } = useT("common");
@@ -37,7 +38,7 @@ export function NotFoundView() {
             size="lg"
             className="border-white/40 bg-transparent text-white hover:border-white hover:bg-white hover:text-brand-secondary dark:hover:bg-white dark:hover:text-brand-secondary"
           >
-            <LocalizedLink href="/contact">
+            <LocalizedLink href={DEMO_CONTACT_HREF}>
               <span>{t("notFound.requestDemo")}</span>
               <ArrowRightIcon className="size-4 text-brand-primary" />
             </LocalizedLink>

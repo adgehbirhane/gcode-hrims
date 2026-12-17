@@ -11,7 +11,6 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { BrandMark } from "@/components/shared/brand-mark";
-import { useDemoModal } from "@/components/shared/demo-modal-provider";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { LocalizedLink } from "@/components/shared/localized-link";
 import { EASE_ORGANIC } from "@/components/shared/motion";
@@ -21,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { TOP_NAV_ITEMS } from "@/data/site";
 import { useT } from "@/i18n/client";
 import { isActiveLocalizedPath } from "@/i18n/routing";
+import { DEMO_CONTACT_HREF } from "@/lib/demo-link";
 import { cn } from "@/lib/utils";
 
 import { MobileNav } from "./mobile-nav";
@@ -43,7 +43,6 @@ const SUBNAV_KEYS: Record<string, { labelKey: string; descKey: string }> = {
 export function SiteHeader() {
   const { t } = useT("common");
   const pathname = usePathname() ?? "/";
-  const { openDemoModal } = useDemoModal();
   const [isScrolled, setIsScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
@@ -334,13 +333,14 @@ export function SiteHeader() {
         {/* Right: Primary Demo CTA + Language Switcher + Theme Toggle (+ mobile menu trigger) */}
         <div className="relative z-20 flex shrink-0 items-center gap-2">
           <Button
-            type="button"
+            asChild
             size="sm"
-            onClick={() => openDemoModal()}
             className="hidden font-semibold lg:inline-flex"
           >
-            <span>{t("nav.requestDemo")}</span>
-            <ArrowRightIcon aria-hidden="true" className="size-3.5" />
+            <LocalizedLink href={DEMO_CONTACT_HREF}>
+              <span>{t("nav.requestDemo")}</span>
+              <ArrowRightIcon aria-hidden="true" className="size-3.5" />
+            </LocalizedLink>
           </Button>
           <LanguageSwitcher inverted={onHero} />
           <ThemeToggle inverted={onHero} />

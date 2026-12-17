@@ -72,11 +72,6 @@
     "primaryCta": "Request a Demo",
     "secondaryCta": "Contact Sales Team"
   },
-  "demoModal": {
-    "badge": "gCODE HRMS · Guided Walkthrough",
-    "title": "Request an Institutional Demo",
-    "description": "See how gCODE Technologies HRMS brings employee records, biometric attendance, approvals, and payroll together in one unified system."
-  },
   "language": {
     "label": "Language",
     "select": "Select Language"

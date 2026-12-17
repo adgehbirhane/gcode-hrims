@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2Icon, Loader2Icon, SendIcon } from "lucide-react";
+import { CheckCircle2Icon, Loader2Icon, SendIcon, XIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -34,11 +34,12 @@ export function DemoRequestForm({
   const { t } = useT("pages");
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [urlMode, setUrlMode] = useState<"demo" | "quote" | null>(null);
   const [pickedModules, setPickedModules] =
     useState<string[]>(initialInterests);
 
   const interestsKey = initialInterests.join("\0");
-  const isQuoteMode = mode === "quote";
+  const isQuoteMode = (urlMode ?? mode) === "quote";
 
   const quickModules = t("contact.form.quickModules", {
     returnObjects: true,
@@ -75,8 +76,38 @@ export function DemoRequestForm({
   });
 
   useEffect(() => {
-    setPickedModules(interestsKey ? interestsKey.split("\0") : EMPTY_INTERESTS);
+    if (interestsKey) {
+      setPickedModules(interestsKey.split("\0"));
+      return;
+    }
+
+    if (typeof window === "undefined") {
+      setPickedModules(EMPTY_INTERESTS);
+      return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const focusParams = Array.from(
+      new Set(
+        params
+          .getAll("focus")
+          .map((item) => item.trim())
+          .filter(Boolean),
+      ),
+    );
+    const modeParam = params.get("mode");
+
+    setPickedModules(focusParams.length > 0 ? focusParams : EMPTY_INTERESTS);
+    if (modeParam === "quote" || modeParam === "demo") {
+      setUrlMode(modeParam);
+    }
   }, [interestsKey]);
+
+  const hasCustomFocus = pickedModules.some(
+    (item) => !quickModules.includes(item),
+  );
+  const showSelectedScope =
+    pickedModules.length > 0 && (compact || hasCustomFocus);
 
   function toggleQuickModule(label: string) {
     setPickedModules((prev) =>
@@ -203,15 +234,29 @@ export function DemoRequestForm({
                     {...register("companyWebsite")}
                   />
                 </div>
-                {compact && pickedModules.length > 0 ? (
+                {showSelectedScope ? (
                   <div className="space-y-1.5 rounded-lg border border-border bg-surface-container-low p-3">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                       {t("contact.form.selectedScope")}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {pickedModules.map((item) => (
-                        <Badge key={item} variant="gold">
-                          {item}
+                        <Badge
+                          key={item}
+                          variant="gold"
+                          className="gap-1.5 pr-1.5"
+                        >
+                          <span>{item}</span>
+                          {!compact ? (
+                            <button
+                              type="button"
+                              aria-label={`Remove ${item}`}
+                              onClick={() => toggleQuickModule(item)}
+                              className="inline-flex size-4 items-center justify-center rounded-full transition-colors hover:bg-brand-secondary/15 dark:hover:bg-white/15"
+                            >
+                              <XIcon className="size-3" />
+                            </button>
+                          ) : null}
                         </Badge>
                       ))}
                     </div>
